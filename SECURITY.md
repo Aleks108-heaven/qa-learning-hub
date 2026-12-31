@@ -10,10 +10,11 @@ What an attacker could realistically try, and where each is handled:
 
 | Attack surface | Who controls it | Defence (details below) |
 |----------------|-----------------|--------------------------|
-| URL hash (`#/module/…`, `#/quiz/…`), including crafted links sent to a victim | Anyone | Route ids are validated against the real module list; every id is escaped (`esc()`) before it is written into HTML |
-| `localStorage` (`qahub_progress_v1`, `qahub_locale_v1`) | Anything running on the origin, a shared browser, DevTools | Rebuilt from known ids with validated values on every load |
+| URL hash (`#/module/…/<n>`, `#/quiz/…`, `#/search`, `#/practice`), including crafted links sent to a victim | Anyone | Route ids are validated against the real module list; every id is escaped (`esc()`) before it is written into HTML |
+| `localStorage` (`qahub_progress_v1`, `qahub_locale_v1`, `qahub_theme_v1`) | Anything running on the origin, a shared browser, DevTools | Rebuilt from known ids with validated values on every load |
 | Lesson/callout/footer HTML in `data/*.js` | Repo contributors, translators, a compromised dependency or PR | Allowlist sanitizer on every render, plus the CSP |
 | Free text typed into the QA Toolkit (defect-record builder) and the toolkit route | The learner, or anyone who tricks them into pasting | Values are read with `.value` and shown with `textContent` or `esc()`, never `innerHTML`; see control 10 |
+| Free text typed into course search and the Practice Lab | The learner, or anyone who tricks them into pasting | Escaped with `esc()` or compared as plain data; never parsed as HTML; see control 11 |
 | Third-party resources (fonts) | Google Fonts, CDN, network attackers | Removed: fonts are self-hosted |
 | Hosting layer (headers, framing) | Whoever hosts the site | `_headers` file for hosts that support it |
 
@@ -21,7 +22,7 @@ What an attacker could realistically try, and where each is handled:
 
 1. **Output escaping.** All dynamic text (titles, summaries, UI strings, ids, numbers, search text) goes through `esc()` in `app.js`, which escapes `& < > " '`. New accessible-name and `aria-*` values are escaped too.
 2. **Route validation.** `#/quiz/<id>` only runs for `final` or a real module id; anything else falls back to the quiz list. Quiz and locale lookups use own-property checks (`hasOwn`), so `__proto__`, `constructor` or `toString` in a URL or in storage never resolve to inherited members.
-3. **Untrusted storage.** `sanitizeProgress()` rebuilds progress from the known module ids and `final` only, accepts only the three valid statuses, and accepts only finite scores from 0 to 100. Anything else is dropped. The stored locale is accepted only if it is a loaded locale.
+3. **Untrusted storage.** `sanitizeProgress()` rebuilds progress from the known module ids and `final` only, accepts only the three valid statuses, and accepts only finite scores from 0 to 100. Anything else is dropped. The stored locale is accepted only if it is a loaded locale, the stored theme only if it is one of the known modes, and Practice Lab progress only if it lists known defect ids.
 4. **HTML allowlist sanitizer.** Lesson bodies, callouts and the footer are author-written HTML rendered with `innerHTML`. `sanitizeHTML()` parses them in an inert `<template>` and keeps only these tags: `a br code div em li ol p pre span strong sub sup table tbody td th thead tr ul`. It keeps only these classes: `chip-list k-badge table-wrap worked-example`. All other attributes (event handlers, `style`, `id`, `src`…) are removed. Links survive only as `https://…` (forced to `target="_blank" rel="noopener noreferrer"`) or in-app `#/…` routes; `javascript:`, `data:` and plain `http:` hrefs are removed. Unknown elements (`script`, `svg`, `iframe`, `form`, `img`, `style`, `link`…) are deleted with their contents.
 5. **Content Security Policy** (a `<meta>` tag in `index.html`):
    `default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'`.
@@ -31,8 +32,11 @@ What an attacker could realistically try, and where each is handled:
 8. **Host headers** (`_headers`, read by Netlify and Cloudflare Pages): the same CSP plus `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, a restrictive `Permissions-Policy`, COOP/CORP `same-origin`, and HSTS.
 9. **No secrets or personal data in the tree.** A scan of the working tree and git history found none (the only matches were testing vocabulary such as "Bearer token" in lessons).
 10. **QA Toolkit input handling.** The defect-record builder takes free text. It is read from form controls with `.value`, assembled as a Markdown string and written to the preview with `textContent`, so markup typed or pasted into any field stays text. The reference lists in `data/toolkit.js` are plain strings: only backtick spans become `<code>`, and everything passes through `esc()`. Nothing typed is stored (no `localStorage`, no network). *Copy* uses the Clipboard API on a user click, with a select-and-copy fallback; *Download* builds a `Blob`, links to it with a temporary `<a download>` and revokes the URL. Neither needs a CSP change: the download works under `default-src 'none'`, which `tests/ui.js` verifies by saving the file. The one caveat is outside the app: a downloaded `.md` file contains exactly what the learner typed, so a viewer that renders raw HTML in Markdown would render it.
+11. **Search and Practice Lab input.** Search matches with plain string comparison, so no regular expression is built from user input. The Practice Lab checks form values in `practice.js`, which has no DOM access, and results go through `esc()`. Neither sends anything over the network; only the ids of the defects found are stored.
 
-## Last review: October 2026
+## Reviews
+
+### Full review: October 2026
 
 Scope: whole repository, static analysis plus live attacks against the running app in a real browser (Microsoft Edge, driven over the DevTools protocol).
 
@@ -60,6 +64,15 @@ Scope: the new toolkit route, its free-text inputs, the clipboard and download p
 
 No new vulnerabilities were found. The functional findings from the same review (Final Exam coverage, heading order, favicon, reversible completion) are in the README changelog. **Not tested:** Firefox and Safari (clipboard and download behaviour differ between browsers), and the GitLab Pages deployment.
 
+### Follow-up review: December 2026 (search, Practice Lab, theme, lesson links)
+
+| # | Finding | Severity | How it was shown | Status |
+|---|---------|----------|------------------|--------|
+| 11 | Markup typed into course search or the Practice Lab form executing or being parsed | n/a | `A10`: no dialog, no injected node | Not vulnerable |
+| 12 | Crafted lesson links, and poisoned theme or practice values in storage | n/a | `A11`: no dialog, no script error; bad values are dropped | Not vulnerable |
+
+No new vulnerabilities were found. Weakening the CSP or the sanitizer in a copy of the project makes the checks fail, so they do detect a regression. The main journeys also ran in Firefox and WebKit without console errors or third-party requests; the attack suite itself runs in Chromium only.
+
 ### Residual risks to be aware of
 
 - **Framing** (finding 6) on hosts that ignore `_headers`.
@@ -71,17 +84,22 @@ No new vulnerabilities were found. The functional findings from the same review 
 
 The harnesses in `tests/` need Node 22+ and a Chromium-based browser (Edge or Chrome; set `BROWSER=/path/to/browser` if it isn't auto-detected). They launch the browser headless and drive it over the DevTools protocol, so they exercise the real app, CSP included.
 
+`node tools/verify.js` runs everything in parallel and starts its own server. To run the checks one at a time:
+
 ```bash
+node tests/syntax.js                # no browser: every JS file parses
+node tests/assets.js                # no browser: referenced files exist, CSP is strict
 node tests/content.js               # no browser: structure, locale parity, quiz/glossary hygiene, toolkit data
 node tests/serve.js &               # static server on http://localhost:8766 (no charset header, like python -m http.server)
-node tests/attack.js                # attacks: hash-route XSS, crafted ids, poisoned localStorage, toolkit free text, CSP bypass, third-party hosts
-node tests/sanitizer-csp.js         # sanitizer is lossless on every real lesson x 6 locales (804 today); hostile payloads are neutralised; CSP stays silent on real content
+node tests/attack.js                # attacks: hash-route XSS, crafted ids, poisoned localStorage, toolkit, search and practice input, CSP bypass, third-party hosts
+node tests/sanitizer-csp.js         # sanitizer is lossless on every real lesson x 6 locales (876 today); hostile payloads are neutralised; CSP stays silent on real content
 node tests/ui.js                    # accessibility/UX regression checks (focus, titles, quiz flow, toolkit, mobile menu, encoding)
+node tests/a11y.js                  # names, headings, contrast, target size, 320 px layout in both themes
 ```
 
-`attack.js` prints `held` for a defence that stood, `VULNERABLE` for a hole, and `residual` for a known limitation. A passing run has no `VULNERABLE` lines, and all four scripts exit non-zero on any `VULNERABLE` or `FAIL` result.
+`attack.js` prints `held` for a defence that stood, `VULNERABLE` for a hole, and `residual` for a known limitation. A passing run has no `VULNERABLE` lines, and all the scripts exit non-zero on any `VULNERABLE` or `FAIL` result.
 
-**In CI** (`.gitlab-ci.yml`): `content.js` runs in the validate stage and the three browser suites run on every merge request and branch, together with GitLab's SAST and Secret Detection (history scan on). A separate `assets` job fails the pipeline if the CSP in `index.html` regresses to `unsafe-inline`, `unsafe-eval`, wildcards or third-party hosts. GitLab Pages cannot send custom headers, so a Pages deployment relies on the meta CSP only (finding 6 stays residual there).
+**In CI** (`.gitlab-ci.yml`): `syntax.js`, `assets.js` and `content.js` run in the validate stage and the four browser suites run on every merge request and branch, together with GitLab's SAST and Secret Detection (history scan on). The `assets` job fails the pipeline if the CSP in `index.html` regresses to `unsafe-inline`, `unsafe-eval`, wildcards or third-party hosts. GitLab Pages cannot send custom headers, so a Pages deployment relies on the meta CSP only (finding 6 stays residual there).
 
 ### When you change the app
 

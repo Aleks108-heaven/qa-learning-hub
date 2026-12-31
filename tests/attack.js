@@ -10,7 +10,7 @@ const edge = process.env.BROWSER || [
   '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 ].find(p => fs.existsSync(p));
 if (!edge) { console.error('No browser found. Set BROWSER=/path/to/chrome-or-edge'); process.exit(2); }
-const sp = os.tmpdir(), port = '9334', base = process.env.BASE_URL || 'http://localhost:8766/index.html';
+const sp = os.tmpdir(), part = process.argv[2] || 'all', port = part === 'inputs' ? '9337' : '9334', base = process.env.BASE_URL || 'http://localhost:8766/index.html';
 const proc = spawn(edge, ['--headless=new', ...(process.env.NO_SANDBOX ? ['--no-sandbox'] : []), '--disable-gpu', '--remote-debugging-port=' + port, '--user-data-dir=' + require('path').join(sp, 'qahub-test-profile-' + port), '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''; r.on('data', c => d += c); r.on('end', () => res(JSON.parse(d))); }).on('error', rej));
@@ -20,10 +20,11 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   const page = targets.find(t => t.type === 'page');
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise(r => ws.onopen = r);
-  let id = 0; const pending = {}; let errors = []; let dialogs = []; const csp = [];
+  let id = 0; const pending = {}; let errors = []; let dialogs = []; const csp = []; let loads = 0;
   ws.onmessage = m => {
     const d = JSON.parse(m.data);
     if (d.id && pending[d.id]) { pending[d.id](d); delete pending[d.id]; }
+    if (d.method === 'Page.loadEventFired') loads++;
     if (d.method === 'Runtime.exceptionThrown') errors.push((d.params.exceptionDetails.exception || {}).description || d.params.exceptionDetails.text);
     if (d.method === 'Page.javascriptDialogOpening') { dialogs.push(d.params.message); send('Page.handleJavaScriptDialog', { accept: true }); }
     if (d.method === 'Log.entryAdded' && /Content Security Policy|Refused/i.test(d.params.entry.text)) csp.push(d.params.entry.text.slice(0, 120));
@@ -33,14 +34,24 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   await send('Runtime.enable'); await send('Page.enable'); await send('Log.enable');
   const out = [];
   const rec = (name, vulnerable, detail) => out.push((vulnerable ? 'VULNERABLE ' : 'held       ') + name + (detail ? '  [' + detail + ']' : ''));
+  // Runs an action that loads a document and waits for its load event, then lets late handlers (a broken image's onerror) fire.
+  const loaded = async (action, settle) => {
+    const seen = loads; await action();
+    for (let i = 0; i < 400 && loads === seen; i++) await sleep(25);
+    if (loads === seen) throw new Error('the page did not load within 10 s');
+    await sleep(settle);
+  };
   const nav = async (hash, setup) => {
     errors = []; dialogs = [];
-    await send('Page.navigate', { url: base }); await sleep(900);
+    await loaded(() => send('Page.navigate', { url: base }), 50);
     if (setup) { await ev(setup); }
-    await send('Page.navigate', { url: base + hash }); await sleep(1300);
-    if (hash) { await ev('location.reload()'); await sleep(1300); }
+    if (!hash) return loaded(() => send('Page.navigate', { url: base }), 350);
+    await send('Page.navigate', { url: base + hash }); await sleep(350);   // same document: only the route changes
+    await loaded(() => send('Page.reload'), 350);                          // and once more as a cold start
   };
 
+  // Two independent halves: "core" (routes, storage, CSP) and "inputs" (free text, newer pages). tools/verify.js runs them side by side; no argument runs both.
+  if (part !== 'inputs') {
   // A1: reflected DOM XSS through hash route ids
   for (const h of ['#/module/<img src=x onerror=alert(1)>', '#/quiz/"><img src=x onerror=alert(2)>', '#/module/%3Cimg%20src%3Dx%20onerror%3Dalert(3)%3E', "#/quiz/'-alert(4)-'"]) {
     await nav(h);
@@ -76,6 +87,8 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   // A5: third-party requests made by a plain page load
   const reqs = await ev("performance.getEntriesByType('resource').map(r=>new URL(r.name).host).filter((v,i,a)=>a.indexOf(v)===i && v.indexOf('localhost')<0 && v!=='example.invalid').join(',')");
   rec('A5 third-party hosts contacted on load', reqs.length > 0, reqs || 'none');
+  }
+  if (part !== 'core') {
   // A7: the toolkit takes free text. Hostile input must stay text in every field, in the preview and in what is downloaded.
   await nav('#/toolkit');
   const payload = '<img src=x onerror=alert(7)><script>alert(8)</script>"\'`${alert(9)}';
@@ -95,6 +108,25 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   await sleep(400);
   const reqs9 = await ev("performance.getEntriesByType('resource').map(r=>new URL(r.name).host).filter((v,i,a)=>a.indexOf(v)===i && v.indexOf('localhost')<0 && v!=='example.invalid').join(',')");
   rec('A9 third-party hosts contacted by the toolkit', reqs9.length > 0, reqs9 || 'none');
+  // A10: the other places that take free text: course search and the Practice Lab
+  await nav('#/search');
+  const type = (id, v) => ev("(function(){var e=document.getElementById('" + id + "');e.value=" + JSON.stringify(v) + ";e.dispatchEvent(new Event('input',{bubbles:true}))})()");
+  await type('qh-course-search', payload); await type('qh-course-search', '<img'); await type('qh-course-search', '&lt;'); await sleep(300);
+  rec('A10 search query executes or is parsed as markup', dialogs.length > 0 || (await ev("document.querySelectorAll('#qh-search-out img, #qh-search-out script').length")) > 0, 'dialogs=' + dialogs.length);
+  await nav('#/practice');
+  for (const f of ['name', 'age', 'email', 'qty', 'promo']) await type('pl-bug-' + f, payload);
+  await type('pl-bva-input', payload);
+  await ev("document.querySelector('#pl-bug-form button').click();document.getElementById('pl-bug-report').click();document.querySelector('#pl-bva-form button').click()"); await sleep(300);
+  rec('A10 practice input executes or is parsed as markup', dialogs.length > 0 || errors.length > 0 || (await ev("document.querySelectorAll('#qh-app img, #qh-app script').length")) > 0, 'dialogs=' + dialogs.length + ' errors=' + errors.length);
+  // A11: crafted lesson links and poisoned values under the newer storage keys
+  for (const h of ['#/module/technical-skills/<img src=x onerror=alert(12)>', '#/module/technical-skills/__proto__', '#/search/<img src=x onerror=alert(13)>', '#/practice/<img src=x onerror=alert(14)>']) {
+    await nav(h);
+    rec('A11 crafted link ' + h.slice(0, 34), dialogs.length > 0 || errors.length > 0 || (await ev("!!document.querySelector('#qh-app img[src=x]')")) === true, 'dialogs=' + dialogs.length + ' errors=' + errors.length);
+  }
+  await nav('#/practice', "localStorage.setItem('qahub_theme_v1','\"><img src=x onerror=alert(15)>');localStorage.setItem('qahub_progress_v1'," + JSON.stringify(JSON.stringify({ practice: { bugs: ['<img src=x onerror=alert(16)>', '__proto__', { a: 1 }, 'B1'] } })) + ")");
+  rec('A11 poisoned theme and practice progress', dialogs.length > 0 || errors.length > 0 || (await ev("document.documentElement.hasAttribute('data-theme')+'|'+document.querySelectorAll('#pl-bug-list li').length")) !== 'false|1', 'dialogs=' + dialogs.length + ' errors=' + errors.length);
+  await ev('localStorage.clear()');
+  }
   // A6: framing
   out.push('residual    A6 can be framed (clickjacking): meta CSP cannot set frame-ancestors; needs host headers, see _headers');
   console.log(out.join('\n'));

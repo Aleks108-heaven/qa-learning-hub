@@ -1,24 +1,26 @@
 # QA Learning Hub
 
-An interactive, self-contained software testing course — built as a single-page web app with tutorials, a searchable glossary, and auto-graded quizzes. No backend, no build step, no dependencies, and no third-party requests: serve the folder and it runs.
+An interactive, self-contained software testing course — built as a single-page web app with tutorials, hands-on practice, a searchable glossary, and auto-graded quizzes. No backend, no dependencies, and no third-party requests: serve the folder and it runs. An optional build packages only the files a host needs.
 
 **Live demo:** https://claude.ai/artifact/2CfVxTa4v5ZQYyLi2y4L7L (a published snapshot; it may lag behind this repository)
 
 ## What's inside
 
-- **13 tutorial modules, 134 lessons** — from manual testing fundamentals through security testing and hands-on automation to AI testing, closing with evidence-based verification and reporting
-- **206 quiz questions** across per-module quiz banks, plus a 20-question mixed Final Exam that always includes at least one question from every module
-- **186-term glossary**, searchable and filterable by category, with alphabet-aware A-Z navigation
+- **14 tutorial modules, 146 lessons** — from manual testing fundamentals through security testing and automation to AI testing, evidence-based reporting, and the technical skills behind them (SQL, DevTools, logs, Git, mobile)
+- **A Practice Lab** (`#/practice`) — a bug hunt in an order form with 8 planted defects, a boundary-value drill and an HTTP status-code drill
+- **228 quiz questions** across per-module quiz banks, plus a 20-question mixed Final Exam that always includes at least one question from every module and then lists the modules worth reviewing
+- **Course search** (`#/search`, Ctrl/⌘+K) across lessons and glossary terms, with links straight to a lesson (`#/module/<id>/<n>`)
+- **196-term glossary**, searchable and filterable by category, with alphabet-aware A-Z navigation
 - **A QA Toolkit** (`#/toolkit`) — a severity calculator, a final-status helper, a defect-record builder (copy or download Markdown) and a reference library of language pitfalls, read-only host commands and a 13-item host security checklist
 - **6 languages** — English, Ukrainian, Polish, Spanish, Italian, German — with a language switcher; every lesson, quiz question, and glossary entry is translated, not just the UI chrome (the toolkit's reference lists are English only, by design: they are tool names, commands and rule names)
-- **A guided learning path** on the dashboard that groups the modules into six stages, with a detailed overview of each module, its lesson count, and a link to its quiz
-- **Per-viewer progress tracking** (module completion, quiz best-scores) saved locally in the browser — nothing is sent to a server
-- **Accessible by design** — keyboard and screen-reader support, WCAG AA text contrast, reduced-motion support, light and dark themes (see [Accessibility](#accessibility))
+- **A guided learning path** on the dashboard that groups the modules into seven stages, with one card per module and a course progress bar
+- **Per-viewer progress tracking** (module completion, quiz best-scores, bugs found in the Practice Lab) saved locally in the browser — nothing is sent to a server
+- **Accessible by design** — keyboard and screen-reader support, WCAG AA text contrast, reduced-motion support, and an Auto / Light / Dark theme picker (see [Accessibility](#accessibility))
 - **Hardened** — strict Content-Security-Policy, HTML allowlist sanitizer, validated storage and routes, self-hosted fonts (see [Security](#security))
 
 ## Learning path
 
-The dashboard groups the modules into six stages. Newcomers can take them in order; experienced testers can jump to the stage they need. Each module also opens with a detailed overview of what it covers.
+The dashboard groups the modules into seven stages. Newcomers can take them in order; experienced testers can jump to the stage they need. Each module also opens with a detailed overview of what it covers.
 
 | Stage | Modules | Focus |
 |-------|---------|-------|
@@ -28,6 +30,7 @@ The dashboard groups the modules into six stages. Newcomers can take them in ord
 | 4 · Engineering quality at scale | 9–11 | Test/QA architecture, application security, performance, UI/UX and automation |
 | 5 · AI testing | 12 | Using AI to test, and testing AI-based systems |
 | 6 · Verification & reporting | 13 | Evidence rules, rating findings, defect records, report verdicts, code and host review checklists |
+| 7 · Technical skills | 14 | SQL, browser DevTools, logs and the command line, Git, mobile testing basics |
 
 Every module ends with a quiz; the mixed Final Exam is the checkpoint at the end.
 
@@ -37,7 +40,7 @@ Every module ends with a quiz; the mixed Final Exam is the checkpoint at the end
 |---|--------|---------|---------|
 | 1 | Manual Testing Fundamentals | 17 | 14 |
 | 2 | Software Testing Techniques & Test Case Design | 12 | 15 |
-| 3 | Types of Software Testing — Reference Catalogue | 4 | 8 |
+| 3 | Types of Software Testing — Reference Catalogue | 8 | 14 |
 | 4 | Ad Hoc Testing | 9 | 11 |
 | 5 | Exploratory Testing | 16 | 23 |
 | 6 | REST API Testing | 16 | 24 |
@@ -48,12 +51,15 @@ Every module ends with a quiz; the mixed Final Exam is the checkpoint at the end
 | 11 | Performance, UI/UX & Automation Testing in Practice | 7 | 16 |
 | 12 | AI Testing: Using AI & Testing AI | 8 | 14 |
 | 13 | Verification, Audit & Reporting in Practice | 8 | 16 |
+| 14 | Technical Skills for Testers: SQL, DevTools, Logs & Git | 8 | 16 |
 
 Module 5 goes from the basics to practice: test charters and a charter library, running and debriefing time-boxed sessions, practical heuristics, risk-based worked examples (login, REST API, multi-tenancy), and turning discoveries into automated regression checks. Module 6 covers request/response anatomy, status codes, input and boundary design, schema and contract testing, tenant isolation, idempotency and concurrency, the OWASP API Security Top 10 (2023), Postman/Playwright automation with CI/CD, and a junior QA roadmap.
 
 Module 12 covers both sides of AI testing: AI-assisted and agentic test tools (and how to evaluate them), and testing ML and generative-AI systems — statistical oracles, the confusion matrix and precision/recall/F1, drift monitoring, hallucination and prompt-injection checks, and the ISTQB CT-AI certification.
 
 Module 13 is about the output of testing: the Confirmed / Suspected / Not Tested evidence rules and the four verification modes, safe scoping, severity as impact × likelihood with confidence reported separately, the defect record, the five final verdicts and the ordered rules that choose between them, language-specific code-review pitfalls, and read-only host health and security checks. It ends with a worked example: a real defect found while reviewing this app (the Final Exam omitting whole modules), written up as a finding. The QA Toolkit page puts the calculators, the record builder and the checklists behind it.
+
+Module 14 covers what a tester uses to look behind the interface: reading and checking data with SQL, the browser DevTools, logs and stack traces, Git, and mobile testing basics. It ends with one defect traced from the screen to the database. The SQL examples were run on SQLite and return the results the lessons describe.
 
 Module 7 is a study-companion overview of the ISTQB Foundation Level v4.0 syllabus — written originally, not reproduced from the copyrighted textbook it's inspired by (see the "Recommended reading" callout on that module for the source citation).
 
@@ -63,15 +69,19 @@ Plain HTML/CSS/JavaScript (no framework, no bundler, no transpiler; it targets a
 
 ```
 qa-learning-hub/
-├── index.html              # shell — doctype/charset/viewport, CSP, sidebar, main content area, script tags
-├── app.js                  # router, rendering, quiz engine, QA Toolkit, i18n, progress persistence, HTML sanitizer
+├── index.html              # shell — doctype/charset/viewport, CSP, skip link, sidebar, main content area, script tags
+├── theme.js                # applies the saved theme before the first paint (window.QAHUB_THEME)
+├── practice.js             # Practice Lab rules and answers, no DOM (window.QAHUB_PRACTICE), so content.js can test it
+├── app.js                  # router, rendering, search, quiz engine, QA Toolkit, i18n, progress persistence, HTML sanitizer
 ├── styles.css              # design system: tokens (color, type, radius), light + dark mode, focus/reduced-motion rules
 ├── fonts.css               # @font-face rules for the self-hosted fonts
 ├── favicon.svg             # tab icon (a missing icon made every page load log a 404)
 ├── fonts/                  # woff2 files (Latin, Latin-Extended, Cyrillic) + LICENSES.md (SIL OFL 1.1)
 ├── _headers                # security headers for hosts that support them (Netlify, Cloudflare Pages)
 ├── SECURITY.md             # threat model, controls, review findings, how to re-run the checks
-├── tests/                  # content.js (no browser), plus browser-driven attack.js, sanitizer-csp.js, ui.js and serve.js
+├── tests/                  # syntax.js, assets.js, content.js (no browser); attack.js, sanitizer-csp.js, ui.js, a11y.js (browser); cross-browser.js (optional); serve.js
+├── tools/verify.js         # runs all seven checks in parallel, then makes one build
+├── tools/build.js          # packages the site into dist/ (git-ignored) and checks every reference
 ├── tools/build-artifact.js # builds the copy published as the live demo (see "Rebuilding the demo artifact")
 ├── .gitlab-ci.yml          # GitLab pipeline: validate -> test (+ SAST, secret detection) -> Pages deploy
 └── data/
@@ -108,17 +118,17 @@ python -m http.server 8000
 
 `styles.css` is organized around tokens, so a change in one place propagates everywhere:
 
-- **Color** — semantic tokens (`--bg`, `--surface`, `--ink`, `--ink-soft`, `--accent`, `--good`, `--bad`, `--warn`, plus `-soft` backgrounds) with a full dark set under `prefers-color-scheme: dark`. `--accent` (brand, links, active state) and `--good` (success, passed) are deliberately different greens. `--border-strong` is for form controls and state markers and meets 3:1 non-text contrast; `--border` is for decorative dividers.
+- **Color** — semantic tokens (`--bg`, `--surface`, `--ink`, `--ink-soft`, `--accent`, `--good`, `--bad`, `--warn`, plus `-soft` backgrounds) each holding its light and dark value in one `light-dark()` declaration. The theme follows the system unless the visitor picks one, which sets `data-theme` and with it `color-scheme`. `--accent` (brand, links, active state) and `--good` (success, passed) are deliberately different greens. `--border-strong` is for form controls and state markers and meets 3:1 non-text contrast; `--border` is for decorative dividers.
 - **Type** — a 9-step scale (`--fs-2xs` … `--fs-score`; it was 21 ad-hoc sizes) and three families: Fraunces for headings, IBM Plex Sans for body (with real italics), IBM Plex Mono for code. Source Serif 4 is the Cyrillic fallback for headings because Fraunces has no Cyrillic glyphs.
 - **Radius** — `--r-xs/sm/md/lg/pill` (it was 11 values). **Shadow** — `--shadow`, `--shadow-hover`.
 - **Layout** — `--header-h` is `0` on desktop and the height of the sticky header on mobile; sticky toolbars and scroll targets offset themselves with it.
 - **Utilities** — `.sr-only`, `.lede`, `.cta-row.{stack,split,wide,tight}`. The app's HTML strings no longer carry static inline styles.
-- `color-scheme: light dark` and `accent-color` make native controls (radios, selects, scrollbars) follow the theme.
+- `color-scheme` and `accent-color` make native controls (radios, selects, scrollbars) follow the theme.
 
 ## Accessibility
 
 - **Document** — real doctype, `lang` kept in sync with the language switcher, viewport meta, `<nav>`/`<main>`/`<section>` landmarks, a per-page `<title>`, and one `h1` per page with lesson headings as `h2`.
-- **Navigation** — focus moves to the page heading on every route change; the current page has `aria-current="page"`; the mobile menu button has `aria-expanded`/`aria-controls`; module status (completed / in progress) is exposed as text, not only a colored dot (hollow ring vs filled dot as well).
+- **Navigation** — a skip link comes first in the tab order; focus moves to the page heading on every route change; the current page has `aria-current="page"`; the mobile menu button has `aria-expanded`/`aria-controls`; module status (completed / in progress) is exposed as text, not only a colored dot (hollow ring vs filled dot as well).
 - **Quizzes** — choosing an option only marks it; **Check answer** commits it, so a stray click or arrow key cannot lock in a mistake. Selecting updates in place, so keyboard focus and arrow-key navigation survive. After checking, focus moves to *Next* (described by the explanation); correct and incorrect options carry a ✓/✗ glyph and hidden text in addition to color; the progress bar has `role="progressbar"`; the results page focuses its heading.
 - **Forms and tables** — glossary search and category filter have accessible names and a polite live result count; scrollable tables are keyboard-focusable regions named after their lesson; header cells have `scope`.
 - **Visual** — text contrast is at least 4.8:1 in both themes; form-control borders meet 3:1; a visible `:focus-visible` ring; `prefers-reduced-motion` disables transitions, hover lifts and smooth scrolling.
@@ -126,18 +136,35 @@ python -m http.server 8000
 
 ## Security
 
-The app has no server, so its attack surface is the URL, `localStorage`, the content files and the hosting layer. In short: all dynamic text is escaped; route ids and stored progress are validated; lesson HTML goes through an allowlist sanitizer; a strict CSP (no `unsafe-inline`, no third-party hosts, no `connect-src`) backs all of it up; fonts are self-hosted so nothing is requested from third parties. Full threat model, findings and the way to re-run the checks are in [SECURITY.md](SECURITY.md).
+The app has no server, so its attack surface is the URL, `localStorage`, the content files and the hosting layer. In short: all dynamic text is escaped; route ids and stored progress are validated; lesson HTML goes through an allowlist sanitizer; search, practice and toolkit input is never rendered as HTML; a strict CSP (no `unsafe-inline`, no third-party hosts, no `connect-src`) backs all of it up; fonts are self-hosted so nothing is requested from third parties. Full threat model, findings and the way to re-run the checks are in [SECURITY.md](SECURITY.md).
 
 ## Testing
 
-The checks in `tests/` drive the real app in a headless Chromium-based browser over the DevTools protocol (Node 22+, no npm install; set `BROWSER=…` if Edge/Chrome isn't auto-detected):
+One command runs all seven checks side by side and, only if they all pass, makes one build in `dist/` (about 20 seconds):
 
 ```bash
-node tests/content.js          # no browser: structure, locale parity (modules, lessons, quizzes, glossary, UI keys), quiz/glossary hygiene, toolkit data
-node tests/serve.js &          # static server on :8766
-node tests/attack.js           # XSS via hash/storage/toolkit input, crafted ids, CSP bypass, third-party hosts
-node tests/sanitizer-csp.js    # sanitizer is lossless on every lesson x 6 locales (804 today) and neutralises hostile HTML
-node tests/ui.js               # a11y / UX regression checks (91): focus, titles, quiz flow, Final Exam coverage, toolkit tools, locales, mobile
+node tools/verify.js             # seven checks, then the build
+node tools/verify.js --no-build  # checks only
+```
+
+It needs Node 22+ and Edge or Chrome (set `BROWSER=…` if it isn't auto-detected), and no npm install. The browser checks drive the real app headless over the DevTools protocol.
+
+| # | Check | File | What it proves |
+|---|-------|------|----------------|
+| 1 | Syntax | `tests/syntax.js` | Every JS file parses |
+| 2 | Assets & CSP | `tests/assets.js` | Every referenced file exists; the CSP allows no inline code or third-party hosts |
+| 3 | Content & locales | `tests/content.js` | All six languages match in structure; quiz, glossary, toolkit and Practice Lab data are sound; answer length does not give quiz answers away |
+| 4 | Security attacks | `tests/attack.js` | XSS through links, storage and every text input fails; so do crafted ids and CSP bypasses |
+| 5 | Sanitizer & CSP | `tests/sanitizer-csp.js` | The sanitizer changes no real lesson (146 × 6 languages = 876) and neutralizes hostile HTML |
+| 6 | UI behavior | `tests/ui.js` | Focus, titles, quizzes, exam coverage, search, Practice Lab, toolkit, theme, locales, mobile (121 checks) |
+| 7 | Accessibility | `tests/a11y.js` | Names, headings, ids, contrast, target size and no sideways scroll: 21 pages × 2 themes × 2 widths, plus 320 px in every language |
+
+To run a browser check alone, start `node tests/serve.js` first (port 8766).
+
+**Firefox and Safari's engine.** `tests/cross-browser.js` walks through the main journeys in Firefox and WebKit. It needs Playwright, which this project does not install, so it is not one of the seven checks. Point it at a copy you already have:
+
+```bash
+PLAYWRIGHT=/path/to/node_modules/playwright-core node tests/cross-browser.js
 ```
 
 The tests exit non-zero on any `FAIL` or `VULNERABLE` result, so they can gate a pipeline. Set `NO_SANDBOX=1` when running as root in a container. `ui.js` also passes against the artifact build (see below): it skips the favicon checks there, because the host owns the icon.
@@ -147,10 +174,12 @@ The tests exit non-zero on any `FAIL` or `VULNERABLE` result, so they can gate a
 The live demo is hosted by Claude's artifact viewer, which differs from a normal static site: it wraps the page in its own skeleton and CSP, allows fonts only from Google Fonts, drives light/dark through a `data-theme` attribute, and sets its own `body` font. `node tools/build-artifact.js [outDir]` produces a copy that accounts for that:
 
 - `page.html` is the page as a fragment (title, Google Fonts link, stylesheet, markup) with no meta CSP of its own;
-- `styles.css` gets `:root[data-theme="dark"]` / `:not([data-theme="light"])` token blocks, a safe-area-aware mobile header, and the app font restored on `body`;
+- `styles.css` gets a safe-area-aware mobile header, and the app font restored on `body`;
 - `index.html` is the same page inside an emulated host skeleton, for local testing: `ROOT=<outDir> node tests/serve.js`, then `node tests/ui.js`.
 
-Publish `page.html` plus `styles.css`, `app.js` and `data/**` to the existing artifact URL. The self-hosted fonts, `_headers` and the meta CSP are for normal hosting and are not part of the artifact.
+The builder also hides the *Download* button, because the host blocks downloads, and adds `host.js`, which puts the open page and typed text back when a new version reloads it.
+
+Publish `index.html` (or `page.html`, if the publishing tool adds its own skeleton) plus `styles.css`, `theme.js`, `practice.js`, `app.js`, `host.js` and `data/**` to the existing artifact URL. The self-hosted fonts, `_headers` and the meta CSP are for normal hosting and are not part of the artifact.
 
 ## Continuous integration (GitLab)
 
@@ -158,14 +187,38 @@ Publish `page.html` plus `styles.css`, `app.js` and `data/**` to the existing ar
 
 | Stage | Job | What it does |
 |-------|-----|--------------|
-| validate | `syntax` | `node --check` on every JS file (app, data, locales, tests) |
+| validate | `syntax` | `node tests/syntax.js`: every JS file parses |
 | validate | `content` | `node tests/content.js`: locale parity, quiz and glossary hygiene, toolkit data (no browser) |
-| validate | `assets` | Every script/style/font referenced by `index.html` and `fonts.css` exists; the CSP must start from `default-src 'none'` and may not contain `unsafe-inline`, `unsafe-eval`, wildcards or third-party hosts |
-| test | `security-attacks`, `sanitizer-and-csp`, `ui-regression` | The three `tests/` suites in headless Chromium (installed in the job; `node:22-bookworm` image, `NO_SANDBOX=1`) |
+| validate | `assets` | `node tests/assets.js`: every script/style/font referenced by `index.html` and `fonts.css` exists; the CSP must start from `default-src 'none'` and may not contain `unsafe-inline`, `unsafe-eval`, wildcards or third-party hosts |
+| test | `security-attacks`, `sanitizer-and-csp`, `ui-regression`, `accessibility` | The four browser suites in headless Chromium (installed in the job; `node:22-bookworm` image, `NO_SANDBOX=1`) |
 | test | `sast`, `secret_detection` | GitLab's Security/SAST and Security/Secret-Detection templates (secret detection also scans history) |
-| deploy | `pages` | Publishes `index.html`, `styles.css`, `fonts.css`, `app.js`, `favicon.svg`, `fonts/` and `data/` to GitLab Pages, default branch only |
+| deploy | `pages` | `node tools/build.js public`, published to GitLab Pages, default branch only |
 
 Pipelines run for merge requests and for branches without an open merge request. GitLab Pages can't set custom HTTP headers, so on Pages the meta CSP in `index.html` is the only policy (see [SECURITY.md](SECURITY.md)). Before first use, check that shared runners are enabled for the project. The pipeline was validated as YAML and its validate-stage logic was exercised locally, but it has not yet run on a GitLab runner.
+
+## Changelog — December 2026 (Module 14, Practice Lab, search, new dashboard)
+
+| Area | What changed |
+|------|--------------|
+| Content | Module 14, *Technical Skills for Testers*: 8 lessons, 16 quiz questions and 10 glossary terms in all six languages |
+| Content | Module 3 doubled to 8 lessons: easily confused types, specialized types, choosing types by risk, one feature tested nine ways; 6 new questions |
+| Quizzes | 116 questions got new answer options in all six languages. The correct option used to be the longest in about two thirds of the questions; now it is in 9–14%, and a check in `content.js` keeps it that way |
+| Practice | Practice Lab: bug hunt, boundary-value drill, status-code drill |
+| Navigation | Course search, links to single lessons, a contents list that follows the reader, reading time |
+| Dashboard | Shorter intro, Start/Continue button, course progress bar; each module is listed once instead of twice |
+| Final Exam | Results list the modules where answers were wrong |
+| Theme | Auto / Light / Dark picker; each color token is declared once with `light-dark()` |
+| Tooling | `tools/verify.js` (seven checks, one build), `tools/build.js`, and new `syntax.js`, `assets.js` and `a11y.js` checks |
+
+**Facts corrected in all languages**
+
+- Removed the claim that a defect costs a fixed multiple more to fix later, credited to the "IBM System Sciences Institute": [no such study can be traced](https://www.theregister.com/2021/07/22/bugs_expense_bs/).
+- Removed the unsourced claim that over 70% of projects cite UX as a main reason for manual testing. Two quiz questions that relied on these claims were replaced.
+- Module 10 now teaches the [OWASP Top 10:2025](https://owasp.org/Top10/2025/) instead of the 2021 list.
+
+**Ukrainian text and one claim corrected.** Every Ukrainian string was reread after a reader reported grammar slips: about 550 corrections (case and gender agreement, word-for-word calques, inconsistent terms, counts that read wrongly after numbers such as 24), then every word form was checked against a Hunspell dictionary. The same count wording was fixed in Polish. Lesson 1.15 said an early fix is about 100 times cheaper, which contradicted lesson 1.2 and has no traceable source; it now states only the principle, in all six languages.
+
+**Known limits:** the translations have not had a full review by native speakers. **Tested in:** Edge (all checks), Firefox and WebKit (main journeys). **Not tested:** Safari on a real Apple device, a real screen reader, the GitLab pipeline on a runner.
 
 ## Changelog — late October 2026 (QA review, Module 13, QA Toolkit)
 
@@ -180,7 +233,7 @@ The project was reviewed with its own verification method (Module 13): evidence 
 | QA-003 | Every page load logged a 404 for `/favicon.ico` | Browser log on all 16 routes; the logged URL named the file | Low (1 × 5 = 5) | Fixed: `favicon.svg` |
 | QA-004 | *Mark complete* could not be undone and there was no way to clear progress | Reading `renderModule()` and the dashboard | Low (impact 1: only a progress label in the learner's own browser × likelihood 3 = 3) | Fixed: toggle, plus a two-step *Reset all progress* |
 | QA-005 | README claimed "ES5-compatible", but the code uses `Object.assign`, template literals and `NodeList.forEach` | Reading `app.js` and `data/*.js` | Info (1 × 1 = 1) | Fixed: README states the real baseline |
-| — | Dead UI string `navPractice` ("Practice") exists in all six locales but nothing uses it | `grep` | Info | Not changed (harmless; remove in a future cleanup) |
+| — | Dead UI string `navPractice` ("Practice") exists in all six locales but nothing uses it | `grep` | Info | Used since December 2026 as the Practice Lab link |
 
 **Checked and healthy:** text contrast is at least 4.83:1 and control borders at least 3.5:1 in both themes; nothing scrolls sideways at 320 px on any route; no interactive target is under 24 px; the five translations matched the English structure exactly; the existing attack, sanitizer and UI suites passed before any change. **Not tested:** Firefox and Safari, a real screen reader, the GitLab pipeline on a runner, text-spacing overrides (WCAG 1.4.12).
 
@@ -232,6 +285,6 @@ The project was reviewed with its own verification method (Module 13): evidence 
 
 ## Content sources
 
-Modules 1–6 were built from short reference articles on manual testing, test design techniques, testing types, ad hoc testing, exploratory testing, and REST API testing. Modules 5 and 6 were later expanded from two longer guides, *Exploratory Testing — Complete QA Guide* and *REST API Testing for QA — Complete Guide*. Modules 1, 2, 4 and 7–11 were further extended from *QA & Software Testing — Complete Knowledge Guide* (test levels and process, white-box coverage, the CTFL exam blueprint and ISTQB ladder, performance metrics and the test pyramid, practical security checks, risk-based test architecture, and the QA competency ladder). Module 12 was built from *AI Testing: A Research Overview for Testers*; market figures and vendor claims from that overview were left out or softened, and CT-AI v2.0 details are attributed to ISTQB's announcement. Module 7 references *ISTQB® Certified Tester Foundation Level: A Self-Study Guide, Syllabus v4.0* (Stapp, Roman & Pilaeten — Springer, 2024) for its chapter structure only; all explanations and quiz content in that module are written independently. Modules 8–11 are original content covering tools, career resources, architecture, security, and hands-on practice. Module 13 and the QA Toolkit are built from the project's own QA verification and review material: the evidence rules and report templates, the severity scale, the language pitfall lists, the read-only host commands and the host security checklist.
+Modules 1–6 were built from short reference articles on manual testing, test design techniques, testing types, ad hoc testing, exploratory testing, and REST API testing. Modules 5 and 6 were later expanded from two longer guides, *Exploratory Testing — Complete QA Guide* and *REST API Testing for QA — Complete Guide*. Modules 1, 2, 4 and 7–11 were further extended from *QA & Software Testing — Complete Knowledge Guide* (test levels and process, white-box coverage, the CTFL exam blueprint and ISTQB ladder, performance metrics and the test pyramid, practical security checks, risk-based test architecture, and the QA competency ladder). Module 12 was built from *AI Testing: A Research Overview for Testers*; market figures and vendor claims from that overview were left out or softened, and CT-AI v2.0 details are attributed to ISTQB's announcement. Module 7 references *ISTQB® Certified Tester Foundation Level: A Self-Study Guide, Syllabus v4.0* (Stapp, Roman & Pilaeten — Springer, 2024) for its chapter structure only; all explanations and quiz content in that module are written independently. Modules 8–11 are original content covering tools, career resources, architecture, security, and hands-on practice. Module 13 and the QA Toolkit are built from the project's own QA verification and review material: the evidence rules and report templates, the severity scale, the language pitfall lists, the read-only host commands and the host security checklist. Module 14 and the Practice Lab are original content.
 
 The original source documents (Word and Markdown guides, the ISTQB PDF) aren't included (the `sources/` folder is git-ignored) in this repository — the PDF in particular is a commercially published, copyrighted book and isn't redistributed here.

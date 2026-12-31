@@ -5,7 +5,7 @@
   var EN_UI = {
     brandTagline: "Software Testing Course",
     menuButton: "Menu",
-    footerText: "QA Learning Hub · manual testing, test design, ad hoc &amp; exploratory testing, REST API testing, ISTQB® CTFL v4.0 exam prep, a working QA toolbox &amp; career reference, test/QA architecture, application security testing, hands-on performance, UI/UX &amp; automation testing, and evidence-based verification &amp; reporting.",
+    footerText: "QA Learning Hub · a free, self-contained software testing course. Your progress stays in this browser.",
     navDashboard: "Dashboard",
     navTutorials: "Tutorials",
     navPractice: "Practice",
@@ -14,9 +14,9 @@
     langLabel: "Language",
     heroEyebrow: "Software Testing Course",
     homeTitle: "QA Learning Hub",
-    homeIntro: "A structured path through software testing, from your first manual test case to testing AI systems. It starts with the fundamentals and test design techniques, surveys the full range of testing types, and builds practical skill with ad hoc, exploratory and REST API testing. From there it moves to ISTQB® CTFL v4.0 exam prep, a working toolbox and career reference, test/QA architecture, application security, and hands-on performance, UI/UX and automation testing. Module 12 covers AI testing from both sides: using AI to test, and testing AI-based systems. Module 13 closes the course with verification and reporting: evidence rules, rating findings, writing defect records and choosing a verdict, supported by the interactive QA Toolkit. Every module ends with a quiz, and a mixed Final Exam draws on all of them.",
+    homeIntro: "Learn software testing from your first test case to security, automation and AI systems. Read a module, practice on seeded defects, then check yourself with a quiz.",
     pathHeading: "Your learning path",
-    pathIntro: "The modules are grouped into six stages. Take them in order if you're new to QA, or jump to the stage you need. Complete each module's quiz before moving on; the Final Exam is the checkpoint at the end.",
+    pathIntro: "Seven stages, from the basics to technical practice. Take them in order if you're new to QA, or jump to the stage you need. The Final Exam draws on every module.",
     stage1Title: "Stage 1 · Foundations",
     stage1Desc: "The vocabulary, principles and core techniques every other module builds on.",
     stage2Title: "Stage 2 · Hands-on testing",
@@ -33,7 +33,6 @@
     statModulesInProgress: "Modules in progress",
     statQuizzesAttempted: "Quizzes attempted",
     statGlossaryTerms: "Glossary terms",
-    tutorialModulesHeading: "Tutorial modules",
     badgeNotStarted: "Not started",
     badgeInProgress: "In progress",
     badgeCompleted: "Completed",
@@ -164,7 +163,102 @@
     refPickOs: "Operating system",
     refCopyCommands: "Copy commands",
     refChecklist: "Host security checklist",
-    refLookFor: "Look for:"
+    refLookFor: "Look for:",
+    stage7Title: "Stage 7 · Technical practice",
+    stage7Desc: "SQL, DevTools, logs, Git and mobile: the skills that show where a defect really is.",
+    navSearch: "Search",
+    skipToContent: "Skip to content",
+    ctaStart: "Start with Module 1",
+    ctaPractice: "Open the Practice Lab",
+    courseProgress: "Course progress: {n} of {m} modules completed",
+    themeLabel: "Theme",
+    themeSystem: "Auto",
+    themeLight: "Light",
+    themeDark: "Dark",
+    tocHeading: "In this module",
+    minRead: "about {n} min read",
+    weakHeading: "Modules to review",
+    weakIntro: "You missed questions from these modules:",
+    searchTitle: "Search the course",
+    searchIntro: "Find a lesson or a glossary term. Press Ctrl+K (⌘K on a Mac) to open search from any page.",
+    searchField: "What are you looking for?",
+    searchLessons: "Lessons ({n})",
+    searchTerms: "Glossary ({n})",
+    searchStart: "Type at least two characters.",
+    searchCount: "Results: {n}",
+    searchNone: "Nothing found. Try a shorter or a different word.",
+    searchMore: "Showing the first {n}. Add a word to narrow the search.",
+    practiceTitle: "Practice Lab",
+    practiceIntro: "Three exercises that train the core skills: finding defects, choosing test values and reading API responses. Repeat them as often as you like.",
+    bugHeading: "Bug hunt: the order form",
+    bugIntro: "This form breaks its own rules in {m} places. Enter values, submit, then compare the result with the rules and decide: is it a defect?",
+    bugRules: "Rules (the specification)",
+    bugR1: "Name: 2 to 30 characters. Spaces at the start and end don't count.",
+    bugR2: "Age: a whole number from 18 to 99.",
+    bugR3: "Email: text, then @, then a domain that contains a dot, such as ann@example.com.",
+    bugR4: "Quantity: a whole number from 1 to 10.",
+    bugR5: "Price: 20 per item. From 5 items, 10% off the whole order.",
+    bugR6: "Promo code SAVE5 (optional) takes 5 off the total. Upper and lower case are the same.",
+    bugName: "Name",
+    bugAge: "Age",
+    bugEmail: "Email",
+    bugQty: "Quantity",
+    bugPromo: "Promo code",
+    bugSubmit: "Submit order",
+    bugAccepted: "The form says: order accepted. Total: {total}",
+    bugRejected: "The form says: order rejected. Check: {fields}",
+    bugAsk: "Does this result follow the rules?",
+    bugReport: "No, report a defect",
+    bugPass: "Yes, it's correct",
+    bugNew: "Defect confirmed: {text}",
+    bugKnown: "That is a defect, but you have already reported it. Try other values.",
+    bugFalse: "Not a defect: this result follows every rule. A false report costs the team time, so compare with the rules once more.",
+    bugMissed: "Look again: this result breaks at least one rule.",
+    bugOk: "Right, this result follows the rules. Now try a value closer to a limit.",
+    bugCount: "Defects found: {n} of {m}",
+    bugHint: "Give me a hint",
+    bugHintText: "Look more closely at rule {n}. Try values at its limits and unusual formats.",
+    bugAll: "You found every defect. Next step: write one up in the QA Toolkit.",
+    bugRestart: "Start over",
+    bugB1: "a name made only of spaces is accepted (rule 1).",
+    bugB2: "a name of exactly 30 characters is rejected (rule 1).",
+    bugB3: "age 18 is rejected although it is allowed (rule 2).",
+    bugB4: "an age that is not a whole number is accepted (rule 2).",
+    bugB5: "an email whose domain has no dot is accepted (rule 3).",
+    bugB6: "quantity 0 is accepted (rule 4).",
+    bugB7: "the discount is missing at exactly 5 items (rule 5).",
+    bugB8: "the promo code is ignored unless it is in upper case (rule 6).",
+    bvaHeading: "Boundary value drill",
+    bvaIntro: "Two-value analysis takes each boundary and its neighbor outside the range. Three-value analysis takes each boundary and both of its neighbors.",
+    bvaMethod: "Method",
+    bvaTwo: "Two-value analysis",
+    bvaThree: "Three-value analysis",
+    bvaTask: "A field accepts whole numbers from {lo} to {hi}. Which values do you test?",
+    bvaInput: "Your values, separated by commas or spaces",
+    bvaNext: "New range",
+    bvaRight: "Correct. The full set: {v}",
+    bvaMissing: "Missing values: {n}.",
+    bvaExtra: "Not needed for this method: {v}.",
+    bvaEmpty: "Enter whole numbers, for example 4, 5, 20.",
+    scHeading: "Status code drill",
+    scIntro: "Read the situation and choose the status code a well-designed REST API should return.",
+    sc1: "POST /orders creates a new order.",
+    sc2: "DELETE /orders/7 succeeds and the response has no body.",
+    sc3: "The request has no access token, but the endpoint requires one.",
+    sc4: "The token is valid, but this user's role may not delete accounts.",
+    sc5: "GET /orders/999999 asks for an order that never existed.",
+    sc6: "The request body is broken JSON: a closing bracket is missing.",
+    sc7: "Registration with an email address that is already registered.",
+    sc8: "The client sent more requests per minute than the limit allows.",
+    sc9: "The request is valid, but the server code fails with an unhandled exception.",
+    sc10: "The service is down for planned maintenance and says when to retry.",
+    sc11: "A conditional GET with If-None-Match, and the resource has not changed.",
+    sc12: "PATCH is sent to an endpoint that supports only GET.",
+    scChoose: "Which status code fits?",
+    scRight: "Correct: {code}",
+    scWrong: "Not quite. The best fit is {code}",
+    scNext: "Next situation",
+    scScore: "Correct answers: {n} of {m}"
   };
   var EN_CAT_LABELS = {
     "Functional": "Functional",
@@ -276,6 +370,8 @@
     if(menuBtn) menuBtn.textContent = t("menuButton");
     var navEl = document.getElementById("qh-sidebar-inner");
     if(navEl) navEl.setAttribute("aria-label", t("navTutorials"));
+    var skip = document.getElementById("qh-skip");
+    if(skip) skip.textContent = t("skipToContent");
     var footer = document.getElementById("qh-footer");
     if(footer) footer.innerHTML = sanitizeHTML(t("footerText"));
   }
@@ -288,6 +384,7 @@
     render();
   }
 
+  var PRACTICE = window.QAHUB_PRACTICE;
   var PASS_THRESHOLD = 0.7;
   var FINAL_EXAM_SIZE = 20;
 
@@ -297,8 +394,9 @@
   function isObj(o){ return !!o && typeof o === "object" && !Array.isArray(o); }
   // localStorage is attacker-writable (another script on the origin, a shared browser, DevTools), so stored
   // progress is never trusted: it is rebuilt from known module/quiz ids with validated values only.
+  function emptyProgress(){ return { modules:{}, quizzes:{}, practice:{ bugs:[] } }; }
   function sanitizeProgress(p){
-    var clean = { modules:{}, quizzes:{} };
+    var clean = emptyProgress();
     if(!isObj(p)) return clean;
     var mods = window.QAHUB_MODULES || [];
     mods.forEach(function(m){
@@ -309,13 +407,15 @@
       var rec = isObj(p.quizzes) && hasOwn(p.quizzes, k) ? p.quizzes[k] : null;
       if(isObj(rec) && typeof rec.best === "number" && isFinite(rec.best) && rec.best >= 0 && rec.best <= 100) clean.quizzes[k] = { best: Math.round(rec.best) };
     });
+    var bugs = isObj(p.practice) && Array.isArray(p.practice.bugs) ? p.practice.bugs : [];
+    clean.practice.bugs = PRACTICE.BUG_IDS.filter(function(id){ return bugs.indexOf(id) !== -1; });
     return clean;
   }
   function loadProgress(){
     try{
       var raw = localStorage.getItem(STORAGE_KEY);
       return sanitizeProgress(raw ? JSON.parse(raw) : null);
-    }catch(e){ return { modules:{}, quizzes:{} }; }
+    }catch(e){ return emptyProgress(); }
   }
   function saveProgress(p){
     try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); }catch(e){}
@@ -367,14 +467,28 @@
   function scrollBehavior(){
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
   }
+  // Scrolls to a section and moves focus to its heading, so keyboard and screen-reader users continue from there.
+  function goToSection(target, behavior){
+    if(!target) return;
+    target.scrollIntoView({behavior:behavior || scrollBehavior(), block:"start"});
+    var h = target.querySelector("h2, h3");
+    if(h){ h.setAttribute("tabindex", "-1"); h.focus({preventScroll:true}); }
+  }
   function bindAnchorScroll(selector){
     root.querySelectorAll(selector).forEach(function(a){
       a.addEventListener("click", function(e){
+        if(e.ctrlKey || e.metaKey || e.shiftKey) return;   // let "open in new tab" work
         e.preventDefault();
-        var target = document.getElementById(a.getAttribute("href").slice(1));
-        if(target) target.scrollIntoView({behavior:scrollBehavior(), block:"start"});
+        goToSection(document.getElementById(a.getAttribute("data-target") || a.getAttribute("href").slice(1)));
+        if(a.hasAttribute("data-target")) history.replaceState(null, "", a.getAttribute("href"));   // keeps the address shareable
       });
     });
+  }
+  // Text of an HTML fragment, parsed in an inert template (used for search and reading time).
+  function plainText(html){
+    var tpl = document.createElement("template");
+    tpl.innerHTML = html.replace(/<\/(p|li|td|th|tr|pre|div)>/g, " $&");
+    return tpl.content.textContent.replace(/\s+/g, " ").trim();
   }
   // Best-score badge: green only when the pass threshold was met, otherwise a neutral "attempted".
   function quizBadge(score){
@@ -395,9 +509,12 @@
     var wrap = document.getElementById("qh-sidebar-inner");
     var MODULES = curModules();
     var html = "";
-    // Order: the frequent destinations first (dashboard, practice, toolkit), then the modules, then the rarely used language picker.
+    // Order: search, the frequent destinations, then the modules; language and theme stay in view at the bottom.
+    var searchActive = activeRoute === "search";
+    html += '<a class="nav-search'+(searchActive?' active':'')+'" href="#/search"'+(searchActive?' aria-current="page"':'')+'><span>'+esc(t("navSearch"))+'</span><kbd aria-hidden="true">'+(IS_MAC?"⌘K":"Ctrl K")+'</kbd></a>';
     html += '<div class="nav-group">';
     html += navLink("#/home", t("navDashboard"), activeRoute==="home", null);
+    html += navLink("#/practice", t("navPractice"), activeRoute==="practice", null);
     html += navLink("#/quiz", t("navQuizzes"), activeRoute==="quiz-picker", null);
     html += navLink("#/glossary", t("navGlossary"), activeRoute==="glossary", null);
     html += navLink("#/toolkit", t("navToolkit"), activeRoute==="toolkit", null);
@@ -411,15 +528,22 @@
       html += '<a class="nav-link'+(isActive?' active':'')+'" href="#/module/'+esc(m.id)+'"'+(isActive?' aria-current="page"':'')+'><span class="num">'+esc(m.num)+'</span><span>'+esc(m.title)+'</span><span class="status-dot '+dotClass+'" aria-hidden="true"></span>'+(statusText?'<span class="sr-only">'+esc(statusText)+'</span>':'')+'</a>';
     });
     html += '</div>';
-    html += '<div class="nav-group lang-switcher"><select id="qh-lang-select" class="filter-select" aria-label="'+esc(t("langLabel"))+'">';
+    html += '<div class="nav-settings"><select id="qh-lang-select" class="filter-select" aria-label="'+esc(t("langLabel"))+'">';
     availableLocales().forEach(function(l){
       html += '<option value="'+l.code+'" '+(l.code===currentLocale?'selected':'')+'>'+esc(l.label)+'</option>';
     });
+    html += '</select>';
+    html += '<select id="qh-theme-select" class="filter-select" aria-label="'+esc(t("themeLabel"))+'">';
+    [["system","themeSystem"],["light","themeLight"],["dark","themeDark"]].forEach(function(m){
+      html += '<option value="'+m[0]+'"'+(window.QAHUB_THEME.get()===m[0]?' selected':'')+'>'+esc(t(m[1]))+'</option>';
+    });
     html += '</select></div>';
     wrap.innerHTML = html;
+    document.getElementById("qh-theme-select").addEventListener("change", function(e){ window.QAHUB_THEME.set(e.target.value); });
     var langSelect = document.getElementById("qh-lang-select");
     if(langSelect) langSelect.addEventListener("change", function(e){ setLocale(e.target.value); });
   }
+  var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || "");
   function navLink(href, label, active, num){
     return '<a class="nav-link'+(active?' active':'')+'" href="'+href+'"'+(active?' aria-current="page"':'')+'>'+(num!=null?'<span class="num">'+num+'</span>':'')+'<span>'+esc(label)+'</span></a>';
   }
@@ -429,12 +553,14 @@
     var h = location.hash.replace(/^#\/?/, "");
     var parts = h.split("/").filter(Boolean);
     if(parts.length === 0) return { name:"home" };
-    if(parts[0] === "module" && parts[1]) return { name:"module", id: parts[1] };
+    if(parts[0] === "module" && parts[1]) return { name:"module", id: parts[1], lesson: /^\d{1,3}$/.test(parts[2] || "") ? parseInt(parts[2], 10) : 0 };
     if(parts[0] === "quiz" && parts[1] === "final") return { name:"quiz-run", id:"final" };
     if(parts[0] === "quiz" && parts[1]) return { name:"quiz-run", id: parts[1] };
     if(parts[0] === "quiz") return { name:"quiz-picker" };
     if(parts[0] === "glossary") return { name:"glossary" };
     if(parts[0] === "toolkit") return { name:"toolkit" };
+    if(parts[0] === "practice") return { name:"practice" };
+    if(parts[0] === "search") return { name:"search" };
     return { name:"home" };
   }
 
@@ -443,10 +569,11 @@
     var activeKey = route.name === "module" ? "module:"+route.id :
       (route.name === "quiz-picker" || route.name === "quiz-run" ? "quiz-picker" :
       (route.name === "glossary" ? "glossary" :
-      (route.name === "toolkit" ? "toolkit" : "home")));
+      (["toolkit","practice","search"].indexOf(route.name) !== -1 ? route.name : "home")));
     renderSidebar(activeKey);
     document.getElementById("qh-sidebar").classList.remove("open");
     document.getElementById("qh-menu-btn").setAttribute("aria-expanded", "false");
+    if(tocObserver){ tocObserver.disconnect(); tocObserver = null; }
     window.scrollTo(0,0);
     if(route.name === "home") renderHome();
     else if(route.name === "module") renderModule(route.id);
@@ -454,12 +581,17 @@
     else if(route.name === "quiz-run") renderQuizRun(route.id);
     else if(route.name === "glossary") renderGlossary();
     else if(route.name === "toolkit") renderToolkit();
+    else if(route.name === "practice") renderPractice();
+    else if(route.name === "search") renderSearch();
     else renderHome();
     // Keyboard and screen-reader users land on the new page's heading (skipped on first load).
-    if(rendered && route.name !== "quiz-run") focusHeading();
+    var lesson = route.name === "module" && route.lesson ? document.getElementById("lesson-" + (route.lesson - 1)) : null;
+    if(lesson) goToSection(lesson, "auto");
+    else if(rendered && route.name !== "quiz-run" && route.name !== "search") focusHeading();
     rendered = true;
   }
   var rendered = false;
+  var tocObserver = null;
   function focusHeading(){
     var h = root.querySelector("h1, h2");
     if(h){ h.setAttribute("tabindex", "-1"); h.focus({preventScroll:true}); }
@@ -488,31 +620,21 @@
     html += '<div class="hero-eyebrow">'+esc(t("heroEyebrow"))+'</div>';
     html += '<h1>'+esc(t("homeTitle"))+'</h1>';
     html += '<p class="lede">'+esc(t("homeIntro"))+'</p>';
-    // Resume point: the first module (in course order) that isn't completed yet.
+    // One clear next step: the first module, or the first one (in course order) that isn't completed yet.
+    var started = completed > 0 || inProgress > 0;
     var resume = MODULES.filter(function(m){ return moduleStatus(m.id) !== "completed"; })[0];
-    if(resume && (completed > 0 || inProgress > 0)){
-      html += '<div class="continue-row"><a class="btn" href="#/module/'+esc(resume.id)+'">'+esc(tf("ctaContinue",{title:resume.title}))+' &rarr;</a></div>';
-    }
+    html += '<div class="cta-row tight left continue-row">';
+    if(resume) html += '<a class="btn" href="#/module/'+esc(resume.id)+'">'+esc(started ? tf("ctaContinue",{title:resume.title}) : t("ctaStart"))+' &rarr;</a>';
+    else html += '<a class="btn" href="#/quiz/final">'+esc(t("ctaFinalExam"))+' &rarr;</a>';
+    html += '<a class="btn secondary" href="#/practice">'+esc(t("ctaPractice"))+'</a>';
+    html += '</div>';
+    var progressLabel = tf("courseProgress",{n:completed,m:MODULES.length});
+    html += '<div class="progress-bar course-progress" role="progressbar" aria-label="'+esc(progressLabel)+'" aria-valuemin="0" aria-valuemax="'+MODULES.length+'" aria-valuenow="'+completed+'"><div id="qh-course-bar"></div></div>';
     html += '<div class="stat-row">';
     html += statTile(completed+" / "+MODULES.length, t("statModulesCompleted"));
     html += statTile(inProgress, t("statModulesInProgress"));
     html += statTile(quizzesTaken, t("statQuizzesAttempted"));
     html += statTile(GLOSSARY.length, t("statGlossaryTerms"));
-    html += '</div>';
-    html += '<h2 class="h2-section">'+esc(t("tutorialModulesHeading"))+'</h2>';
-    html += '<div class="dashboard-grid">';
-    MODULES.forEach(function(m){
-      var status = moduleStatus(m.id);
-      var badgeClass = status.replace("_","-");
-      var badgeLabel = status === "not-started" ? t("badgeNotStarted") : (status === "in-progress" ? t("badgeInProgress") : t("badgeCompleted"));
-      var qScore = bestScore(m.id);
-      html += '<a class="card" href="#/module/'+esc(m.id)+'">';
-      html += '<span class="card-num">'+esc(t("moduleWord"))+' '+pad2(m.num)+'</span>';
-      html += '<h3>'+esc(m.title)+'</h3>';
-      html += '<p>'+esc(m.summary)+'</p>';
-      html += '<div class="card-foot"><span class="badge '+badgeClass+'">'+esc(badgeLabel)+'</span>'+(qScore!=null?'<span class="score-pill">'+esc(tf("bestScoreLabel",{pct:qScore}))+'</span>':'')+'</div>';
-      html += '</a>';
-    });
     html += '</div>';
     html += renderLearningPath(MODULES);
     html += '<div class="cta-row wide">';
@@ -521,12 +643,13 @@
     html += '<a class="btn secondary" href="#/toolkit">'+esc(t("ctaToolkit"))+'</a>';
     html += '</div>';
     // Progress lives only in this browser, so the learner needs a way to clear it (two-step: no blocking dialog).
-    var hasProgress = completed > 0 || inProgress > 0 || quizzesTaken > 0;
+    var hasProgress = started || quizzesTaken > 0 || progress.practice.bugs.length > 0;
     if(hasProgress){
       html += '<div class="cta-row tight"><button class="btn ghost" id="qh-reset" type="button">'+esc(t("resetProgress"))+'</button></div>';
     }
     html += '<p class="reset-note" id="qh-reset-note" role="status" aria-live="polite"></p>';
     root.innerHTML = html;
+    document.getElementById("qh-course-bar").style.width = Math.round(completed / MODULES.length * 100) + "%";
     var resetBtn = document.getElementById("qh-reset");
     if(resetBtn){
       var armed = false;
@@ -536,7 +659,7 @@
           resetBtn.textContent = t("resetConfirm");
           return;
         }
-        progress = { modules:{}, quizzes:{} };
+        progress = emptyProgress();
         saveProgress(progress);
         renderSidebar("home");
         renderHome();
@@ -552,25 +675,28 @@
       });
     }
   }
-  var PATH_STAGES = [[1,2,3],[4,5,6],[7,8],[9,10,11],[12],[13]];
+  var PATH_STAGES = [[1,2,3],[4,5,6],[7,8],[9,10,11],[12],[13],[14]];
+  // The dashboard's only module list: cards grouped by stage, so nothing appears twice.
   function renderLearningPath(MODULES){
-    var QUIZZES = curQuizzes();
     var html = '<h2 class="h2-section">'+esc(t("pathHeading"))+'</h2>';
     html += '<p class="lede">'+esc(t("pathIntro"))+'</p>';
     PATH_STAGES.forEach(function(nums, i){
-      html += '<section class="path-stage"><h3>'+esc(t("stage"+(i+1)+"Title"))+'</h3>';
-      html += '<p class="path-stage-desc">'+esc(t("stage"+(i+1)+"Desc"))+'</p>';
+      html += '<section class="path-stage" aria-labelledby="qh-stage-'+(i+1)+'"><h3 id="qh-stage-'+(i+1)+'">'+esc(t("stage"+(i+1)+"Title"))+'</h3>';
+      html += '<p class="path-stage-desc">'+esc(t("stage"+(i+1)+"Desc"))+'</p><div class="dashboard-grid">';
       nums.forEach(function(num){
         var m = MODULES.filter(function(x){ return x.num === num; })[0];
-        if(!m) return;
-        var qs = (QUIZZES[m.id] || []).length;
-        html += '<div class="path-module"><a href="#/module/'+esc(m.id)+'"><strong>'+esc(t("crumbModule"))+' '+esc(m.num)+' — '+esc(m.title)+'</strong></a>';
-        html += '<p>'+esc(m.overview || m.summary)+'</p>';
-        html += '<div class="path-meta">'+esc(tf("lessonsCount",{n:m.lessons.length}))+(qs?' · <a href="#/quiz/'+esc(m.id)+'">'+esc(tf("quizQsCount",{n:qs}))+'</a>':'')+'</div></div>';
+        if(m) html += moduleCard(m);
       });
-      html += '</section>';
+      html += '</div></section>';
     });
     return html;
+  }
+  function moduleCard(m){
+    var status = moduleStatus(m.id), qScore = bestScore(m.id);
+    var label = status === "not-started" ? t("badgeNotStarted") : (status === "in-progress" ? t("badgeInProgress") : t("badgeCompleted"));
+    return '<a class="card" href="#/module/'+esc(m.id)+'"><span class="card-num">'+esc(t("moduleWord"))+' '+pad2(m.num)+' · '+esc(tf("lessonsCount",{n:m.lessons.length}))+'</span>' +
+      '<h4>'+esc(m.title)+'</h4><p>'+esc(m.summary)+'</p>' +
+      '<div class="card-foot"><span class="badge '+status+'">'+esc(label)+'</span>'+(qScore!=null?'<span class="score-pill">'+esc(tf("bestScoreLabel",{pct:qScore}))+'</span>':'')+'</div></a>';
   }
   function statTile(num, label){
     return '<div class="stat-tile"><div class="stat-num">'+esc(num)+'</div><div class="stat-label">'+esc(label)+'</div></div>';
@@ -589,6 +715,8 @@
     html += '<div class="crumb"><a href="#/home">'+esc(t("navDashboard"))+'</a> / '+esc(t("crumbModule"))+' '+m.num+'</div>';
     setTitle(m.title);
     html += '<h1>'+esc(m.title)+'</h1>';
+    var quizLen = (curQuizzes()[m.id] || []).length;
+    html += '<p class="module-meta">'+[tf("lessonsCount",{n:m.lessons.length}), tf("minRead",{n:readingMinutes(m)}), tf("quizQsCount",{n:quizLen})].map(esc).join(" · ")+'</p>';
     if(m.overview){
       html += '<p class="lede">'+esc(m.overview)+'</p>';
     }
@@ -596,16 +724,16 @@
     if(m.callout){
       html += '<div class="callout reading"><div class="eyebrow">'+esc(m.callout.label)+'</div><p>'+sanitizeHTML(m.callout.body)+'</p></div>';
     }
-    html += '<div class="lesson-nav">';
+    html += '<div class="module-layout"><nav class="toc" aria-label="'+esc(t("tocHeading"))+'"><details id="qh-toc"><summary>'+esc(t("tocHeading"))+'</summary><ol>';
     m.lessons.forEach(function(l, i){
-      html += '<a class="lesson-pill" href="#lesson-'+i+'">'+esc(l.h)+'</a>';
+      html += '<li><a href="#/module/'+esc(m.id)+'/'+(i+1)+'" data-target="lesson-'+i+'">'+esc(l.h)+'</a></li>';
     });
-    html += '</div>';
+    html += '</ol></details></nav><div class="module-body">';
     m.lessons.forEach(function(l, i){
       html += '<section class="lesson" id="lesson-'+i+'"><h2>'+esc(l.h)+'</h2>'+sanitizeHTML(l.body)+'</section>';
     });
     var status = moduleStatus(id);
-    html += '<div class="cta-row stack">';
+    html += '</div></div><div class="cta-row stack">';
     if(status !== "completed"){
       html += '<button class="btn secondary" id="qh-mark-complete" type="button">'+esc(t("markComplete"))+'</button>';
     } else {
@@ -620,7 +748,8 @@
     html += '</div>';
     root.innerHTML = html;
     enhanceContent();
-    bindAnchorScroll(".lesson-pill");
+    bindAnchorScroll(".toc a");
+    setUpToc();
     // Completion is a toggle, and focus follows the control that replaces the one just used.
     var btn = document.getElementById("qh-mark-complete");
     if(btn) btn.addEventListener("click", function(){
@@ -636,6 +765,33 @@
       var again = document.getElementById("qh-mark-complete");
       if(again) again.focus({preventScroll:true});
     });
+  }
+
+  function readingMinutes(m){
+    var words = m.lessons.reduce(function(n, l){ return n + plainText(l.body).split(" ").length; }, 0);
+    return Math.max(1, Math.round(words / 200));
+  }
+  // Contents list: always open beside the lessons on wide screens, collapsed above them on narrow ones; marks the lesson in view.
+  var wideLayout = window.matchMedia("(min-width: 1180px)");
+  function syncToc(){
+    var toc = document.getElementById("qh-toc");
+    if(toc) toc.open = wideLayout.matches;
+  }
+  wideLayout.addEventListener("change", syncToc);
+  function setUpToc(){
+    syncToc();
+    if(tocObserver) tocObserver.disconnect();
+    if(!window.IntersectionObserver) return;
+    var visible = {};
+    var links = root.querySelectorAll(".toc a");
+    tocObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ visible[e.target.id] = e.isIntersecting; });
+      var current = null;
+      links.forEach(function(a){ if(!current && visible[a.getAttribute("data-target")]) current = a; });
+      if(!current) return;
+      links.forEach(function(a){ if(a === current) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    }, { rootMargin: "-80px 0px -60% 0px" });
+    root.querySelectorAll(".lesson").forEach(function(l){ tocObserver.observe(l); });
   }
 
   // ---------- Quiz picker ----------
@@ -677,7 +833,7 @@
       // The remaining slots are filled at random from what is left.
       var firsts = [], rest = [];
       MODULES.forEach(function(m){
-        var bank = shuffle((QUIZZES[m.id]||[]).map(function(q){ return Object.assign({}, q, { source: m.title }); }));
+        var bank = shuffle((QUIZZES[m.id]||[]).map(function(q){ return Object.assign({}, q, { source: m.title, sourceId: m.id }); }));
         if(bank.length) firsts.push(bank.shift());
         rest = rest.concat(bank);
       });
@@ -691,7 +847,7 @@
   function prepQuestion(q){
     var opts = q.options.map(function(text, i){ return { text: text, isCorrect: i === q.correct }; });
     opts = shuffle(opts);
-    return { q: q.q, explain: q.explain, source: q.source, options: opts, selectedIndex: null, answeredIndex: null };
+    return { q: q.q, explain: q.explain, source: q.source, sourceId: q.sourceId, options: opts, selectedIndex: null, answeredIndex: null };
   }
   function renderQuizRun(quizId){
     // Only "final" and real module ids are quizzes; anything else in the URL falls back to the picker.
@@ -810,6 +966,18 @@
     html += '<button class="btn" id="qh-retry">'+esc(t("retakeQuiz"))+'</button>';
     html += '<a class="btn secondary" href="#/quiz">'+esc(t("backToQuizzes"))+'</a>';
     html += '</div></div>';
+    // Final Exam only: where to go next, one link per module with a wrong answer.
+    var weak = [];
+    st.questions.forEach(function(q){
+      if(q.sourceId && !(q.answeredIndex != null && q.options[q.answeredIndex].isCorrect) && weak.indexOf(q.sourceId) === -1) weak.push(q.sourceId);
+    });
+    if(weak.length){
+      html += '<section class="tool" id="qh-weak"><h2>'+esc(t("weakHeading"))+'</h2><p>'+esc(t("weakIntro"))+'</p><ul>';
+      curModules().forEach(function(m){
+        if(weak.indexOf(m.id) !== -1) html += '<li><a href="#/module/'+esc(m.id)+'">'+esc(t("crumbModule"))+' '+esc(m.num)+' — '+esc(m.title)+'</a></li>';
+      });
+      html += '</ul></section>';
+    }
     html += '<h2>'+esc(t("reviewHeading"))+'</h2>';
     st.questions.forEach(function(q, i){
       var correctOpt = q.options.filter(function(o){return o.isCorrect;})[0];
@@ -927,6 +1095,226 @@
       html += '</div>';
     });
     listWrap.innerHTML = html;
+  }
+
+  // ---------- Course search ----------
+  var SEARCH_LIMIT = 30;
+  var searchState = { query: "" };
+  var searchCache = {};
+  function searchIndex(){
+    if(searchCache[currentLocale]) return searchCache[currentLocale];
+    var items = [];
+    curModules().forEach(function(m){
+      m.lessons.forEach(function(l, i){
+        items.push({ kind: "lesson", title: l.h, text: plainText(l.body), where: t("crumbModule") + " " + m.num + " · " + m.title, href: "#/module/" + m.id + "/" + (i + 1) });
+      });
+    });
+    curGlossary().forEach(function(g){
+      items.push({ kind: "term", title: g.term, text: g.def, where: (g.aliases || []).join(", "), href: "#/glossary" });
+    });
+    items.forEach(function(it){
+      it.titleLow = (it.title + " " + (it.kind === "term" ? it.where : "")).toLowerCase();
+      it.textLow = it.text.toLowerCase();
+    });
+    return (searchCache[currentLocale] = items);
+  }
+  // Every word must occur; matches in the title come before matches in the text.
+  function searchCourse(query){
+    var words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    return searchIndex().filter(function(it){
+      return words.every(function(w){ return it.titleLow.indexOf(w) !== -1 || it.textLow.indexOf(w) !== -1; });
+    }).map(function(it, i){
+      return { it: it, i: i, rank: words.every(function(w){ return it.titleLow.indexOf(w) !== -1; }) ? 0 : 1 };
+    }).sort(function(a, b){ return a.rank - b.rank || a.i - b.i; }).map(function(x){ return x.it; });
+  }
+  function snippet(it, word){
+    var at = it.textLow.indexOf(word), start = at > 60 ? it.text.lastIndexOf(" ", at - 50) + 1 : 0;
+    var more = start + 190 < it.text.length;
+    var end = more ? Math.max(it.text.lastIndexOf(" ", start + 190), at + word.length) : it.text.length;
+    return (start ? "… " : "") + highlight(it.text.slice(start, end), word) + (more ? " …" : "");
+  }
+  function renderSearch(){
+    setTitle(t("searchTitle"));
+    var html = '<div class="crumb"><a href="#/home">'+esc(t("navDashboard"))+'</a> / '+esc(t("navSearch"))+'</div>';
+    html += '<h1>'+esc(t("searchTitle"))+'</h1><p class="lede">'+esc(t("searchIntro"))+'</p>';
+    html += '<div role="search" class="field wide"><label for="qh-course-search">'+esc(t("searchField"))+'</label>';
+    html += '<input class="search-input" id="qh-course-search" type="search" autocomplete="off" value="'+esc(searchState.query)+'"></div>';
+    html += '<p class="glossary-count" id="qh-search-count" role="status" aria-live="polite"></p><div id="qh-search-out"></div>';
+    root.innerHTML = html;
+    var input = document.getElementById("qh-course-search");
+    input.addEventListener("input", function(){ searchState.query = input.value; renderSearchResults(); });
+    renderSearchResults();
+    input.focus({preventScroll:true});
+    input.select();
+  }
+  function renderSearchResults(){
+    var q = searchState.query.trim(), out = document.getElementById("qh-search-out"), count = document.getElementById("qh-search-count");
+    if(q.length < 2){ count.textContent = t("searchStart"); out.innerHTML = ""; return; }
+    var hits = searchCourse(q), word = q.toLowerCase().split(/\s+/)[0];
+    count.textContent = hits.length ? tf("searchCount", { n: hits.length }) : t("searchNone");
+    var html = "";
+    [["lesson", "searchLessons"], ["term", "searchTerms"]].forEach(function(g){
+      var list = hits.filter(function(it){ return it.kind === g[0]; });
+      if(!list.length) return;
+      html += '<section class="search-group"><h2>'+esc(tf(g[1], { n: list.length }))+'</h2>';
+      if(list.length > SEARCH_LIMIT) html += '<p class="tool-legend">'+esc(tf("searchMore", { n: SEARCH_LIMIT }))+'</p>';
+      html += '<ul class="search-results">';
+      list.slice(0, SEARCH_LIMIT).forEach(function(it){
+        html += '<li><a href="'+esc(it.href)+'"'+(it.kind === "term" ? ' data-term="'+esc(it.title)+'"' : '')+'>'+highlight(it.title, word)+'</a>';
+        html += (it.where ? '<div class="search-where">'+esc(it.where)+'</div>' : '')+'<p>'+snippet(it, word)+'</p></li>';
+      });
+      html += '</ul></section>';
+    });
+    out.innerHTML = html;
+    // A glossary hit opens the glossary already filtered to that term.
+    out.querySelectorAll("a[data-term]").forEach(function(a){
+      a.addEventListener("click", function(){ glossaryState = { query: a.getAttribute("data-term"), cat: "all" }; });
+    });
+  }
+
+  // ---------- Practice Lab ----------
+  // The rules of each exercise live in practice.js; this part only renders. Learner input is written back through esc() or textContent.
+  var BUG_FIELDS = [["name", "bugName", "Ann Lee"], ["age", "bugAge", "30"], ["email", "bugEmail", "ann@example.com"], ["qty", "bugQty", "1"], ["promo", "bugPromo", ""]];
+  function renderPractice(){
+    setTitle(t("practiceTitle"));
+    var total = PRACTICE.BUG_IDS.length, h = "";
+    h += '<div class="crumb"><a href="#/home">'+esc(t("navDashboard"))+'</a> / '+esc(t("practiceTitle"))+'</div>';
+    h += '<h1>'+esc(t("practiceTitle"))+'</h1><p class="lede">'+esc(t("practiceIntro"))+'</p>';
+    h += '<nav class="lesson-nav" aria-label="'+esc(t("practiceTitle"))+'">';
+    [["pl-bug", "bugHeading"], ["pl-bva", "bvaHeading"], ["pl-sc", "scHeading"]].forEach(function(p){
+      h += '<a class="lesson-pill" href="#'+p[0]+'">'+esc(t(p[1]))+'</a>';
+    });
+    h += '</nav>';
+
+    // 1. Bug hunt
+    h += '<section class="tool" id="pl-bug" aria-labelledby="pl-bug-h"><h2 id="pl-bug-h">'+esc(t("bugHeading"))+'</h2>';
+    h += '<p>'+esc(tf("bugIntro", { m: total }))+'</p><div class="record-grid"><div><h3 class="first">'+esc(t("bugRules"))+'</h3><ol class="rules">';
+    for(var r = 1; r <= 6; r++) h += '<li>'+esc(t("bugR" + r))+'</li>';
+    h += '</ol></div><form id="pl-bug-form" novalidate autocomplete="off">';
+    BUG_FIELDS.forEach(function(f){
+      h += fieldHTML("pl-bug-" + f[0], t(f[1]), '<input type="text" id="pl-bug-'+f[0]+'" value="'+esc(f[2])+'" autocomplete="off" spellcheck="false">');
+    });
+    h += '<button class="btn" type="submit">'+esc(t("bugSubmit"))+'</button></form></div>';
+    h += '<div id="pl-bug-result" role="status" aria-live="polite"></div>';
+    h += '<div class="cta-row tight left" id="pl-bug-verdict" hidden><button class="btn" type="button" id="pl-bug-report">'+esc(t("bugReport"))+'</button><button class="btn secondary" type="button" id="pl-bug-pass">'+esc(t("bugPass"))+'</button></div>';
+    h += '<p class="tool-status" id="pl-bug-msg" role="status" aria-live="polite"></p>';
+    h += '<h3 id="pl-bug-count"></h3><ul id="pl-bug-list"></ul>';
+    h += '<div class="cta-row tight left"><button class="btn ghost" type="button" id="pl-bug-hint">'+esc(t("bugHint"))+'</button><button class="btn ghost" type="button" id="pl-bug-reset">'+esc(t("bugRestart"))+'</button></div></section>';
+
+    // 2. Boundary values
+    h += '<section class="tool" id="pl-bva" aria-labelledby="pl-bva-h"><h2 id="pl-bva-h">'+esc(t("bvaHeading"))+'</h2><p>'+esc(t("bvaIntro"))+'</p>';
+    h += fieldHTML("pl-bva-method", t("bvaMethod"), '<select id="pl-bva-method">'+listOptions([["two", t("bvaTwo")], ["three", t("bvaThree")]], "two")+'</select>');
+    h += '<p class="task" id="pl-bva-task" role="status" aria-live="polite"></p><form id="pl-bva-form" novalidate>';
+    h += fieldHTML("pl-bva-input", t("bvaInput"), '<input type="text" id="pl-bva-input" autocomplete="off">');
+    h += '<div class="cta-row tight left"><button class="btn" type="submit">'+esc(t("checkAnswer"))+'</button><button class="btn secondary" type="button" id="pl-bva-next">'+esc(t("bvaNext"))+'</button></div></form>';
+    h += '<p class="tool-status" id="pl-bva-msg" role="status" aria-live="polite"></p></section>';
+
+    // 3. Status codes
+    h += '<section class="tool" id="pl-sc" aria-labelledby="pl-sc-h"><h2 id="pl-sc-h">'+esc(t("scHeading"))+'</h2><p>'+esc(t("scIntro"))+'</p>';
+    h += '<p class="task" id="pl-sc-task" tabindex="-1"></p><div class="code-options" id="pl-sc-opts" role="group" aria-label="'+esc(t("scChoose"))+'"></div>';
+    h += '<p class="tool-status" id="pl-sc-msg" role="status" aria-live="polite"></p>';
+    h += '<div class="cta-row tight left"><button class="btn" type="button" id="pl-sc-next" hidden>'+esc(t("scNext"))+'</button></div><p class="tool-legend" id="pl-sc-score"></p></section>';
+    root.innerHTML = h;
+    bindAnchorScroll(".lesson-pill");
+    setUpBugHunt(total);
+    setUpBoundaryDrill();
+    setUpStatusDrill();
+  }
+  function byId(id){ return document.getElementById(id); }
+  function setUpBugHunt(total){
+    var last = null, msg = byId("pl-bug-msg");
+    function capitalize(s){ return s.charAt(0).toLocaleUpperCase(currentLocale) + s.slice(1); }
+    function showFound(){
+      var found = progress.practice.bugs;
+      byId("pl-bug-count").textContent = tf("bugCount", { n: found.length, m: total });
+      byId("pl-bug-list").innerHTML = found.map(function(id){ return "<li>" + esc(capitalize(t("bug" + id))) + "</li>"; }).join("");
+      byId("pl-bug-hint").disabled = found.length === total;
+    }
+    function verdict(isReport){
+      var fresh = last.bugs.filter(function(id){ return progress.practice.bugs.indexOf(id) === -1; });
+      if(!isReport) msg.textContent = last.bugs.length ? t("bugMissed") : t("bugOk");
+      else if(!last.bugs.length) msg.textContent = t("bugFalse");
+      else if(!fresh.length) msg.textContent = t("bugKnown");
+      else {
+        progress.practice.bugs = PRACTICE.BUG_IDS.filter(function(id){ return fresh.indexOf(id) !== -1 || progress.practice.bugs.indexOf(id) !== -1; });
+        saveProgress(progress);
+        msg.textContent = fresh.map(function(id){ return tf("bugNew", { text: t("bug" + id) }); }).join(" ") + (progress.practice.bugs.length === total ? " " + t("bugAll") : "");
+        showFound();
+      }
+    }
+    byId("pl-bug-form").addEventListener("submit", function(e){
+      e.preventDefault();
+      var input = {};
+      BUG_FIELDS.forEach(function(f){ input[f[0]] = byId("pl-bug-" + f[0]).value; });
+      last = PRACTICE.judge(input);
+      var names = BUG_FIELDS.filter(function(f){ return last.fields.indexOf(f[0]) !== -1; }).map(function(f){ return t(f[1]); }).join(", ");
+      byId("pl-bug-result").innerHTML = '<div class="result-box"><p class="result-main">' + esc(last.accepted ? tf("bugAccepted", { total: last.total.toFixed(2) }) : tf("bugRejected", { fields: names })) +
+        '</p><p class="result-note">' + esc(t("bugAsk")) + "</p></div>";
+      byId("pl-bug-verdict").hidden = false;
+      msg.textContent = "";
+    });
+    byId("pl-bug-report").addEventListener("click", function(){ verdict(true); });
+    byId("pl-bug-pass").addEventListener("click", function(){ verdict(false); });
+    byId("pl-bug-hint").addEventListener("click", function(){
+      var next = PRACTICE.BUG_IDS.filter(function(id){ return progress.practice.bugs.indexOf(id) === -1; })[0];
+      if(next) msg.textContent = tf("bugHintText", { n: PRACTICE.BUG_RULE[next] });
+    });
+    byId("pl-bug-reset").addEventListener("click", function(){
+      progress.practice.bugs = [];
+      saveProgress(progress);
+      renderPractice();
+      byId("pl-bug-name").focus();
+    });
+    showFound();
+  }
+  function setUpBoundaryDrill(){
+    var range = null, msg = byId("pl-bva-msg"), input = byId("pl-bva-input");
+    function next(){
+      var lo = 1 + Math.floor(Math.random() * 50);
+      range = { lo: lo, hi: lo + 5 + Math.floor(Math.random() * 95) };
+      byId("pl-bva-task").textContent = tf("bvaTask", range);
+      input.value = ""; msg.textContent = "";
+    }
+    byId("pl-bva-form").addEventListener("submit", function(e){
+      e.preventDefault();
+      var r = PRACTICE.checkBoundary(input.value, range.lo, range.hi, byId("pl-bva-method").value);
+      if(!r.valid) msg.textContent = t("bvaEmpty");
+      else if(r.ok) msg.textContent = tf("bvaRight", { v: r.want.join(", ") });
+      else msg.textContent = [r.missing.length ? tf("bvaMissing", { n: r.missing.length }) : "", r.extra.length ? tf("bvaExtra", { v: r.extra.join(", ") }) : ""].filter(Boolean).join(" ");
+    });
+    byId("pl-bva-method").addEventListener("change", function(){ msg.textContent = ""; });
+    byId("pl-bva-next").addEventListener("click", function(){ next(); input.focus(); });
+    next();
+  }
+  function setUpStatusDrill(){
+    var queue = [], item = null, right = 0, done = 0, nextBtn = byId("pl-sc-next");
+    function codeName(c){ return c + " " + PRACTICE.STATUS_TEXT[c]; }
+    function next(moveFocus){
+      if(!queue.length) queue = shuffle(PRACTICE.STATUS_ITEMS);
+      item = queue.pop();
+      byId("pl-sc-task").textContent = t("sc" + item.n);
+      byId("pl-sc-msg").textContent = "";
+      nextBtn.hidden = true;
+      byId("pl-sc-opts").innerHTML = item.options.map(function(c){ return '<button class="btn secondary" type="button" data-code="'+c+'">'+esc(codeName(c))+'</button>'; }).join("");
+      byId("pl-sc-opts").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ answer(parseInt(b.getAttribute("data-code"), 10)); }); });
+      byId("pl-sc-score").textContent = tf("scScore", { n: right, m: done });
+      if(moveFocus) byId("pl-sc-task").focus({preventScroll:true});
+    }
+    function answer(code){
+      var ok = code === item.code;
+      done++; if(ok) right++;
+      byId("pl-sc-opts").querySelectorAll("button").forEach(function(b){
+        var c = parseInt(b.getAttribute("data-code"), 10);
+        b.disabled = true;
+        if(c === item.code) b.classList.add("is-right"); else if(c === code) b.classList.add("is-wrong");
+      });
+      byId("pl-sc-msg").textContent = tf(ok ? "scRight" : "scWrong", { code: codeName(item.code) });
+      byId("pl-sc-score").textContent = tf("scScore", { n: right, m: done });
+      nextBtn.hidden = false;
+      nextBtn.focus({preventScroll:true});
+    }
+    nextBtn.addEventListener("click", function(){ next(true); });
+    next(false);
   }
 
   // ---------- Toolkit ----------
@@ -1161,6 +1549,17 @@
   document.getElementById("qh-menu-btn").addEventListener("click", function(e){
     var open = document.getElementById("qh-sidebar").classList.toggle("open");
     e.currentTarget.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  // "Skip to content" can't be a plain anchor: the router would read #qh-app as a route.
+  document.getElementById("qh-skip").addEventListener("click", function(e){ e.preventDefault(); root.focus(); });
+  // Ctrl+K / Cmd+K opens search. A modifier is required, so it never clashes with typing or screen-reader keys.
+  document.addEventListener("keydown", function(e){
+    if((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k"){
+      e.preventDefault();
+      if(parseRoute().name === "search") document.getElementById("qh-course-search").focus();
+      else location.hash = "#/search";
+    }
   });
 
   applyStaticStrings();

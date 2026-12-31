@@ -11,4 +11,4 @@ http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' });
     res.end(d);
   });
-}).listen(8766, '127.0.0.1', () => console.log('serving ' + root + ' on http://localhost:8766'));
+}).listen(process.env.PORT || 8766, '127.0.0.1', function () { console.log('serving ' + root + ' on http://localhost:' + this.address().port); });

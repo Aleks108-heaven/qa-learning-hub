@@ -12,8 +12,8 @@ window.QAHUB_MODULES = [
       <p>Manual testing is testing executed <strong>without automation tools</strong>. A tester manually performs actions — clicking, entering inputs, navigating screens — to verify behavior against requirements. No programming knowledge is required, which makes it the most accessible entry point into QA.</p>` },
     { h: "Why It's Important", body: `
       <ul>
-        <li><strong>UX validation</strong> — human judgment on placement, aesthetics and feedback. Over <strong>70% of projects</strong> cite UX as a primary reason for manual testing.</li>
-        <li><strong>Catching bugs early is far cheaper</strong> — a defect found at implementation costs roughly <strong>6x more</strong> to fix than one caught at the design phase, per the IBM System Sciences Institute.</li>
+        <li><strong>UX validation</strong> — human judgment on placement, aesthetics and feedback, which a script can't give you.</li>
+        <li><strong>Catching bugs early is usually cheaper</strong> — the later a defect is found, the more finished work has to be changed and retested. (You'll often see exact multipliers such as “6x” or “100x” credited to IBM. The original data can't be traced, so quote the principle, not the number.)</li>
         <li><strong>Cost-effective</strong> for short-lifecycle projects or those with frequently-changing UIs, where building automation would outlast the feature itself.</li>
       </ul>` },
     { h: "Primary Goals", body: `
@@ -124,7 +124,7 @@ window.QAHUB_MODULES = [
         <li><strong>Prevent defects</strong>: early reviews and tests catch issues before they're coded in.</li>
         <li><strong>Build confidence</strong>, with one caveat (Dijkstra): testing shows the <strong>presence</strong> of defects, never their <strong>absence</strong>.</li>
       </ul>
-      <p>The later a defect is found, the more it costs. One caught in requirements can be around <strong>100× cheaper</strong> to fix than one found in production, which is the whole argument for "shift-left".</p>
+      <p>The later a defect is found, the more it costs. One caught in requirements is usually <strong>much cheaper</strong> to fix than one found in production, which is the whole argument for "shift-left".</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
         <tbody>
@@ -286,7 +286,7 @@ window.QAHUB_MODULES = [
   num: 3,
   title: "Types of Software Testing — Reference Catalogue",
   summary: "The landscape of testing types, and a curated top 20 to know first.",
-  overview: "A map of the testing world. It defines what a testing type is, gives a curated top 20 every QA should know, and sorts types into functional, non-functional, structural, change-related and specialized categories. Non-functional testing in practice (performance, security, usability, compatibility) is covered in more depth. The glossary works as the full catalogue alongside this module.",
+  overview: "A map of the testing world. It defines what a testing type is, gives a curated top 20 every QA should know, and sorts types into functional, non-functional, structural, change-related and specialized categories. Non-functional testing in practice (performance, security, usability, compatibility) is covered in more depth. The glossary works as the full catalogue alongside this module. It also separates the types that are easy to confuse, shows how to choose types by risk, and applies nine of them to one feature.",
   takeaway: "A “type” of testing is a classification with its own objective, strategy, and deliverables — for example, Accessibility Testing validates that an app is usable by people with disabilities. Understanding the landscape helps QA professionals pick the right combination for full coverage.",
   lessons: [
     { h: "What is a Software Testing Type?", body: `
@@ -321,7 +321,57 @@ window.QAHUB_MODULES = [
           <tr><td><strong>Localization</strong></td><td>Correct translation, date/currency/number formats, text expansion not breaking layout</td><td>Test with pseudo-localization early (artificially lengthened/accented strings) to catch layout breaks before real translations exist.</td></tr>
         </tbody>
       </table></div>
-      <p>The common thread: non-functional testing needs an explicit, agreed-upon threshold before you start ("page loads in under 2s at 500 concurrent users") — without one, "how well" has no pass/fail line, just opinions.</p>` }
+      <p>The common thread: non-functional testing needs an explicit, agreed-upon threshold before you start ("page loads in under 2s at 500 concurrent users") — without one, "how well" has no pass/fail line, just opinions.</p>` },
+    { h: "Smoke, Sanity, Retesting, Regression: Which Is Which?", body: `
+      <p>All four run after a change, so teams often mix them up. Each one answers a different question.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Type</th><th>Question it answers</th><th>Typical scope</th><th>If it fails</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Smoke</strong></td><td>Is this build stable enough to test at all?</td><td>Broad and shallow: start the app, log in, open the main screens</td><td>Reject the build</td></tr>
+          <tr><td><strong>Sanity</strong></td><td>Does the changed area behave sensibly?</td><td>Narrow: the changed feature and what is next to it</td><td>Return the change to the developer</td></tr>
+          <tr><td><strong>Retesting (confirmation)</strong></td><td>Is this defect really fixed?</td><td>The exact steps from the defect report</td><td>Reopen the defect</td></tr>
+          <tr><td><strong>Regression</strong></td><td>Did anything else break?</td><td>Broad: existing tests, chosen by risk</td><td>Report a new defect</td></tr>
+        </tbody>
+      </table></div>
+      <p>A practical order after a bug fix: smoke-test the new build, retest the fix, then run regression tests for the affected areas. Some teams use “smoke” and “sanity” for the same thing, so agree on the meaning in your team.</p>` },
+    { h: "Specialized Types Up Close", body: `
+      <p>Each of these finds problems that ordinary functional tests rarely show.</p>
+      <ul>
+        <li><strong>Accessibility:</strong> complete the main task with the keyboard only, and check that a screen reader can name every field. Scanners find only part of the problems.</li>
+        <li><strong>Localization:</strong> switch to a language with long words, enter a name with accented letters, and check dates, currency and sorting.</li>
+        <li><strong>Compatibility:</strong> repeat the main task in the browsers and devices your real users have, then on the smallest screen you support.</li>
+        <li><strong>Installation and update:</strong> install on a clean device, update from the previous version with real data, then uninstall. The data must survive the update.</li>
+        <li><strong>Recovery:</strong> cut the network or stop the process in the middle of an operation. Nothing may be lost or saved twice.</li>
+        <li><strong>Data migration:</strong> compare row counts, totals and a sample of records before and after the move.</li>
+      </ul>` },
+    { h: "Choosing Types by Risk", body: `
+      <p>No project needs every type. Start from what changed and what could hurt the user, then pick the types that would show it.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>What changed</th><th>Main risk</th><th>Types to run first</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Discount calculation</strong></td><td>A customer pays the wrong amount</td><td>Functional, regression of the checkout</td></tr>
+          <tr><td><strong>New login method</strong></td><td>Strangers get in, or users are locked out</td><td>Security, functional, compatibility</td></tr>
+          <tr><td><strong>Database upgrade</strong></td><td>Data is lost or slow to load</td><td>Migration, regression, performance</td></tr>
+          <tr><td><strong>Redesigned page</strong></td><td>People can't find or read what they need</td><td>Usability, accessibility, compatibility</td></tr>
+          <tr><td><strong>Launch in a new country</strong></td><td>Wrong formats, broken layout</td><td>Localization, compatibility</td></tr>
+          <tr><td><strong>A sale that will bring a traffic peak</strong></td><td>The site is slow or down</td><td>Load, stress, recovery</td></tr>
+        </tbody>
+      </table></div>
+      <p>Write down the types you skip, and why. A skipped type is a decision; a forgotten one is a gap.</p>` },
+    { h: "Worked Example: One Feature, Nine Types", body: `
+      <p>The feature: a user resets a forgotten password by email. Each type asks a different question about it.</p>
+      <ul>
+        <li><strong>Smoke:</strong> the form opens and the email arrives.</li>
+        <li><strong>Functional:</strong> the link sets a new password, and the old password stops working.</li>
+        <li><strong>Integration:</strong> the app passes the right address and language to the email service.</li>
+        <li><strong>Security:</strong> the link works once and expires, and the reply is the same for known and unknown addresses.</li>
+        <li><strong>Performance:</strong> the email goes out within the agreed time when 500 people ask at once.</li>
+        <li><strong>Usability:</strong> a first-time user finds the link without help and understands why a password is rejected.</li>
+        <li><strong>Accessibility:</strong> the form works with the keyboard, and a screen reader announces the errors.</li>
+        <li><strong>Localization:</strong> the email is in the user's language, and the expiry time is clear.</li>
+        <li><strong>Regression:</strong> normal login and the password change in the profile still work.</li>
+      </ul>
+      <p>Try it yourself: take a feature you use every day and write one check for each of five types. Then mark the one whose failure would hurt users most, and test it first.</p>` }
   ]
 },
 {
@@ -1183,19 +1233,20 @@ expect(response.status()).toBe(201);</code></pre>
       <p><strong>Least privilege</strong> — every user, service, and process should have only the minimum access it needs to do its job, nothing more — is the single principle that underlies most of the vulnerability classes in 10.2 and 10.3: almost every serious breach involves something having more access than it needed.</p>` },
     { h: "10.2 OWASP Top 10 Deep Dive", body: `
       <p>The <strong>OWASP Top 10</strong> is the most widely referenced list of critical web application security risks, published by the Open Worldwide Application Security Project and updated periodically based on real-world data. It's the standard starting vocabulary for security-aware testing:</p>
+      <p>The order below follows the <strong>2025 edition</strong>. Compared with 2021, supply chain failures replaced “Vulnerable and Outdated Components”, mishandling of exceptional conditions is new, and SSRF became part of Broken Access Control. Older reports and tools may still use the 2021 names.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Risk</th><th>What it means</th></tr></thead>
         <tbody>
-          <tr><td><strong>Broken Access Control</strong></td><td>Users can act outside their intended permissions — e.g. changing an ID in a URL to view another user's data.</td></tr>
-          <tr><td><strong>Cryptographic Failures</strong></td><td>Sensitive data exposed due to weak, missing, or misconfigured encryption (in transit or at rest).</td></tr>
-          <tr><td><strong>Injection</strong></td><td>Untrusted input is interpreted as code/commands by an interpreter — SQL Injection, Command Injection, etc. (see 10.3).</td></tr>
-          <tr><td><strong>Insecure Design</strong></td><td>A flaw in the design itself, not just the implementation — no amount of secure coding fixes a fundamentally unsafe design.</td></tr>
-          <tr><td><strong>Security Misconfiguration</strong></td><td>Default credentials, unnecessary features enabled, verbose error messages leaking internals, missing security headers.</td></tr>
-          <tr><td><strong>Vulnerable & Outdated Components</strong></td><td>Using libraries/frameworks with known, unpatched vulnerabilities — see dependency scanning in 10.4.</td></tr>
-          <tr><td><strong>Identification & Authentication Failures</strong></td><td>Weak password policies, session fixation, missing multi-factor authentication, predictable session tokens.</td></tr>
-          <tr><td><strong>Software & Data Integrity Failures</strong></td><td>Trusting code/data (e.g. auto-updates, CI/CD pipelines, plugins) without verifying its integrity.</td></tr>
-          <tr><td><strong>Security Logging & Monitoring Failures</strong></td><td>Attacks go undetected because nothing is logged, or logs aren't monitored/alerted on.</td></tr>
-          <tr><td><strong>Server-Side Request Forgery (SSRF)</strong></td><td>An attacker tricks the server into making requests to unintended internal or external destinations.</td></tr>
+          <tr><td><strong>A01 · Broken Access Control</strong></td><td>Users can act outside their intended permissions — e.g. changing an ID in a URL to view another user's data. Also covers SSRF: tricking the server into sending requests to unintended destinations.</td></tr>
+          <tr><td><strong>A02 · Security Misconfiguration</strong></td><td>Default credentials, unnecessary features enabled, verbose error messages leaking internals, missing security headers.</td></tr>
+          <tr><td><strong>A03 · Software Supply Chain Failures</strong></td><td>A weak link in how software is built and delivered: outdated or malicious dependencies, a compromised build system or update — see dependency scanning in 10.4.</td></tr>
+          <tr><td><strong>A04 · Cryptographic Failures</strong></td><td>Sensitive data exposed due to weak, missing, or misconfigured encryption (in transit or at rest).</td></tr>
+          <tr><td><strong>A05 · Injection</strong></td><td>Untrusted input is interpreted as code/commands by an interpreter — SQL Injection, Command Injection, etc. (see 10.3).</td></tr>
+          <tr><td><strong>A06 · Insecure Design</strong></td><td>A flaw in the design itself, not just the implementation — no amount of secure coding fixes a fundamentally unsafe design.</td></tr>
+          <tr><td><strong>A07 · Authentication Failures</strong></td><td>Weak password policies, session fixation, missing multi-factor authentication, predictable session tokens.</td></tr>
+          <tr><td><strong>A08 · Software or Data Integrity Failures</strong></td><td>Trusting code/data (e.g. auto-updates, CI/CD pipelines, plugins) without verifying its integrity.</td></tr>
+          <tr><td><strong>A09 · Security Logging and Alerting Failures</strong></td><td>Attacks go undetected because nothing is logged, or logs aren't monitored/alerted on.</td></tr>
+          <tr><td><strong>A10 · Mishandling of Exceptional Conditions</strong></td><td>Errors and unusual situations are handled badly: the system “fails open”, leaks details, or is left in an inconsistent state when something goes wrong.</td></tr>
         </tbody>
       </table></div>
       <p>Testing against this list doesn't mean deep penetration testing for every risk — even manual testers can meaningfully check for misconfigurations, weak auth flows, and overly verbose error messages without specialized security tooling.</p>` },
@@ -1214,7 +1265,7 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td><strong>SAST</strong> (Static Application Security Testing)</td><td>Scans source code without running it, looking for known-dangerous patterns (e.g. string-concatenated SQL, hardcoded secrets). Runs early — can be part of every commit.</td><td>SonarQube, Semgrep, Checkmarx</td></tr>
           <tr><td><strong>DAST</strong> (Dynamic Application Security Testing)</td><td>Attacks a running application from the outside, like a real attacker would, with no knowledge of the source code. Catches runtime/configuration issues SAST can't see.</td><td>OWASP ZAP, Burp Suite</td></tr>
           <tr><td><strong>IAST</strong> (Interactive Application Security Testing)</td><td>Combines both — an agent instrumented inside a running application observes real traffic/execution to find vulnerabilities with more context and fewer false positives than DAST alone.</td><td>Contrast Security, Seeker</td></tr>
-          <tr><td><strong>SCA</strong> (Software Composition Analysis / dependency scanning)</td><td>Scans third-party libraries and dependencies for known CVEs (published vulnerabilities), addressing the "Vulnerable & Outdated Components" risk directly.</td><td>Snyk, Dependabot, OWASP Dependency-Check</td></tr>
+          <tr><td><strong>SCA</strong> (Software Composition Analysis / dependency scanning)</td><td>Scans third-party libraries and dependencies for known CVEs (published vulnerabilities), addressing the “Software Supply Chain Failures” risk directly.</td><td>Snyk, Dependabot, OWASP Dependency-Check</td></tr>
         </tbody>
       </table></div>
       <p>A mature AppSec practice layers these rather than picking one: SAST and SCA run on every commit (fast, cheap, catches known patterns), while DAST runs less frequently against a deployed environment (slower, but catches what static analysis structurally can't see).</p>` },
@@ -1654,6 +1705,183 @@ csrutil status                  # macOS: System Integrity Protection</code></pre
         <li>Let the verdict follow the ordered rules; PASS means the whole scope was verified.</li>
         <li>Treat checklists as places to look, confirm them in the source, and report what you could not check.</li>
       </ol>` }
+  ]
+},
+{
+  id: "technical-skills",
+  num: 14,
+  title: "Technical Skills for Testers: SQL, DevTools, Logs & Git",
+  summary: "Look behind the UI: query the data, read the traffic and the logs, and find the change that broke it.",
+  overview: "The skills that turn “it doesn't work” into “here is where it breaks”. You'll read and check data with SQL, inspect requests, console errors and storage in browser DevTools, follow one request through the logs, read a stack trace, and use the command line and Git well enough to work inside a development team. A mobile lesson covers what is different on phones, and a worked example traces one defect from the screen to the database.",
+  takeaway: "You don't need to be a developer to look behind the UI. A tester who can show the request, the log line and the database row gets defects fixed faster, because nobody has to repeat the investigation.",
+  lessons: [
+    { h: "14.1 Why Look Behind the UI?", body: `
+      <p>The screen shows the <strong>last step</strong> of a long chain: browser → API → service → database. A defect can start at any link, and a report that names the link saves the team a round of investigation.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>What you see</th><th>Question to ask</th><th>Skill that answers it</th></tr></thead>
+        <tbody>
+          <tr><td>A wrong number on the page</td><td>Is the stored value wrong, or only the display?</td><td>SQL, DevTools</td></tr>
+          <tr><td>“Something went wrong”</td><td>What did the server actually return?</td><td>DevTools, logs</td></tr>
+          <tr><td>It worked last week</td><td>Which change broke it?</td><td>Git</td></tr>
+          <tr><td>It fails only on a phone</td><td>What is different: system, size, network?</td><td>Mobile tools</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>A sensible learning order:</strong> DevTools first (useful from day one, nothing to install), then basic SQL, then logs and the command line, then Git. Two or three weeks of short daily practice with a project you know is enough to become useful.</p>
+      <p><strong>Stay within your access.</strong> Use test environments and read-only accounts, never copy personal data into a ticket, and ask before you touch anything shared.</p>` },
+    { h: "14.2 SQL: Reading Data", body: `
+      <p>Most checks a tester needs are <code>SELECT</code> statements, which only read. The examples use three tables: <code>customers</code>, <code>orders</code> and <code>order_items</code>.</p>
+      <pre><code>SELECT id, status, total
+FROM orders
+WHERE customer_id = 42
+  AND status &lt;&gt; 'cancelled'
+ORDER BY created_at DESC
+LIMIT 10;</code></pre>
+      <p>Read it in the order the database evaluates it: <code>FROM</code> picks the table, <code>WHERE</code> filters rows, <code>SELECT</code> picks columns, <code>ORDER BY</code> sorts, <code>LIMIT</code> cuts the list. (SQL Server uses <code>TOP</code>, and Oracle uses <code>FETCH FIRST</code>, instead of <code>LIMIT</code>.)</p>
+      <p>To combine tables, join them on the column that links them, then group to count or add up:</p>
+      <pre><code>SELECT c.email, COUNT(o.id) AS order_count, SUM(o.total) AS spent
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id, c.email
+ORDER BY order_count DESC;</code></pre>
+      <ul>
+        <li><strong><code>LEFT JOIN</code></strong> keeps customers with no orders and shows them with 0. A plain <strong><code>JOIN</code></strong> (inner join) silently drops them, a frequent reason for “missing” rows in reports.</li>
+        <li><strong><code>WHERE</code></strong> filters rows before grouping; <strong><code>HAVING</code></strong> filters the groups afterwards.</li>
+        <li><strong><code>NULL</code> is not a value.</strong> <code>status = NULL</code> never matches; write <code>status IS NULL</code>. In the result above, <code>spent</code> is <code>NULL</code>, not 0, for a customer with no orders.</li>
+        <li><code>COUNT(*)</code> counts rows; <code>COUNT(column)</code> skips the rows where that column is <code>NULL</code>.</li>
+      </ul>` },
+    { h: "14.3 SQL: Verifying Data", body: `
+      <p>Three queries find a large share of data defects. <strong>Duplicates</strong> that differ only by letter case:</p>
+      <pre><code>SELECT LOWER(email) AS email_lower, COUNT(*) AS n
+FROM customers
+GROUP BY LOWER(email)
+HAVING COUNT(*) &gt; 1;</code></pre>
+      <p><strong>Orphans</strong>, records that point to something that no longer exists:</p>
+      <pre><code>SELECT o.id
+FROM orders o
+LEFT JOIN customers c ON c.id = o.customer_id
+WHERE c.id IS NULL;</code></pre>
+      <p><strong>Totals that don't add up</strong>, a stored value compared with the same value calculated from its parts:</p>
+      <pre><code>SELECT o.id, o.total, SUM(i.quantity * i.unit_price) AS expected
+FROM orders o
+JOIN order_items i ON i.order_id = o.id
+GROUP BY o.id, o.total
+HAVING o.total &lt;&gt; SUM(i.quantity * i.unit_price);</code></pre>
+      <p><strong>After each action in the UI, check the row:</strong> was exactly one row created or changed? Are the values, time zone and currency right? Did a failed action leave half a record behind? Did a delete remove the row or only mark it as deleted?</p>
+      <p>If you are allowed to change test data, wrap the change in a transaction, look at the effect, and undo it:</p>
+      <pre><code>BEGIN;
+UPDATE orders SET status = 'refunded' WHERE id = 1001;
+SELECT id, status FROM orders WHERE id = 1001;
+ROLLBACK;</code></pre>
+      <div class="worked-example">
+        <p><strong>Safety rules:</strong> no <code>UPDATE</code> or <code>DELETE</code> without a <code>WHERE</code> you first tried as a <code>SELECT</code>; no experiments on production; no heavy queries on a shared database without asking; and never paste real personal data into a defect record.</p>
+      </div>` },
+    { h: "14.4 Browser DevTools", body: `
+      <p>Press <code>F12</code> (or <code>Cmd+Option+I</code> on a Mac). Four panels cover most testing work:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Panel</th><th>Use it to</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Network</strong></td><td>See each request: method, status, timing, request body and response. Filter by Fetch/XHR to see only API calls.</td></tr>
+          <tr><td><strong>Console</strong></td><td>Find JavaScript errors and warnings, including ones the page never shows.</td></tr>
+          <tr><td><strong>Application</strong> (Storage in Firefox)</td><td>Inspect and clear cookies, local storage and caches.</td></tr>
+          <tr><td><strong>Elements</strong> (Inspector in Firefox)</td><td>Check the markup, labels and styles; try a very long text in place.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Finding the layer in one minute:</strong> open Network, repeat the action, and click the request.</p>
+      <ol>
+        <li><strong>No request was sent</strong> → the problem is in the front end. Look at the Console.</li>
+        <li><strong>The request carries wrong data</strong> → the front end built it wrongly.</li>
+        <li><strong>The request is right, the response is wrong</strong> (or 5xx) → the back end. Note the time and the request ID.</li>
+        <li><strong>The response is right, the screen is wrong</strong> → the front end displays it wrongly.</li>
+      </ol>
+      <p><strong>Also worth using:</strong> throttling (Slow 3G, Offline) for loading and error states; <em>Disable cache</em> for a first visit; <em>Preserve log</em> so that a redirect doesn't clear the list; <em>Copy as cURL</em> to give a developer the exact request.</p>
+      <div class="worked-example">
+        <p><strong>Before you attach a HAR file or a copied cURL command:</strong> both can contain cookies, tokens and personal data. Remove them, or use a throwaway test account.</p>
+      </div>` },
+    { h: "14.5 Logs, Stack Traces & the Command Line", body: `
+      <p>A useful log line answers four questions: <strong>when, how serious, where, and which request</strong>. Levels usually run <code>DEBUG</code> &lt; <code>INFO</code> &lt; <code>WARN</code> &lt; <code>ERROR</code>.</p>
+      <pre><code>2026-03-04T10:15:02.418Z ERROR checkout-api requestId=7f3a91 userId=42
+java.lang.IllegalStateException: Could not read payment amount
+    at com.shop.payment.PaymentService.charge(PaymentService.java:88)
+    at com.shop.checkout.CheckoutController.submit(CheckoutController.java:41)
+Caused by: java.lang.NumberFormatException: For input string: "12,50"
+    at com.shop.util.Money.parse(Money.java:23)</code></pre>
+      <p><strong>How to read it:</strong></p>
+      <ol>
+        <li>Start with the first line: the error message and the request ID.</li>
+        <li>Go to the <strong>last “Caused by”</strong>. That is normally the original problem; the lines above only describe how it surfaced.</li>
+        <li>Find the first line that belongs to <strong>your application</strong> rather than to a library. Here it is <code>Money.java:23</code>.</li>
+        <li>Turn it into a hypothesis you can test: the amount <code>12,50</code> uses a decimal comma that the parser can't read.</li>
+      </ol>
+      <p>A <strong>request ID</strong> (or correlation ID) links the lines of one request across services. Search for it instead of guessing by time. Logs are often in UTC while the user reports local time, so convert before you compare.</p>
+      <pre><code>curl -i https://api.example.test/orders/1001   # status, headers, body
+tail -f app.log                                # follow a log live
+grep "requestId=7f3a91" app.log                # every line of one request
+grep -c " ERROR " app.log                      # count the errors
+jq '.items | length' response.json             # count items in a JSON file</code></pre>
+      <p><strong>No errors in the log doesn't mean no defect.</strong> A wrong calculation logs nothing, and a missing log entry can be a finding of its own.</p>` },
+    { h: "14.6 Git for Testers", body: `
+      <p>Git stores the history of the code. Testers use it to add automated tests, to see what changed in a build, and to find the change that introduced a defect.</p>
+      <pre><code>git switch -c test/checkout-regression         # new branch for your work
+git status                                     # what changed
+git diff                                       # how it changed
+git add tests/checkout.spec.ts
+git commit -m "Add checkout regression test"
+git push -u origin test/checkout-regression    # then open a pull request
+git log --oneline -10                          # the last ten commits</code></pre>
+      <p><strong>Reading a pull request as a tester:</strong> What does it change, and what could that affect? Are there tests for the negative and boundary cases, not only the happy path? What is <em>not</em> mentioned: migrations, permissions, translations, error messages? The list of changed files is also a good starting point for choosing regression tests.</p>
+      <p><strong>Finding the change that broke it.</strong> <code>git bisect</code> runs a binary search through the history, so about 1,000 commits need only about 10 checks:</p>
+      <pre><code>git bisect start
+git bisect bad                 # the current version has the defect
+git bisect good v2.3.0         # this version did not have it
+# Git checks out a commit in between: test it, answer good or bad, repeat
+git bisect reset               # return to where you started</code></pre>
+      <ul>
+        <li>Give every change its own branch, and write commit messages that say <strong>why</strong>.</li>
+        <li>Never commit passwords, tokens or real customer data. Deleting the file later does <strong>not</strong> remove it from the history: the secret has to be replaced.</li>
+        <li>Avoid <code>git push --force</code> on shared branches, because it can erase other people's work.</li>
+      </ul>` },
+    { h: "14.7 Mobile Testing Essentials", body: `
+      <p>A phone is not a small desktop. The app is interrupted, the network changes, and the system can stop the app at any time.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Area</th><th>What to try</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Interruptions</strong></td><td>A call, an alarm, a locked screen, switching to another app and back in the middle of a form</td></tr>
+          <tr><td><strong>Network</strong></td><td>Wi-Fi to mobile data, airplane mode during a payment, a slow connection, coming back online</td></tr>
+          <tr><td><strong>Permissions</strong></td><td>Deny camera, location or notifications; grant them, then revoke them in the settings</td></tr>
+          <tr><td><strong>Lifecycle</strong></td><td>Rotate the screen, let the system stop the app in the background, update over an old version with data</td></tr>
+          <tr><td><strong>Display and input</strong></td><td>Small and large screens, the largest font size, dark mode, a keyboard that covers the button</td></tr>
+          <tr><td><strong>Resources</strong></td><td>Low battery mode, almost full storage, an older and slower device</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Choosing devices:</strong> take the most used models and system versions from your own analytics, then add one old, one small and one new device. Emulators and simulators are good for layout and quick checks; use <strong>real devices</strong> for performance, the camera, push notifications, biometrics and battery.</p>
+      <p>On Android, <code>adb</code> gives you logs and control from the command line:</p>
+      <pre><code>adb devices                                    # connected devices
+adb install -r app-debug.apk                   # install, keep the data
+adb logcat "*:E"                               # errors only, live
+adb shell am force-stop com.example.shop       # kill the app
+adb exec-out screencap -p &gt; screen.png         # take a screenshot</code></pre>
+      <p>On iOS, use Xcode's <em>Devices and Simulators</em> window and the Console app on a Mac. Record the device model, system version, app build and network type in every mobile defect.</p>` },
+    { h: "14.8 Worked Example: From the Screen to the Database", body: `
+      <p><strong>Symptom:</strong> a customer in Germany pays for a €12.50 order, and the confirmation page shows €1,250.00. The same order in the English version is correct.</p>
+      <ol>
+        <li><strong>Reproduce and narrow down.</strong> English: correct. German: wrong every time. The difference is the language, so number formats are the first suspect.</li>
+        <li><strong>DevTools.</strong> The request already carries <code>"12,50"</code> as text. The response is <code>201 Created</code> with a total of 1250.00. So the page displays exactly what the server returned.</li>
+        <li><strong>Database.</strong> The stored value is 1250.00. The defect is in the data, not only on the screen.</li>
+        <li><strong>Logs.</strong> No error at all: the service “successfully” removed the comma as a thousands separator.</li>
+        <li><strong>History.</strong> <code>git log</code> for the parsing file shows a recent commit: “Accept amounts with thousands separators”.</li>
+      </ol>
+      <pre><code>Request   POST /api/orders   {"total":"12,50","currency":"EUR"}
+Response  201 Created        {"id":1001,"total":1250.00}
+
+SELECT id, total FROM orders WHERE id = 1001;
+  1001 | 1250.00</code></pre>
+      <div class="worked-example">
+        <p><strong>QA-014 · Order total is 100 times too high when the amount uses a decimal comma</strong> · Status: <strong>Confirmed</strong></p>
+        <p><strong>Severity:</strong> Critical. Impact 5 (customers are charged the wrong amount) × likelihood 5 (every order in that language) = 25.</p>
+        <p><strong>Evidence:</strong> the request and response, the database row, and the commit. <strong>Suggested regression tests:</strong> <code>12,50</code>, <code>12.50</code>, <code>1.250,00</code> and <code>1,250.00</code>, each in both languages.</p>
+      </div>
+      <p><strong>Notice what happened:</strong> four short checks replaced “the total is wrong sometimes”. The record names the layer, the condition and the likely commit. Also check the other places that use the same parser: refunds, discounts, invoices.</p>
+      <p><strong>Practice next:</strong> find seeded defects in the <a href="#/practice">Practice Lab</a>, and write one up with the <a href="#/toolkit">QA Toolkit</a>.</p>` }
   ]
 }
 ];

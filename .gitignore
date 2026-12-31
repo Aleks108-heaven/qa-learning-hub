@@ -3,3 +3,4 @@ sources/
 desktop.ini
 Thumbs.db
 dist-artifact/
+dist/

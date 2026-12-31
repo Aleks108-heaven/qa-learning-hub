@@ -1,4 +1,4 @@
-# GitLab CI/CD for QA Learning Hub (static site: no build step, no npm dependencies).
+# GitLab CI/CD for QA Learning Hub (static site, no npm dependencies). Locally, `node tools/verify.js` runs the same checks and the build.
 #
 # Pipeline:  validate  ->  test  ->  deploy (GitLab Pages, default branch only)
 #   - validate: syntax-check every JS file, check that the self-hosted fonts and scripts referenced exist
@@ -40,7 +40,7 @@ include:
 syntax:
   stage: validate
   script:
-    - for f in app.js data/*.js data/locales/*.js tests/*.js; do node --check "$f" && echo "ok  $f"; done
+    - node tests/syntax.js        # exits non-zero if any file fails to parse
 
 content:
   stage: validate
@@ -51,22 +51,8 @@ content:
 assets:
   stage: validate
   script:
-    # every script/style/font referenced by index.html and fonts.css must exist (a typo would 404 in production)
-    - |
-      missing=0
-      for ref in $(grep -oE '(src|href)="[^"#:]+"' index.html | sed -E 's/^(src|href)="//; s/"$//'); do
-        [ -e "$ref" ] || { echo "missing: $ref (index.html)"; missing=1; }
-      done
-      for ref in $(grep -oE 'url\(fonts/[^)]+\)' fonts.css | sed -E 's/^url\(//; s/\)$//'); do
-        [ -e "$ref" ] || { echo "missing: $ref (fonts.css)"; missing=1; }
-      done
-      exit $missing
-    # the CSP must not regress to allow inline code or third-party hosts
-    - |
-      csp=$(grep -o 'Content-Security-Policy" content="[^"]*"' index.html)
-      echo "$csp"
-      echo "$csp" | grep -q "default-src 'none'" || { echo "CSP must start from default-src 'none'"; exit 1; }
-      if echo "$csp" | grep -Eq "unsafe-inline|unsafe-eval|https?://|\*"; then echo "CSP must not contain unsafe-inline, unsafe-eval, wildcards or third-party hosts"; exit 1; fi
+    # every referenced file exists; the CSP starts from default-src 'none' and allows no inline code or third-party hosts
+    - node tests/assets.js
 
 # ---------------------------------------------------------------- test
 
@@ -88,6 +74,11 @@ sanitizer-and-csp:
   script:
     - node tests/sanitizer-csp.js # sanitizer lossless on every lesson x 6 locales; hostile HTML neutralised; CSP silent on real content
 
+accessibility:
+  <<: *browser
+  script:
+    - node tests/a11y.js          # every page x 2 themes x 2 widths, plus 320 px layout in all languages
+
 ui-regression:
   <<: *browser
   script:
@@ -100,9 +91,7 @@ ui-regression:
 pages:
   stage: deploy
   script:
-    - mkdir -p public
-    - cp index.html styles.css fonts.css app.js favicon.svg public/
-    - cp -r fonts data public/
+    - node tools/build.js public  # copies only the published files and checks that every reference resolves
   artifacts:
     paths:
       - public

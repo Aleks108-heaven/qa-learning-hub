@@ -19,10 +19,11 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   for (let i = 0; i < 40; i++) { try { targets = await getJson('http://127.0.0.1:' + port + '/json'); break; } catch (e) { await sleep(250); } }
   const ws = new WebSocket(targets.find(t => t.type === 'page').webSocketDebuggerUrl);
   await new Promise(r => ws.onopen = r);
-  let id = 0; const pending = {}; let errors = [], dialogs = [], violations = [], failedReqs = [];
+  let id = 0; const pending = {}; let errors = [], dialogs = [], violations = [], failedReqs = [], loads = 0;
   ws.onmessage = m => {
     const d = JSON.parse(m.data);
     if (d.id && pending[d.id]) { pending[d.id](d); delete pending[d.id]; }
+    if (d.method === 'Page.loadEventFired') loads++;
     if (d.method === 'Runtime.exceptionThrown') errors.push((d.params.exceptionDetails.exception || {}).description || d.params.exceptionDetails.text);
     if (d.method === 'Page.javascriptDialogOpening') { dialogs.push(d.params.message); send('Page.handleJavaScriptDialog', { accept: true }); }
     if (d.method === 'Log.entryAdded' && /Content Security Policy|violates/i.test(d.params.entry.text)) violations.push(d.params.entry.text.slice(0, 160));
@@ -32,8 +33,15 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   const ev = async (expr, awaitPromise) => { const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: !!awaitPromise }); return r.result.exceptionDetails ? 'EXC: ' + JSON.stringify(r.result.exceptionDetails.exception || r.result.exceptionDetails.text).slice(0, 200) : r.result.result.value; };
   await send('Runtime.enable'); await send('Page.enable'); await send('Log.enable'); await send('Network.enable');
   const out = []; const check = (n, ok, x) => out.push((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  [' + x + ']' : ''));
+  // Runs an action that loads a document and waits for its load event, then lets late handlers (a broken image's onerror) fire.
+  const loaded = async (action, settle) => {
+    const seen = loads; await action();
+    for (let i = 0; i < 400 && loads === seen; i++) await sleep(25);
+    if (loads === seen) throw new Error('the page did not load within 10 s');
+    await sleep(settle);
+  };
   let navN = 0;   // unique query forces a real document load (a hash-only change is a same-document navigation)
-  const nav = async (hash) => { await send('Page.navigate', { url: base + '?n=' + (++navN) + hash }); await sleep(1200); };
+  const nav = hash => loaded(() => send('Page.navigate', { url: base + '?n=' + (++navN) + hash }), 200);
 
   // 1. Fidelity: sanitizer must not alter legitimate content in any locale
   await nav('');
@@ -71,7 +79,7 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
     })()`, true);
     const r = JSON.parse(res); totalLessons += r.n; mismatches = mismatches.concat(r.mism);
   }
-  check('sanitizer is lossless on all real content', mismatches.length === 0 && totalLessons >= 804, totalLessons + ' lessons checked' + (mismatches.length ? '; mismatches: ' + mismatches.slice(0, 5).join(',') : ''));
+  check('sanitizer is lossless on all real content', mismatches.length === 0 && totalLessons >= 876, totalLessons + ' lessons checked' + (mismatches.length ? '; mismatches: ' + mismatches.slice(0, 5).join(',') : ''));
 
   check('CSP silent while rendering all real content (6 locales, ' + totalLessons + ' lessons)', violations.length === 0 && failedReqs.length === 0, violations.concat(failedReqs).join(' | ').slice(0, 160));
   violations = [];

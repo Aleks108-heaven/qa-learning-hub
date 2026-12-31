@@ -33,7 +33,12 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   await send('Emulation.setFocusEmulationEnabled', { enabled: true });   // headless pages are not "focused" by default, so blur/focus events would not fire
   const results = [];
   const check = (name, ok, extra) => results.push((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  [' + extra + ']' : ''));
-  const nav = async hash => { await send('Page.navigate', { url: base + hash }); await sleep(1500); };
+  // Waits for the page to be rendered (instead of a fixed pause), then lets focus and timers settle.
+  const nav = async hash => {
+    await send('Page.navigate', { url: base + hash }); await sleep(150);
+    for (let i = 0; i < 100; i++) { if ((await ev("document.readyState==='complete' && !!document.querySelector('#qh-app h1, #qh-app h2')")) === true) break; await sleep(50); }
+    await sleep(150);
+  };
 
   await nav('');
   check('document.title (home)', (await ev('document.title')) === 'QA Learning Hub', await ev('document.title'));
@@ -45,6 +50,35 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   check('Quizzes+Glossary links within 900px viewport', (await ev("(function(){var l=document.querySelector('a[href=\"#/glossary\"]').getBoundingClientRect();return l.bottom<=900})()")) === true);
   check('color-scheme set (light dark, or dark when the dark theme is active)', /light|dark/.test(await ev("getComputedStyle(document.documentElement).colorScheme")));
   check('compat mode off (CSS1Compat)', (await ev('document.compatMode')) === 'CSS1Compat');
+
+  check('home: a new learner gets one clear start', (await ev("document.querySelector('.continue-row .btn').getAttribute('href')")) === '#/module/manual-testing' && (await ev("document.querySelector('.continue-row .btn').textContent")).startsWith('Start with Module 1'));
+  check('home: heading levels are not skipped', (await ev("(function(){var last=0;return [].every.call(document.querySelectorAll('#qh-app h1,#qh-app h2,#qh-app h3,#qh-app h4'),function(h){var l=+h.tagName[1],ok=!last||l<=last+1;last=l;return ok})})()")) === true);
+  // Skip link, theme, search, lesson links
+  await ev("document.getElementById('qh-skip').focus()");
+  check('skip link is visible on focus and moves focus to the content without changing the page', (await ev("document.getElementById('qh-skip').getBoundingClientRect().top>=0")) === true && (await ev("(function(){document.getElementById('qh-skip').click();return document.activeElement.id+'|'+location.hash})()")) === 'qh-app|');
+  const theme = v => ev("(function(){var e=document.getElementById('qh-theme-select');e.value='" + v + "';e.dispatchEvent(new Event('change',{bubbles:true}));return getComputedStyle(document.body).backgroundColor})()");
+  const themeDark = await theme('dark'), themeLight = await theme('light');
+  check('theme: dark and light can be chosen by hand', themeDark === 'rgb(23, 21, 16)' && themeLight === 'rgb(250, 247, 242)', themeDark + ' / ' + themeLight);
+  await theme('dark'); await nav('');
+  check('theme: the choice survives a reload', (await ev("document.documentElement.getAttribute('data-theme')+'|'+document.getElementById('qh-theme-select').value")) === 'dark|dark');
+  await ev("localStorage.setItem('qahub_theme_v1','<img src=x>')"); await nav('');
+  check('theme: an invalid stored value falls back to the system theme', (await ev("document.getElementById('qh-theme-select').value")) === 'system');
+  await ev("localStorage.removeItem('qahub_theme_v1')");
+  await ev("document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true,cancelable:true}))"); await sleep(300);
+  check('search: Ctrl+K opens it with the field focused', (await ev("location.hash+'|'+document.activeElement.id")) === '#/search|qh-course-search');
+  const find = q => ev("(function(){var i=document.getElementById('qh-course-search');i.value=" + JSON.stringify(q) + ";i.dispatchEvent(new Event('input',{bubbles:true}));var a=document.querySelector('#qh-search-out a');return document.getElementById('qh-search-count').textContent+'|'+(a?a.textContent+'|'+a.getAttribute('href'):'')})()");
+  check('search: a title match comes first and links to the lesson', (await find('boundary value')).includes('|Boundary Value Analysis (BVA)|#/module/test-techniques/2'), await find('boundary value'));
+  check('search: no match gives advice', (await find('zzzzqq')).startsWith('Nothing found'));
+  check('search: markup in the query is shown as text', (await ev("(function(){var i=document.getElementById('qh-course-search');i.value='<b>x</b>';i.dispatchEvent(new Event('input',{bubbles:true}));return document.querySelectorAll('#qh-search-out b').length})()")) === 0);
+  await find('Git Bisect'); await ev("document.querySelector('#qh-search-out a[data-term]').click()"); await sleep(300);
+  check('search: a glossary hit opens the glossary filtered to the term', (await ev("location.hash+'|'+document.querySelectorAll('.gloss-entry').length+'|'+document.querySelector('.gloss-term strong').textContent")) === '#/glossary|1|Git Bisect');
+  await nav('?deep#/module/technical-skills/3');
+  check('lesson link: opens at the lesson with its heading focused', (await ev("document.activeElement.textContent")).startsWith('14.3') && (await ev("Math.abs(document.getElementById('lesson-2').getBoundingClientRect().top)<60")) === true, await ev("document.activeElement.textContent"));
+  check('contents list: one entry per lesson, open on a wide screen, current lesson marked', (await ev("document.querySelectorAll('.toc a').length===8 && document.getElementById('qh-toc').open")) === true && (await ev("(document.querySelector('.toc a[aria-current]')||{}).textContent")).startsWith('14.3'));
+  await ev("document.querySelectorAll('.toc a')[4].click()"); await sleep(200);
+  check('contents list: a click moves focus and keeps the address shareable', (await ev("location.hash+'|'+document.activeElement.textContent.slice(0,4)")) === '#/module/technical-skills/5|14.5');
+  await nav('?bad#/module/technical-skills/999');
+  check('lesson link: an unknown lesson number opens the module normally', (await ev("document.querySelectorAll('.lesson').length")) === 8);
 
   await nav('#/module/test-techniques');
   check('document.title (module)', (await ev('document.title')).startsWith('Software Testing Techniques'), await ev('document.title'));
@@ -86,7 +120,7 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
 
   // Dashboard continue + route focus
   await nav('');
-  check('home: Continue button shown after progress', (await ev("!!document.querySelector('.continue-row .btn')")) === true);
+  check('home: the main button says Continue after progress', (await ev("document.querySelector('.continue-row .btn').textContent")).startsWith('Continue: '));
   await ev("location.hash='#/glossary'"); await sleep(400);
   check('route change: focus moves to page heading', (await ev("document.activeElement.tagName")) === 'H1', await ev("document.activeElement.tagName"));
   // The standalone page declares its favicon in <head>; the artifact build is a body fragment and the host supplies the icon.
@@ -100,8 +134,8 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
 
   // Dashboard / learning path with Module 13
   await nav('');
-  check('dashboard lists 13 module cards', (await ev("document.querySelectorAll('.dashboard-grid .card').length")) === 13);
-  check('learning path has 6 stages, the last holding Module 13', (await ev("(function(){var s=document.querySelectorAll('.path-stage');return s.length===6 && !!s[5].querySelector('a[href=\"#/module/verification-reporting\"]')})()")) === true);
+  check('dashboard lists each of the 14 modules exactly once', (await ev("(function(){var h=[].map.call(document.querySelectorAll('#qh-app a[href^=\"#/module/\"]:not(.btn)'),a=>a.getAttribute('href'));return h.length===14 && new Set(h).size===14})()")) === true);
+  check('learning path has 7 stages, Module 13 in the sixth and Module 14 in the last', (await ev("(function(){var s=document.querySelectorAll('.path-stage');return s.length===7 && !!s[5].querySelector('a[href=\"#/module/verification-reporting\"]') && !!s[6].querySelector('a[href=\"#/module/technical-skills\"]')})()")) === true);
   check('sidebar has a Toolkit link after Glossary', (await ev("(function(){var a=[].slice.call(document.querySelectorAll('.nav-link')).map(x=>x.getAttribute('href'));return a.indexOf('#/toolkit')===a.indexOf('#/glossary')+1})()")) === true);
   await nav('#/module/verification-reporting');
   check('Module 13 renders 8 lessons with in-app links to the toolkit kept by the sanitizer', (await ev("document.querySelectorAll('.lesson').length===8 && document.querySelectorAll('.lesson a[href=\"#/toolkit\"]').length>=4")) === true);
@@ -124,6 +158,9 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   check('final exam has 20 questions', total === 20, String(total));
   check('final exam covers every module', sources.size === modCount, sources.size + ' of ' + modCount + ' modules');
 
+  // The run above picked the first option everywhere; with 20 shuffled questions some answers are practically always wrong.
+  check('final exam results: modules with wrong answers are listed as links', (await ev("(function(){var wrong=document.querySelectorAll('.ans-bad').length,l=document.querySelectorAll('#qh-weak a[href^=\"#/module/\"]').length;return wrong===0?l===0:l>0&&l<=wrong})()")) === true);
+
   // Module completion is reversible, and focus follows the control
   await nav('#/module/ai-testing');
   await ev("document.getElementById('qh-mark-complete').click()");
@@ -141,7 +178,7 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   await ev("document.getElementById('qh-reset').focus(); document.getElementById('qh-reset').click(); document.getElementById('qh-reset').click();");
   await sleep(300);
   check('reset: second click clears progress and announces it', (await ev("(function(){var p=JSON.parse(localStorage.getItem('qahub_progress_v1'));return Object.keys(p.modules).length+Object.keys(p.quizzes).length})()")) === 0 && (await ev("document.getElementById('qh-reset-note').textContent")) === 'Progress cleared.');
-  check('reset: dashboard shows 0 completed and no reset button', (await ev("document.querySelector('.stat-num').textContent")) === '0 / 13' && (await ev("!document.getElementById('qh-reset')")) === true);
+  check('reset: dashboard shows 0 completed and no reset button', (await ev("document.querySelector('.stat-num').textContent")) === '0 / 14' && (await ev("!document.getElementById('qh-reset')")) === true);
 
   // ---- QA Toolkit
   const setSel = (sid, v) => ev("(function(){var e=document.getElementById('" + sid + "');e.value='" + v + "';e.dispatchEvent(new Event('change',{bubbles:true}))})()");
@@ -188,6 +225,30 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   check('reference: 13-item host checklist as native disclosure widgets', (await ev("document.querySelectorAll('details.check-item').length")) === 13);
   check('toolkit: no horizontal overflow on desktop', (await ev('document.documentElement.scrollWidth<=window.innerWidth')) === true);
 
+  // ---- Practice Lab
+  await nav('#/practice');
+  check('practice: every control has a label', (await ev("[].every.call(document.querySelectorAll('#qh-app input,#qh-app select'),function(e){return e.labels&&e.labels.length>0})")) === true);
+  const order = o => ev("(function(){var v=" + JSON.stringify(Object.assign({ name: 'Ann Lee', age: '30', email: 'ann@example.com', qty: '1', promo: '' }, o)) + ";Object.keys(v).forEach(function(k){document.getElementById('pl-bug-'+k).value=v[k]});document.querySelector('#pl-bug-form button').click();return document.querySelector('#pl-bug-result .result-main').textContent})()");
+  const say = b => ev("(function(){document.getElementById('pl-bug-" + b + "').click();return document.getElementById('pl-bug-msg').textContent+'|'+document.getElementById('pl-bug-count').textContent})()");
+  check('practice: a valid order is accepted with its total', (await order({})) === 'The form says: order accepted. Total: 20.00');
+  check('practice: a false report is refused', (await say('report')) === 'Not a defect: this result follows every rule. A false report costs the team time, so compare with the rules once more.|Defects found: 0 of 8');
+  await order({ age: '18' });
+  check('practice: accepting a wrong result is questioned, not given away', (await say('pass')).startsWith('Look again') && !(await ev("document.getElementById('pl-bug-msg').textContent")).includes('18'));
+  check('practice: a real defect is confirmed and counted', (await say('report')) === 'Defect confirmed: age 18 is rejected although it is allowed (rule 2).|Defects found: 1 of 8');
+  check('practice: the same defect is not counted twice', (await say('report')).endsWith('Defects found: 1 of 8'));
+  for (const o of [{ name: '   ' }, { name: 'a'.repeat(30) }, { age: '20.5' }, { email: 'a@b' }, { qty: '0' }, { qty: '5' }, { promo: 'save5' }]) { await order(o); await say('report'); }
+  check('practice: all 8 defects can be found, the hint is then switched off', (await ev("document.getElementById('pl-bug-count').textContent+'|'+document.getElementById('pl-bug-hint').disabled+'|'+document.querySelectorAll('#pl-bug-list li').length")) === 'Defects found: 8 of 8|true|8');
+  await ev("localStorage.setItem('qahub_progress_v1', JSON.stringify({modules:{},quizzes:{},practice:{bugs:['B3','<img>','__proto__',7]}}))"); await nav('?p2#/practice');
+  check('practice: found defects are restored, unknown stored values are dropped', (await ev("document.getElementById('pl-bug-count').textContent")) === 'Defects found: 1 of 8');
+  await ev("document.getElementById('pl-bug-reset').click()");
+  check('practice: start over clears the list', (await ev("document.getElementById('pl-bug-count').textContent+'|'+JSON.parse(localStorage.getItem('qahub_progress_v1')).practice.bugs.length")) === 'Defects found: 0 of 8|0');
+  const drill = (m, f) => ev("(function(){document.getElementById('pl-bva-method').value='" + m + "';var r=document.getElementById('pl-bva-task').textContent.match(/\\d+/g).map(Number),lo=r[0],hi=r[1];document.getElementById('pl-bva-input').value=" + f + ";document.querySelector('#pl-bva-form button').click();return document.getElementById('pl-bva-msg').textContent})()");
+  check('practice: boundary drill accepts the right sets and explains wrong ones', (await drill('two', '[hi+1,lo-1,lo,hi].join(", ")')).startsWith('Correct.') && (await drill('three', '[lo-1,lo,lo+1,hi-1,hi,hi+1].join(" ")')).startsWith('Correct.') && (await drill('two', '[lo,hi].join(",")')) === 'Missing values: 2.' && (await drill('two', '"abc"')).startsWith('Enter whole numbers'));
+  await ev("document.querySelector('#pl-sc-opts button').click()");
+  check('practice: status drill shows the answer, locks the options and moves focus to Next', (await ev("document.querySelectorAll('#pl-sc-opts .is-right').length+'|'+[].every.call(document.querySelectorAll('#pl-sc-opts button'),b=>b.disabled)+'|'+document.activeElement.id")) === '1|true|pl-sc-next');
+  await ev("document.getElementById('pl-sc-next').click()");
+  check('practice: next situation resets the options', (await ev("document.querySelectorAll('#pl-sc-opts button:not(:disabled)').length+'|'+document.getElementById('pl-sc-score').textContent")).startsWith('4|Correct answers: '));
+
   // Locale
   await ev("localStorage.setItem('qahub_locale_v1','uk')"); await nav('');
   const ukText = await ev('document.body.innerText');
@@ -199,6 +260,10 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   check('uk: Module 13 and Stage 6 are on the dashboard', (await ev('document.body.innerText')).includes('Етап 6') && (await ev('document.body.innerText')).includes('Верифікація, аудит і звітність'));
   await nav('#/toolkit');
   check('uk: toolkit is translated (calculator heading, option labels, result)', (await ev("document.getElementById('tk-sev-h').textContent")) === 'Калькулятор серйозності' && (await ev("document.querySelector('#tk-impact option').textContent")).includes('Косметичний') && (await ev("document.querySelector('#tk-sev-out .pill').textContent")) === 'Medium');
+  await nav('#/practice');
+  check('uk: Practice Lab is translated', (await ev("document.querySelector('h1').textContent+'|'+document.getElementById('pl-bug-h').textContent")) === 'Лабораторія практики|Полювання на баги: форма замовлення');
+  await nav('#/search');
+  check('uk: search works with Cyrillic', (await find('граничних')).includes('#/module/'), (await find('граничних')).slice(0, 80));
   await ev("localStorage.removeItem('qahub_locale_v1')");
   // Mobile viewport emulation
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 700, deviceScaleFactor: 1, mobile: true });
@@ -216,7 +281,7 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
 
   await nav('#/toolkit');
   check('mobile: no horizontal overflow (toolkit)', (await ev("document.documentElement.scrollWidth<=window.innerWidth")) === true, await ev("document.documentElement.scrollWidth+' vs '+window.innerWidth"));
-  check('mobile: toolkit form controls are at least 24px tall (WCAG 2.5.8)', (await ev("[].every.call(document.querySelectorAll('#qh-app .tool select,#qh-app .tool input[type=text],#qh-app .tool .btn'),function(e){return e.getBoundingClientRect().height>=24})")) === true);
+  check('mobile: toolkit form controls are at least 24px tall (WCAG 2.5.8)', (await ev("[].every.call(document.querySelectorAll('#qh-app .tool select,#qh-app .tool input[type=text],#qh-app .tool .btn'),function(e){return !e.offsetParent||e.getBoundingClientRect().height>=24})")) === true);
 
   console.log(results.join('\n'));
   console.log('JS exceptions:', errors.length ? errors.join(' | ') : 'none');

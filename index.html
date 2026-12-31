@@ -8,10 +8,12 @@
 <meta name="referrer" content="no-referrer">
 <title>QA Learning Hub</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" id="qh-skip" href="#qh-app">Skip to content</a>
 <div class="qh-root">
   <div class="app-shell">
     <aside class="sidebar" id="qh-sidebar">
@@ -24,9 +26,9 @@
       </div>
       <nav id="qh-sidebar-inner" class="sidebar-inner" aria-label="Course navigation"></nav>
     </aside>
-    <main class="main" id="qh-app"></main>
+    <main class="main" id="qh-app" tabindex="-1"></main>
   </div>
-  <footer class="hub-foot" id="qh-footer">QA Learning Hub &middot; manual testing, test design, ad hoc &amp; exploratory testing, REST API testing, ISTQB&reg; CTFL v4.0 exam prep, a working QA toolbox &amp; career reference, test/QA architecture, application security testing, hands-on performance, UI/UX &amp; automation testing, and evidence-based verification &amp; reporting.</footer>
+  <footer class="hub-foot" id="qh-footer">QA Learning Hub · a free, self-contained software testing course. Your progress stays in this browser.</footer>
 </div>
 
 <script src="data/tutorials.js"></script>
@@ -38,6 +40,7 @@
 <script src="data/locales/es.js"></script>
 <script src="data/locales/it.js"></script>
 <script src="data/locales/de.js"></script>
+<script src="practice.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
