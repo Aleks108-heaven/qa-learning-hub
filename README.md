@@ -2,7 +2,15 @@
 
 An interactive, self-contained software testing course — built as a single-page web app with tutorials, hands-on practice, a searchable glossary, and auto-graded quizzes. No backend, no dependencies, and no third-party requests: serve the folder and it runs. An optional build packages only the files a host needs.
 
-**Live demo:** https://claude.ai/artifact/2CfVxTa4v5ZQYyLi2y4L7L (a published snapshot; it may lag behind this repository)
+**Live site:** https://aleks108-heaven.github.io/qa-learning-hub/ (the full version, updated from `master`)
+
+**Demo copy:** https://claude.ai/artifact/2CfVxTa4v5ZQYyLi2y4L7L (a snapshot updated by hand, so it may lag behind; it has no buttons for saving progress to a file or downloading a report)
+
+## Good to know
+
+- **Progress is kept separately in each place**: every browser, the live site, the demo copy and a copy on your computer each have their own. To move it, except to or from the demo copy, use *Save progress to a file* and then *Load progress from a file* on the dashboard.
+- **An update can take about 10 minutes to appear** on the live site, because browsers keep the previous files for that long.
+- **Checked in:** the live site passed all interface checks in Microsoft Edge on a computer, including at phone width. It has not been checked on a real phone or in Safari on an Apple device.
 
 ## What's inside
 
@@ -114,7 +122,7 @@ python -m http.server 8000
 # (or: node tests/serve.js  ->  http://localhost:8766)
 ```
 
-Opening `index.html` with a double click also works (checked in Microsoft Edge). Progress saved that way is separate from progress saved on `localhost` or on the live site; use *Save progress to a file* to move it.
+Opening `index.html` with a double click also works (checked in Microsoft Edge). Progress saved that way is separate from the live site (see [Good to know](#good-to-know)).
 
 `index.html` declares UTF-8 itself, so non-ASCII text (™, ®, —, Cyrillic and accented letters) renders correctly even from servers that send no charset header.
 
@@ -175,7 +183,7 @@ The tests exit non-zero on any `FAIL` or `VULNERABLE` result, so they can gate a
 
 ## Rebuilding the demo artifact
 
-The live demo is hosted by Claude's artifact viewer, which differs from a normal static site: it wraps the page in its own skeleton and CSP, allows fonts only from Google Fonts, drives light/dark through a `data-theme` attribute, and sets its own `body` font. `node tools/build-artifact.js [outDir]` produces a copy that accounts for that:
+The demo copy is hosted by Claude's artifact viewer, which differs from a normal static site: it wraps the page in its own skeleton and CSP, allows fonts only from Google Fonts, drives light/dark through a `data-theme` attribute, and sets its own `body` font. `node tools/build-artifact.js [outDir]` produces a copy that accounts for that:
 
 - `page.html` is the page as a fragment (title, Google Fonts link, stylesheet, markup) with no meta CSP of its own;
 - `styles.css` gets a safe-area-aware mobile header, and the app font restored on `body`;
