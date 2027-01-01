@@ -86,6 +86,7 @@ qa-learning-hub/
 ├── tools/verify.js         # runs all seven checks in parallel, then makes one build
 ├── tools/build.js          # packages the site into dist/ (git-ignored) and checks every reference
 ├── tools/build-artifact.js # builds the copy published as the live demo (see "Rebuilding the demo artifact")
+├── .github/workflows/verify.yml # GitHub Actions: the same seven checks and a build on every push
 ├── .gitlab-ci.yml          # GitLab pipeline: validate -> test (+ SAST, secret detection) -> Pages deploy
 └── data/
     ├── tutorials.js         # window.QAHUB_MODULES — all lesson content (English)
@@ -184,6 +185,10 @@ The builder also hides the *Download* button and the progress file buttons, beca
 
 Publish `index.html` (or `page.html`, if the publishing tool adds its own skeleton) plus `styles.css`, `theme.js`, `practice.js`, `app.js`, `host.js` and `data/**` to the existing artifact URL. The self-hosted fonts, `_headers` and the meta CSP are for normal hosting and are not part of the artifact.
 
+## Continuous integration (GitHub Actions)
+
+`.github/workflows/verify.yml` runs `node tools/verify.js` (the seven checks and a build) on Ubuntu with Google Chrome for every push, for pull requests from forks, and on demand from the *Actions* tab. It deploys nothing, can only read the code, and pins both actions to exact commits.
+
 ## Continuous integration (GitLab)
 
 `.gitlab-ci.yml` defines three stages (the file must be named exactly `.gitlab-ci.yml`; GitLab ignores `gitlab-ci.yaml`):
@@ -206,7 +211,7 @@ Pipelines run for merge requests and for branches without an open merge request.
 | Content | Module 15, *Automation Tools in Practice*: 8 lessons, 16 quiz questions and 12 glossary terms in all six languages. The topics come from QA Atlas, a separate Ukrainian automation reference; the text was rewritten to extend Modules 8, 9 and 11 instead of repeating them |
 | Dashboard | Save progress to a file and load it in another browser. Loading merges: it keeps the further status, the better score and every bug found |
 | Security checks | Five new attack groups (A12–A16), plus checks for hidden Unicode characters, risky DOM calls and unpaired brackets or quotation marks (see [SECURITY.md](SECURITY.md)) |
-| Tooling | The attack and sanitizer checks run in parallel parts |
+| Tooling | The attack and sanitizer checks run in parallel parts; GitHub Actions runs all seven checks on every push |
 
 **Facts corrected in all languages**
 

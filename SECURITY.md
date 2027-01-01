@@ -116,7 +116,9 @@ node tests/a11y.js                  # names, headings, contrast, target size, 32
 
 `attack.js` prints `held` for a defence that stood, `VULNERABLE` for a hole, and `residual` for a known limitation. A passing run has no `VULNERABLE` lines, and all the scripts exit non-zero on any `VULNERABLE` or `FAIL` result.
 
-**In CI** (`.gitlab-ci.yml`): `syntax.js`, `assets.js` and `content.js` run in the validate stage and the four browser suites run on every merge request and branch, together with GitLab's SAST and Secret Detection (history scan on). The `assets` job fails the pipeline if the CSP in `index.html` regresses to `unsafe-inline`, `unsafe-eval`, wildcards or third-party hosts. GitLab Pages cannot send custom headers, so a Pages deployment relies on the meta CSP only (finding 6 stays residual there).
+**In GitHub Actions** (`.github/workflows/verify.yml`): all seven checks run on every push, with read-only access and actions pinned to exact commits.
+
+**In GitLab CI** (`.gitlab-ci.yml`): `syntax.js`, `assets.js` and `content.js` run in the validate stage and the four browser suites run on every merge request and branch, together with GitLab's SAST and Secret Detection (history scan on). The `assets` job fails the pipeline if the CSP in `index.html` regresses to `unsafe-inline`, `unsafe-eval`, wildcards or third-party hosts. GitLab Pages cannot send custom headers, so a Pages deployment relies on the meta CSP only (finding 6 stays residual there).
 
 ### When you change the app
 
