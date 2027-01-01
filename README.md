@@ -86,7 +86,7 @@ qa-learning-hub/
 ├── tools/verify.js         # runs all seven checks in parallel, then makes one build
 ├── tools/build.js          # packages the site into dist/ (git-ignored) and checks every reference
 ├── tools/build-artifact.js # builds the copy published as the live demo (see "Rebuilding the demo artifact")
-├── .github/workflows/verify.yml # GitHub Actions: the same seven checks and a build on every push
+├── .github/workflows/verify.yml # GitHub Actions: the same seven checks and a build on every push; publishes master to GitHub Pages
 ├── .gitlab-ci.yml          # GitLab pipeline: validate -> test (+ SAST, secret detection) -> Pages deploy
 └── data/
     ├── tutorials.js         # window.QAHUB_MODULES — all lesson content (English)
@@ -114,7 +114,7 @@ python -m http.server 8000
 # (or: node tests/serve.js  ->  http://localhost:8766)
 ```
 
-(Opening `index.html` directly via `file://` won't work, since the browser blocks the `<script src="data/...">` loads under that protocol — it needs to be served over HTTP.)
+Opening `index.html` with a double click also works (checked in Microsoft Edge). Progress saved that way is separate from progress saved on `localhost` or on the live site; use *Save progress to a file* to move it.
 
 `index.html` declares UTF-8 itself, so non-ASCII text (™, ®, —, Cyrillic and accented letters) renders correctly even from servers that send no charset header.
 
@@ -187,7 +187,9 @@ Publish `index.html` (or `page.html`, if the publishing tool adds its own skelet
 
 ## Continuous integration (GitHub Actions)
 
-`.github/workflows/verify.yml` runs `node tools/verify.js` (the seven checks and a build) on Ubuntu with Google Chrome for every push, for pull requests from forks, and on demand from the *Actions* tab. It deploys nothing, can only read the code, and pins both actions to exact commits.
+`.github/workflows/verify.yml` runs `node tools/verify.js` (the seven checks and a build) on Ubuntu with Google Chrome for every push, for pull requests from forks, and on demand from the *Actions* tab. The checking job can only read the code, and every action is pinned to an exact commit.
+
+On `master`, when all seven checks pass, a second job publishes that same build (`dist/`, without tests or notes) to GitHub Pages: <https://aleks108-heaven.github.io/qa-learning-hub/>. If a check fails, the live site stays as it was. GitHub Pages can't set custom HTTP headers, so there the meta CSP in `index.html` is the only policy (see [SECURITY.md](SECURITY.md)).
 
 ## Continuous integration (GitLab)
 
