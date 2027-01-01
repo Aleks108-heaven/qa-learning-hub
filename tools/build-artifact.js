@@ -4,7 +4,7 @@
 //   - only Google Fonts may supply fonts, so the self-hosted fonts.css is replaced by the Google link;
 //   - the viewer's light/dark toggle sets data-theme, which styles.css and theme.js already honour;
 //   - the skeleton sets `body{font:14px system}`, which would override the app's font, so it is restored;
-//   - its frame blocks downloads, so the record builder keeps only its Copy button;
+//   - its frame blocks downloads, so the record builder keeps only its Copy button and the progress backup is hidden;
 //   - it reloads open pages when a new version is published, so host.js puts the page and the typed text back.
 // Usage: node tools/build-artifact.js [outDir]      (default: dist-artifact/, git-ignored)
 // Output: page.html (fragment to publish), index.html (same page wrapped in an emulated skeleton, for local testing),
@@ -29,7 +29,7 @@ must(css.includes(':root[data-theme="dark"]{color-scheme:dark;}'), 'styles.css n
 const sticky = 'position:sticky; top:0; height:auto;';
 must(css.includes(sticky), 'could not find the mobile sticky header rule in styles.css');
 css = css.replace(sticky, 'position:sticky; top:env(safe-area-inset-top,0px); height:auto;');
-css += '\n/* Artifact host: its skeleton sets body{font:14px system}; restore the app font and size. */\nbody{font-family:var(--font-body); font-size:1rem;}\n/* The frame blocks downloads; Copy does the same job. */\n#tk-rec-download{display:none;}\n';
+css += '\n/* Artifact host: its skeleton sets body{font:14px system}; restore the app font and size. */\nbody{font-family:var(--font-body); font-size:1rem;}\n/* The frame blocks downloads; Copy does the same job. */\n#tk-rec-download, #qh-backup{display:none;}\n';
 fs.writeFileSync(path.join(out, 'styles.css'), css);
 
 // ---- page fragment: title, Google Fonts (the only allowed font host), stylesheet, then the body markup
@@ -38,7 +38,7 @@ const body = src.match(/<body>([\s\S]*)<\/body>/);
 must(body, 'could not find <body> in index.html');
 const fonts = 'https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Source+Serif+4:wght@600' +
   '&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap';
-const about = 'An interactive software testing course in six languages: 14 modules of lessons, quizzes, a final exam, a glossary with search, and a QA toolkit. ' +
+const about = 'An interactive software testing course in six languages: 15 modules of lessons, quizzes, a final exam, a glossary with search, and a QA toolkit. ' +
   'In the Practice Lab people hunt planted bugs in an order form and drill boundary values and HTTP status codes. Clean reading layout with a sidebar, in light and dark. ' +
   'Also known as a QA tutorial, a manual testing course, or ISTQB study material.';
 const fragment = '<title>QA Learning Hub</title>\n<meta name="claude:search" content="' + about + '">\n' +

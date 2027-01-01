@@ -115,7 +115,7 @@ window.QAHUB_MODULES = [
         <li><strong>Severity &amp; priority</strong> — your assessment, even if product later adjusts it.</li>
         <li><strong>Evidence</strong> — screenshot, screen recording, or log excerpt; a picture ends most "can't reproduce" arguments before they start.</li>
       </ul>
-      <p>A report missing repro steps is the single most common reason a bug gets bounced back to the reporter instead of fixed.</p>` },
+      <p>A report missing repro steps is one of the most common reasons a bug gets bounced back to the reporter instead of fixed.</p>` },
     { h: "Why Testing Exists: Error → Defect → Failure", body: `
       <p>Testing exists to:</p>
       <ul>
@@ -164,6 +164,7 @@ window.QAHUB_MODULES = [
       <p>The fundamental test process (aligned with ISTQB and ISO/IEC/IEEE 29119):</p>
       <ol>
         <li><strong>Test planning</strong>: strategy, schedule, resources, entry and exit criteria.</li>
+        <li><strong>Test monitoring and control</strong>: compare progress with the plan and correct the course. This runs alongside all the other activities.</li>
         <li><strong>Test analysis</strong>: study the test basis (requirements, specs, risks) and identify <em>test conditions</em>, meaning what to test.</li>
         <li><strong>Test design</strong>: derive and prioritize test cases from those conditions, meaning how to test.</li>
         <li><strong>Test implementation</strong>: prepare test data, environments, scripts and suites.</li>
@@ -219,10 +220,9 @@ window.QAHUB_MODULES = [
       <div class="table-wrap"><table>
         <thead><tr><th>State</th><th>Correct PIN</th><th>Incorrect PIN</th></tr></thead>
         <tbody>
-          <tr><td>Start</td><td>Access Granted</td><td>1st attempt</td></tr>
-          <tr><td>1st attempt</td><td>Access Granted</td><td>2nd attempt</td></tr>
-          <tr><td>2nd attempt</td><td>Access Granted</td><td>3rd attempt</td></tr>
-          <tr><td>3rd attempt</td><td>Access Granted</td><td>Account Blocked</td></tr>
+          <tr><td>Start</td><td>Access Granted</td><td>1 wrong PIN</td></tr>
+          <tr><td>1 wrong PIN</td><td>Access Granted</td><td>2 wrong PINs</td></tr>
+          <tr><td>2 wrong PINs</td><td>Access Granted</td><td>Account Blocked</td></tr>
           <tr><td>Access Granted</td><td>–</td><td>–</td></tr>
           <tr><td>Account Blocked</td><td>–</td><td>–</td></tr>
         </tbody>
@@ -235,7 +235,7 @@ window.QAHUB_MODULES = [
     { h: "Choosing the Right Technique", body: `
       <p>Align the technique with project objectives, assess risk, and fit the development model — for example, favoring agile-friendly approaches on iterative systems. Balance time, budget, and skill constraints. Best practice is <strong>combining multiple techniques</strong> rather than relying on just one.</p>` },
     { h: "Pairwise Testing & Use Case Testing", body: `
-      <p><strong>Pairwise (combinatorial) testing</strong> tackles a problem Equivalence Partitioning and BVA don't solve alone: when a feature has many independent input parameters, testing every combination explodes fast (5 parameters with 4 values each = 1,024 combinations). Pairwise testing is built on the observation that most real-world defects are triggered by an interaction between just <strong>two</strong> parameters, not five at once — so a well-chosen subset of test cases that covers every possible <em>pair</em> of parameter values catches the large majority of interaction bugs at a fraction of the cost.</p>
+      <p><strong>Pairwise (combinatorial) testing</strong> tackles a problem Equivalence Partitioning and BVA don't solve alone: when a feature has many independent input parameters, testing every combination explodes fast (5 parameters with 4 values each = 1,024 combinations). Pairwise testing is built on the observation that most real-world defects are triggered by one parameter or by the interaction of just <strong>two</strong>, and only rarely by five at once — so a well-chosen subset of test cases that covers every possible <em>pair</em> of parameter values catches the large majority of interaction bugs at a fraction of the cost.</p>
       <p><em>Worked example:</em> a form with Browser (Chrome/Firefox/Safari), OS (Windows/Mac/Linux), and Language (EN/ES) has 18 possible full combinations — pairwise reduces this to around 9 test cases while still exercising every Browser×OS, Browser×Language, and OS×Language pair at least once. <strong>Orthogonal Array Testing</strong> is the underlying statistical method often used to generate these reduced sets.</p>
       <p><strong>Use Case Testing</strong> derives test cases directly from documented use cases — the step-by-step interactions between an actor (user or external system) and the system under test, including the main success scenario and its alternate/exception flows. It's especially effective for validating that a workflow behaves correctly end-to-end from the user's perspective, complementing more input-focused techniques like ECP and BVA.</p>` },
     { h: "White-Box Techniques & Code Coverage", body: `
@@ -636,7 +636,7 @@ Tester / Date</code></pre>
 expected behavior → create a regression test → automate if valuable</code></pre>
       <p><em>Example:</em> exploring reveals that double-clicking <strong>Save</strong> creates two contacts. Confirm it manually → file the defect → the developer fixes it → add a Playwright regression check such as <code>expect(contactCount).toBe(1)</code>. The automation now guards the behavior that exploration discovered.</p>
       <p><strong>A Playwright-flavored routine:</strong> deploy the build → run smoke tests → pick a charter → explore manually with DevTools and network logs → reproduce anything interesting → decide whether it's a defect → file the bug → automate it if it's important and stable.</p>
-      <p><strong>Supporting tools:</strong> test management (Jira, Azure DevOps, TestRail, Zephyr, Xray) · notes (Markdown, Notion, OneNote, Google Docs) · evidence (screenshots, recordings, DevTools, network/console logs) · API exploration (Postman, Insomnia, curl) · automation afterwards (Playwright, Cypress, Selenium, REST Assured, Newman) · performance follow-up (JMeter, k6). Tools don't make a session exploratory; the approach does.</p>` },
+      <p><strong>Supporting tools:</strong> test management (Jira, Azure DevOps, TestRail, Zephyr, Xray) · notes (Markdown, Notion, OneNote, Google Docs) · evidence (screenshots, recordings, DevTools, network/console logs) · API exploration (Postman, Insomnia, curl) · automation afterwards (Playwright, Cypress, Selenium, REST Assured, Postman CLI) · performance follow-up (JMeter, k6). Tools don't make a session exploratory; the approach does.</p>` },
     { h: "Reporting, Coverage, Metrics & Definition of Done", body: `
       <p><strong>An exploratory bug must still be reproducible.</strong> Example title: <em>API returns HTTP 500 when registering an existing email.</em> Include preconditions (a user with <code>test@example.com</code> exists), steps (POST <code>/users</code> with that email), expected (a client-error response per the API contract), actual (HTTP 500), evidence (request, response, timestamp, environment, logs) and where it came from (<em>found during session "Registration: duplicate and boundary data"</em>).</p>
       <p><strong>Coverage has several dimensions:</strong> feature, risk, data, workflow, state, role, platform and integration. "I tested the screen" isn't a coverage statement. You should be able to say <strong>what was explored and what remains unknown</strong>.</p>
@@ -766,14 +766,14 @@ Content-Type: application/json
       <p><strong>Testing authentication and authorization</strong> is one of the highest-value things API testing does, since a broken auth check exposes data or actions to people who shouldn't have them:</p>
       <ul>
         <li><strong>API keys</strong> — simplest scheme; test that requests without a valid key are rejected, and that a revoked key stops working immediately.</li>
-        <li><strong>OAuth 2.0</strong> — the standard for delegated access (e.g. "log in with Google"); test token expiry handling, refresh-token flows, and that scopes are actually enforced (a token scoped to "read" shouldn't be able to write).</li>
+        <li><strong>OAuth 2.0</strong> — the standard for delegated access (e.g. letting an app read your calendar; "log in with Google" adds OpenID Connect on top); test token expiry handling, refresh-token flows, and that scopes are actually enforced (a token scoped to "read" shouldn't be able to write).</li>
         <li><strong>JWT (JSON Web Tokens)</strong> — self-contained tokens carrying claims; test signature validation (a tampered token must be rejected), expiry (<code>exp</code> claim), and that the server doesn't blindly trust claims without verifying the signature.</li>
       </ul>
       <p><strong>Authorization testing</strong> goes beyond "is this user logged in" to "can this specific user do this specific thing" — testing with multiple accounts of different roles/permissions to confirm one user can't access or modify another user's data (a category of bug serious enough that it gets its own name in Module 10: Broken Access Control).</p>
       <p><strong>Beyond REST:</strong> not every API is REST, and each style shifts what testing looks like:</p>
       <ul>
-        <li><strong>GraphQL</strong> — a single endpoint where the client specifies exactly what data it wants in the query. Testing focus shifts toward validating the schema, checking that queries can't request excessive/nested data (a denial-of-service risk unique to GraphQL), and testing mutations (GraphQL's equivalent of POST/PUT) for the same authorization rigor as REST writes.</li>
-        <li><strong>gRPC</strong> — a binary, contract-first protocol (using Protocol Buffers) built for fast service-to-service communication. Testing typically works from the <code>.proto</code> contract definition directly, and tools like <code>grpcurl</code> or BloomRPC stand in for what Postman/cURL do for REST.</li>
+        <li><strong>GraphQL</strong> — a single endpoint where the client specifies exactly what data it wants in the query. Testing focus shifts toward validating the schema, checking that queries can't request excessive/nested data (a denial-of-service risk typical of GraphQL), and testing mutations (GraphQL's equivalent of POST/PUT) for the same authorization rigor as REST writes.</li>
+        <li><strong>gRPC</strong> — a binary, contract-first protocol (using Protocol Buffers) built for fast service-to-service communication. Testing typically works from the <code>.proto</code> contract definition directly, and tools like <code>grpcurl</code> or Kreya stand in for what Postman/cURL do for REST.</li>
       </ul>` },
     { h: "Multi-User & Tenant Isolation", body: `
       <p><strong>Authentication</strong> asks <em>who are you?</em>; <strong>authorization</strong> asks <em>are you allowed to do this?</em> For authentication, cover Basic Auth, Bearer tokens, API keys, OAuth 2.0 and JWT with valid, invalid, missing, expired, malformed, wrong and revoked credentials.</p>
@@ -781,7 +781,7 @@ Content-Type: application/json
       <p>In <strong>multi-tenant</strong> systems, verify a user from Tenant A cannot read, update, delete, search, or even <em>infer</em> resources of Tenant B. Probe IDs, filters, pagination, exports, bulk endpoints and indirect references, where leaks commonly hide.</p>` },
     { h: "Workflows, State & Tricky Data", body: `
       <p><strong>CRUD cycle:</strong> <code>CREATE → READ → UPDATE → READ → DELETE → READ</code>. Each READ proves the previous step really took effect. Then chain real workflows: <em>Register → Login → Get token → Create contact → Get → Update → Delete → Verify deletion</em>.</p>
-      <p><strong>Idempotency &amp; duplicates:</strong> repeating an operation the contract says is idempotent (PUT, DELETE, often PATCH) should leave the resource in the same intended state. Repeat POSTs, too: do they create duplicate orders, contacts or payments?</p>
+      <p><strong>Idempotency &amp; duplicates:</strong> repeating an operation the contract says is idempotent (PUT and DELETE; PATCH only if the contract promises it) should leave the resource in the same intended state. Repeat POSTs, too: do they create duplicate orders, contacts or payments?</p>
       <p><strong>Pagination, sorting, filtering:</strong> first/middle/last page, beyond the last page, zero/negative page, min/max/huge limit, duplicates or missing records across pages; ascending/descending, invalid sort fields, multiple fields, case sensitivity; valid/invalid/empty filters, multiple filters, filters combined with pagination.</p>
       <p><strong>Dates &amp; times:</strong> UTC vs local, timezone conversions, daylight-saving transitions, leap years/leap days, midnight/end-of-day, past/future and invalid dates, supported formats. Pin down exact semantics for values like <code>2026-09-23T10:00:00Z</code>.</p>
       <p><strong>Concurrency:</strong> two users modifying the same resource at once. Check optimistic locking (e.g. <code>ETag</code>/<code>If-Match</code> → 409/412), race conditions, lost updates, duplicate operations, and the final state.</p>` },
@@ -882,18 +882,18 @@ expect(response.status()).toBe(201);</code></pre>
       <p>The <strong>whole-team approach</strong> treats testing as a shared team responsibility, while <strong>tester independence</strong> still adds value by bringing a perspective free of the author's assumptions.</p>` },
     { h: "7.2 Testing Throughout the SDLC", body: `
       <p><span class="k-badge">K2</span> The chosen development lifecycle model — sequential/Waterfall, iterative, or Agile — shapes how and when testing happens. DevOps and continuous delivery push testing earlier and more frequently, an idea often called <strong>"shift-left."</strong> Retrospectives serve as a process-improvement mechanism across all models.</p>
-      <p><strong>Test levels</strong> (component/unit, integration, system, acceptance) describe <em>where</em> testing happens; <strong>test types</strong> (functional, non-functional, white-box/structural, change-related) describe <em>what</em> is being tested — the two are independent dimensions.</p>
+      <p><strong>Test levels</strong> (component/unit, component integration, system, system integration, acceptance) describe <em>where</em> testing happens; <strong>test types</strong> (functional, non-functional, white-box/structural, change-related) describe <em>what</em> is being tested — the two are independent dimensions.</p>
       <p><strong>Confirmation (re-)testing</strong> re-runs a previously failed test after a fix to confirm the defect is resolved; <strong>regression testing</strong> re-runs existing tests to confirm a change hasn't broken previously working functionality. <strong>Maintenance testing</strong> is triggered by modification, migration, or retirement of a system.</p>` },
     { h: "7.3 Static Testing", body: `
       <p><span class="k-badge">K2</span> Static testing examines work products — requirements, designs, code, test cases — <strong>without executing them</strong>, giving early, frequent feedback before dynamic testing is even possible.</p>
-      <p>The <strong>formal review process:</strong> planning → kick-off → individual review → issue communication/analysis → fixing &amp; reporting. Typical reviewer roles: <strong>author</strong>, <strong>moderator/facilitator</strong>, <strong>reviewers</strong>, <strong>scribe</strong>, and <strong>manager</strong>.</p>
+      <p>The <strong>formal review process:</strong> planning → review initiation → individual review → communication and analysis → fixing and reporting. Typical reviewer roles: <strong>author</strong>, <strong>moderator/facilitator</strong>, <strong>reviewers</strong>, <strong>scribe</strong>, <strong>review leader</strong>, and <strong>manager</strong>.</p>
       <p><strong>Four review types</strong>, from least to most formal: <strong>Informal Review</strong> &rarr; <strong>Walkthrough</strong> &rarr; <strong>Technical Review</strong> &rarr; <strong>Inspection</strong>.</p>
       <p>Reviews succeed when they have clear objectives, the right participants, and a psychologically safe, blame-free culture.</p>` },
     { h: "7.4 Test Analysis and Design", body: `
       <p><span class="k-badge">K2</span> Three families of test techniques:</p>
       <ul>
         <li><strong>Black-box</strong> (behavior-based) — no knowledge of internals. Covered with worked examples in <em>Module 2</em>: <span class="k-badge">K3</span> Equivalence Partitioning, Boundary Value Analysis, Decision Table Testing, and State Transition Testing.</li>
-        <li><strong>White-box</strong> (structure-based) — uses code/architecture knowledge. <span class="k-badge">K3</span> <strong>Statement Testing/Coverage</strong> asks whether every executable statement has run at least once; <strong>Branch Testing/Coverage</strong> asks whether every decision outcome (true and false) has been exercised.</li>
+        <li><strong>White-box</strong> (structure-based) — uses code/architecture knowledge. <span class="k-badge">K2</span> <strong>Statement Testing/Coverage</strong> asks whether every executable statement has run at least once; <strong>Branch Testing/Coverage</strong> asks whether every decision outcome (true and false) has been exercised.</li>
         <li><strong>Experience-based</strong> — uses tester intuition and history: <strong>Error Guessing</strong>, <strong>Exploratory Testing</strong> (see <em>Modules 4 &amp; 5</em>), and <strong>Checklist-Based Testing</strong>.</li>
       </ul>
       <p><strong>Collaboration-based approaches:</strong> writing user stories collaboratively, defining acceptance criteria, and <strong>Acceptance Test-Driven Development (ATDD)</strong>.</p>` },
@@ -903,15 +903,15 @@ expect(response.status()).toBe(201);</code></pre>
       <p><span class="k-badge">K2</span> <strong>Risk management:</strong> risk = likelihood &times; impact. <strong>Product risks</strong> threaten whether the work product satisfies stakeholder needs; <strong>project risks</strong> threaten the project's ability to deliver (schedule, resourcing). Risk-based testing prioritizes higher-risk areas.</p>
       <p><strong>Test monitoring, control, and completion</strong> track metrics and communicate status via test reports. <strong>Configuration management</strong> supports traceability. A <strong>defect report</strong> typically includes a summary, steps to reproduce, expected vs. actual result, severity, and priority.</p>` },
     { h: "7.6 Test Tools", body: `
-      <p><span class="k-badge">K1</span> Tool categories that support testing: test management, static analysis, test design, test data preparation, execution/automation, and performance/monitoring, among others.</p>
+      <p><span class="k-badge">K2</span> Tool categories that support testing: test management, static analysis, test design, test data preparation, execution/automation, and performance/monitoring, among others.</p>
       <p><strong>Benefits of test automation:</strong> repeatability, speed, and objective results. <strong>Risks:</strong> unrealistic expectations, ongoing maintenance cost, a false sense of security, and tool lock-in.</p>` },
     { h: "7.7 Study Tips & Common Exam Pitfalls", body: `
       <p>Original study guidance for this module — not sourced from the official exam or the Self-Study Guide's own practice questions:</p>
       <ul>
         <li><strong>Study by K-level, not just by chapter.</strong> A K1 term just needs recognition; a K3 technique needs you to actually apply it to a scenario. Spend your limited time on K2/K3 material, since that's where most exam questions live.</li>
         <li><strong>Watch for "best" vs. "a" distractors.</strong> A common trap question gives four technically-true statements but only one is the <em>best</em> answer for the specific scenario described — read the scenario twice before picking.</li>
-        <li><strong>Don't confuse similar-sounding terms.</strong> Error/Defect/Failure/Root Cause (7.1), Verification/Validation, and the four review types (7.3) are frequently tested precisely because they're easy to mix up under time pressure.</li>
-        <li><strong>Practice the worked examples from Module 2</strong> (BVA, ECP, Decision Tables, State Transition) until you can produce the test cases from scratch, not just recognize a correct example — 7.4 draws directly on this.</li>
+        <li><strong>Don't confuse similar-sounding terms.</strong> Error/Defect/Failure/Root Cause (7.2), Verification/Validation, and the four review types (7.4) are frequently tested precisely because they're easy to mix up under time pressure.</li>
+        <li><strong>Practice the worked examples from Module 2</strong> (BVA, ECP, Decision Tables, State Transition) until you can produce the test cases from scratch, not just recognize a correct example — 7.5 draws directly on this.</li>
         <li><strong>Time management:</strong> with 40 questions in a fixed window, don't let one hard question eat disproportionate time — mark it, move on, and return if time allows.</li>
         <li><strong>The night before:</strong> skim the glossary (Module 7 terms are all in this app's Glossary), don't cram new material, and get sleep — recognition-heavy exams reward a rested memory more than a last-minute reading marathon.</li>
       </ul>` },
@@ -933,11 +933,11 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td>6</td><td>Test Tools</td><td>2</td></tr>
         </tbody>
       </table></div>
-      <p>Chapters 4 and 5 together make up about half the exam, and that's where the <strong>K3 (apply)</strong> questions concentrate: deriving partitions and boundaries, filling decision tables, walking state transitions, calculating coverage, prioritizing by risk.</p>
+      <p>Chapters 4 and 5 together make up about half the exam, and all eight <strong>K3 (apply)</strong> questions come from them: partitions and boundaries, decision tables, state transitions, ATDD, estimation, test case prioritization and writing a defect report.</p>
       <p><strong>Study path:</strong> read the official syllabus PDF and the ISTQB glossary from istqb.org; drill K3 techniques until they're automatic; take at least one full, timed 40-question mock exam and review it chapter by chapter; choose accredited training or self-study, since both are valid routes. Pay attention to what v4.0 added: DevOps/CI-CD context, collaboration-based approaches (ATDD, BDD), and more emphasis on risk-based testing.</p>
       <p><em>Always check exam details against the current official syllabus. Figures here reflect v4.0.</em></p>` },
     { h: "7.9 Beyond Foundation: The ISTQB Ladder", body: `
-      <p><strong>Agile Tester extension (CTFL-AT)</strong>: the agile testing mindset, the tester's role in Scrum and Kanban, the "three amigos" (business, development and testing perspectives discussing a story together), Definition of Done, and the <strong>agile testing quadrants</strong> (Crispin/Gregory, after Marick):</p>
+      <p><strong>Agile Tester</strong>. The Foundation extension (CTFL-AT) is being retired: its last exams are on 6 May 2027 in English and 6 November 2027 in other languages. Its successor is the Advanced Level Agile Tester (CTAL-AT). The basics are still worth knowing: the agile testing mindset, the tester's role in Scrum and Kanban, the "three amigos" (business, development and testing perspectives discussing a story together), Definition of Done, and the <strong>agile testing quadrants</strong> (Crispin/Gregory, after Marick):</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Quadrant</th><th>Focus</th><th>Examples</th></tr></thead>
         <tbody>
@@ -947,14 +947,14 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td>Q4</td><td>Technology-facing, critiques the product</td><td>Performance, security, other non-functional</td></tr>
         </tbody>
       </table></div>
-      <p><strong>Advanced Level (CTAL)</strong>, three modules:</p>
+      <p><strong>Advanced Level (CTAL)</strong>, three core modules (the level also has Test Automation Engineering and Agile Tester):</p>
       <ul>
         <li><strong>Test Analyst</strong>: advanced black-box techniques, usability, reviews, defect analysis.</li>
         <li><strong>Technical Test Analyst</strong>: deeper white-box coverage including MC/DC, security and performance test design, automation architecture.</li>
-        <li><strong>Test Manager</strong>: strategy, risk, estimation, metrics, people and process improvement.</li>
+        <li><strong>Test Management</strong>: strategy, risk, estimation, metrics, people and process improvement.</li>
       </ul>
-      <p><strong>Expert Level (CTEL)</strong> covers topics such as test management and improving the test process. <strong>Specialist</strong> streams include Test Automation Engineer, Agile Technical Tester, and mobile, automotive, security and AI testing.</p>
-      <p>A common sequence: CTFL → Agile Tester or Test Automation Engineer → the CTAL module that matches your role.</p>` }
+      <p><strong>Expert Level (CTEL)</strong> covers topics such as test management and improving the test process. <strong>Specialist</strong> certifications include mobile, automotive, performance, security, accessibility and AI testing (CT-AI), and testing with generative AI (CT-GenAI).</p>
+      <p>A common sequence: CTFL → a specialist certification that fits your work (optional) → the CTAL module that matches your role.</p>` }
   ]
 },
 {
@@ -985,7 +985,7 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td><strong>Java</strong></td><td>Enterprise UI automation (Selenium), API testing (REST Assured)</td><td>The most common language in large, established automation teams; verbose but extremely well-tooled with mature frameworks (JUnit, TestNG).</td></tr>
           <tr><td><strong>Python</strong></td><td>API testing, general scripting, data-heavy test tooling, Robot Framework, Locust</td><td>Readable, fast to write, huge library ecosystem (pytest, requests) — often the easiest entry point for testers coming from a non-developer background.</td></tr>
           <tr><td><strong>JavaScript / TypeScript</strong></td><td>Modern web UI automation (Playwright, Cypress), k6 performance scripts</td><td>Natural fit when the app under test is itself a JS/TS web app — testers can read the app's own codebase and share tooling with developers.</td></tr>
-          <tr><td><strong>C#</strong></td><td>.NET-stack UI and API automation (Selenium, Playwright, SpecFlow)</td><td>The default choice on teams building with .NET; strong tooling inside Visual Studio.</td></tr>
+          <tr><td><strong>C#</strong></td><td>.NET-stack UI and API automation (Selenium, Playwright, Reqnroll)</td><td>The default choice on teams building with .NET; strong tooling inside Visual Studio.</td></tr>
           <tr><td><strong>SQL</strong></td><td>Not an automation language, but essential everywhere</td><td>Needed constantly for data validation, test data setup, and verifying what actually landed in the database after a test.</td></tr>
           <tr><td><strong>Bash / Shell scripting</strong></td><td>CI/CD glue, environment setup, quick log/file inspection</td><td>Not used to write test logic, but shows up in almost every pipeline a tester touches.</td></tr>
         </tbody>
@@ -1003,7 +1003,7 @@ expect(response.status()).toBe(201);</code></pre>
       <ul>
         <li><strong>JMeter</strong> — mature, GUI-driven, huge protocol support; can get resource-heavy at high load volumes.</li>
         <li><strong>k6</strong> — scripts load tests in JavaScript, CLI-first, plays well with CI/CD and cloud execution.</li>
-        <li><strong>Gatling</strong> — Scala-based, known for detailed reports and efficient resource usage under high concurrency.</li>
+        <li><strong>Gatling</strong> — tests are written in Java, Kotlin, Scala, JavaScript or TypeScript; known for detailed reports and efficient resource usage under high concurrency.</li>
         <li><strong>Locust</strong> — Python-based, define user behavior as code, scales out across worker processes.</li>
       </ul>` },
     { h: "8.4 Bug Tracking, CI/CD & Collaboration Tools", body: `
@@ -1036,7 +1036,7 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td><strong>Test Coverage</strong></td><td>How much of the code or requirements are exercised by tests. High coverage alone doesn't guarantee quality — it says nothing about assertion strength.</td></tr>
           <tr><td><strong>Flakiness Rate</strong></td><td>Share of automated tests that fail intermittently with no code change — a rising rate erodes trust in the whole suite faster than almost anything else.</td></tr>
           <tr><td><strong>MTTD / MTTR</strong></td><td>Mean Time To Detect / Mean Time To Resolve a defect — how fast problems are found and fixed once they exist.</td></tr>
-          <tr><td><strong>Lead Time for Changes</strong> &amp; <strong>Deployment Frequency</strong></td><td>Two of the four DORA metrics; QA cycle time is often the biggest lever on lead time.</td></tr>
+          <tr><td><strong>Lead Time for Changes</strong> &amp; <strong>Deployment Frequency</strong></td><td>Two of the five DORA metrics (there used to be four); QA cycle time is often the biggest lever on lead time.</td></tr>
           <tr><td><strong>Pass/Fail Rate Trend</strong></td><td>Tracked over builds, not as a single number — a slow downward trend in pass rate often predicts a release risk before anyone says so out loud.</td></tr>
         </tbody>
       </table></div>
@@ -1056,12 +1056,12 @@ expect(response.status()).toBe(201);</code></pre>
     { h: "8.8 Career Resources — Certifications, Communities & Reading", body: `
       <p><strong>Certifications worth knowing about</strong> (beyond the ISTQB CTFL covered in Module 7):</p>
       <ul>
-        <li><strong>ISTQB Advanced Level</strong> (Test Analyst, Test Manager, Technical Test Analyst) — the natural next step after Foundation Level.</li>
-        <li><strong>ISTQB Agile Tester</strong> — extension certification focused on testing within Agile/Scrum teams.</li>
-        <li><strong>Certified Software Tester (CSTE)</strong> — offered by QAI, an alternative to the ISTQB track with a similar breadth.</li>
+        <li><strong>ISTQB Advanced Level</strong> (Test Analyst, Technical Test Analyst, Test Management) — the natural next step after Foundation Level.</li>
+        <li><strong>ISTQB Advanced Level Agile Tester (CTAL-AT)</strong> — testing within Agile/Scrum teams. It replaces the Foundation extension CTFL-AT (see 7.10).</li>
+        <li><strong>Certified Software Quality Engineer (CSQE)</strong> — offered by ASQ, broader than testing and aimed at experienced engineers. (The older CSTE was retired in February 2026.)</li>
         <li>Tool-specific credentials (e.g. vendor-issued Selenium/Playwright/Postman certificates) — useful for demonstrating hands-on depth alongside a foundational cert.</li>
       </ul>
-      <p><strong>Communities worth following:</strong> Ministry of Testing (courses, articles, and a large practitioner community), the r/QualityAssurance and r/softwaretesting communities, local/regional meetup groups, and conference talks from sources like TestBash and STAREAST (many are posted free afterward).</p>
+      <p><strong>Communities worth following:</strong> Ministry of Testing (courses, articles, and a large practitioner community), the r/QualityAssurance and r/softwaretesting communities, local/regional meetup groups, and conference talks from sources like MoTaCon (formerly TestBash) and STAREAST (some are posted free afterward).</p>
       <p><strong>Books worth reading beyond a certification syllabus:</strong> <em>Lessons Learned in Software Testing</em> (Kaner, Bach, Pettichord) for context-driven thinking; <em>Explore It!</em> (Elisabeth Hendrickson) for a practical exploratory testing playbook; <em>Agile Testing</em> and <em>More Agile Testing</em> (Crispin &amp; Gregory) for testing inside Agile teams.</p>
       <p>The single highest-leverage habit for staying sharp: keep a running personal log of interesting bugs you find and how you found them — it becomes both an interview-prep resource and a pattern-recognition tool over time.</p>` },
     { h: "8.9 Accessibility Testing Tools & Practices", body: `
@@ -1075,13 +1075,13 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td><strong>Screen readers</strong> (NVDA, JAWS, VoiceOver)</td><td>Manual testing tool — navigating the app using only a screen reader surfaces problems automated scanners miss entirely, like illogical reading order or unlabeled interactive elements.</td></tr>
         </tbody>
       </table></div>
-      <p><strong>Automated scanners catch roughly 30-40% of accessibility issues</strong> — they're excellent at objective checks (contrast ratios, missing attributes) but can't judge whether alt text is actually meaningful or whether a keyboard-only user can complete a full workflow without a mouse. A real accessibility test pass always includes manual keyboard-only navigation and at least spot-checking with a screen reader.</p>` },
+      <p><strong>Automated scanners catch only part of the accessibility issues.</strong> How large a part depends on the tool and on how you count: in a GOV.UK test of ten tools the best one found 41% of the planted barriers, while Deque's study of real audits credits automation with 57% of the issues. Scanners are excellent at objective checks (contrast ratios, missing attributes) but can't judge whether alt text is actually meaningful or whether a keyboard-only user can complete a full workflow without a mouse. A real accessibility test pass always includes manual keyboard-only navigation and at least spot-checking with a screen reader.</p>` },
     { h: "8.10 Competency Ladder: Junior → Mid → Senior → Lead", body: `
       <div class="table-wrap"><table>
         <thead><tr><th>Level</th><th>What it looks like</th><th>Typical certification goal</th></tr></thead>
         <tbody>
           <tr><td><strong>Junior</strong> (0–2 yrs)</td><td>Executes well-defined test cases; writes clear, reproducible bug reports; learns EP/BVA; follows the test plan; runs existing automation.</td><td>ISTQB CTFL within the first year</td></tr>
-          <tr><td><strong>Mid</strong> (2–5 yrs)</td><td>Designs test cases independently and picks techniques by risk; spots requirement gaps; owns features end to end; builds and maintains automation, debugs flaky tests, integrates CI; contributes to test plans; mentors juniors informally.</td><td>CTFL + Agile Tester or Test Automation Engineer</td></tr>
+          <tr><td><strong>Mid</strong> (2–5 yrs)</td><td>Designs test cases independently and picks techniques by risk; spots requirement gaps; owns features end to end; builds and maintains automation, debugs flaky tests, integrates CI; contributes to test plans; mentors juniors informally.</td><td>CTFL + a specialist certification or Test Automation Engineering</td></tr>
           <tr><td><strong>Senior</strong> (5+ yrs)</td><td>Defines test strategy; owns risk analysis and exit criteria and influences release decisions; designs automation frameworks and CI/CD test pipelines; mentors formally; goes deep in at least one specialty (performance, security, mobile).</td><td>The CTAL module matching the role</td></tr>
           <tr><td><strong>Lead / Head of QA</strong></td><td>Sets organization-wide strategy, standards and quality culture; develops other seniors; communicates quality posture to leadership.</td><td>Full CTAL, Expert Level in a specialty</td></tr>
         </tbody>
@@ -1103,7 +1103,7 @@ expect(response.status()).toBe(201);</code></pre>
         <li><strong>Specialization:</strong> performance engineering, security/AppSec, mobile, accessibility, AI/ML testing.</li>
       </ul>
       <p><strong>High-leverage habits:</strong> learn to read code and logs; master SQL and HTTP; practice explaining quality risk to non-testers; contribute to open-source test tools; write about testing to build visibility.</p>
-      <p><strong>Metrics worth adding to 8.6:</strong> <em>defect leakage</em> (defects found after release vs before), <em>rejection rate</em> (bug reports rejected as invalid), <em>MTTR</em> (mean time to repair), and <em>automation ROI</em> (runs × time saved − maintenance cost).</p>
+      <p><strong>Metrics worth adding to 8.6:</strong> <em>defect leakage</em> (defects found after release vs before), <em>rejection rate</em> (bug reports rejected as invalid), and <em>automation ROI</em> (runs × time saved − maintenance cost).</p>
       <p><strong>Anti-metrics to avoid:</strong> lines of test code, raw test count, pass rate on its own, coverage percentage as the only exit gate, and anything that penalizes testers for finding bugs.</p>` }
   ]
 },
@@ -1263,7 +1263,7 @@ expect(response.status()).toBe(201);</code></pre>
         <thead><tr><th>Approach</th><th>How it works</th><th>Example tools</th></tr></thead>
         <tbody>
           <tr><td><strong>SAST</strong> (Static Application Security Testing)</td><td>Scans source code without running it, looking for known-dangerous patterns (e.g. string-concatenated SQL, hardcoded secrets). Runs early — can be part of every commit.</td><td>SonarQube, Semgrep, Checkmarx</td></tr>
-          <tr><td><strong>DAST</strong> (Dynamic Application Security Testing)</td><td>Attacks a running application from the outside, like a real attacker would, with no knowledge of the source code. Catches runtime/configuration issues SAST can't see.</td><td>OWASP ZAP, Burp Suite</td></tr>
+          <tr><td><strong>DAST</strong> (Dynamic Application Security Testing)</td><td>Attacks a running application from the outside, like a real attacker would, with no knowledge of the source code. Catches runtime/configuration issues SAST can't see.</td><td>ZAP (formerly OWASP ZAP), Burp Suite</td></tr>
           <tr><td><strong>IAST</strong> (Interactive Application Security Testing)</td><td>Combines both — an agent instrumented inside a running application observes real traffic/execution to find vulnerabilities with more context and fewer false positives than DAST alone.</td><td>Contrast Security, Seeker</td></tr>
           <tr><td><strong>SCA</strong> (Software Composition Analysis / dependency scanning)</td><td>Scans third-party libraries and dependencies for known CVEs (published vulnerabilities), addressing the “Software Supply Chain Failures” risk directly.</td><td>Snyk, Dependabot, OWASP Dependency-Check</td></tr>
         </tbody>
@@ -1316,7 +1316,7 @@ expect(response.status()).toBe(201);</code></pre>
         <li><strong>Look for data exposure</strong>: sensitive data in logs, API responses or URLs; TLS in transit; encryption at rest.</li>
         <li><strong>Look for misconfiguration</strong>: default credentials, verbose error pages, exposed admin endpoints, over-permissive CORS.</li>
       </ul>
-      <p><strong>Tools:</strong> OWASP ZAP, Burp Suite, nmap, sqlmap, semgrep, Trivy.</p>
+      <p><strong>Tools:</strong> ZAP, Burp Suite, nmap, sqlmap, semgrep, Trivy.</p>
       <p><strong>Shift-left integration:</strong></p>
       <ul>
         <li>Run SAST, DAST and SCA (dependency scanning) in <strong>CI</strong>, not only before a release. Vulnerable libraries, such as the Log4Shell class of issue, are caught by automated SCA.</li>
@@ -1345,12 +1345,12 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td><strong>Soak Testing</strong></td><td>Behavior over a long, sustained duration</td><td>Run moderate load for many hours or days, watching for memory leaks and slow resource exhaustion that short tests never surface.</td></tr>
         </tbody>
       </table></div>
-      <p><strong>Metrics that matter:</strong> average response time is misleading on its own — a system averaging 200ms could still leave 5% of users waiting 4 seconds. That's why performance results are usually reported as <strong>percentiles</strong>: <strong>p95</strong> (95% of requests were faster than this) and <strong>p99</strong> (99% were) reveal the tail-end experience average alone hides. <strong>Throughput</strong> (requests handled per second) and error rate under load round out the core metric set.</p>
+      <p><strong>Metrics that matter:</strong> average response time is misleading on its own — a system averaging 400 ms could still leave 5% of users waiting 4 seconds. That's why performance results are usually reported as <strong>percentiles</strong>: <strong>p95</strong> (95% of requests were faster than this) and <strong>p99</strong> (99% were) reveal the tail-end experience average alone hides. <strong>Throughput</strong> (requests handled per second) and error rate under load round out the core metric set.</p>
       <p><strong>A basic load test workflow:</strong> define realistic user scenarios (not just hitting one endpoint in a loop) → set a target load profile (ramp-up pattern, peak concurrency, duration) → run it against a non-production environment sized like production → capture p95/p99 response time, throughput, and error rate → compare against the agreed threshold (see Module 3's non-functional testing lesson) → report and re-test after any fix.</p>` },
     { h: "11.2 UI/UX Testing Methodology", body: `
       <p>UI testing checks that the interface renders and behaves correctly (buttons work, layouts don't break); <strong>UX testing goes further and asks whether the experience actually serves the user well</strong> — those are different questions requiring different methods.</p>
       <p><strong>Heuristic evaluation</strong> — assessing a UI against a known set of usability principles without needing real users. Jakob Nielsen's 10 usability heuristics are the most widely used starting point, including: visibility of system status, match between the system and the real world, user control and freedom, consistency and standards, error prevention, and recognition rather than recall. A tester can run a heuristic pass alone in an afternoon and catch a meaningful share of usability issues before ever recruiting a user.</p>
-      <p><strong>Usability testing with real users</strong> — task-based sessions ("find and buy a blue medium t-shirt") where you observe, not guide; a <strong>think-aloud protocol</strong> (asking the participant to narrate their thoughts as they go) surfaces confusion that silent observation alone misses. Even 5 users in a session typically surface the majority of a design's major usability problems — you don't need a huge sample to get real signal.</p>
+      <p><strong>Usability testing with real users</strong> — task-based sessions ("find and buy a blue medium t-shirt") where you observe, not guide; a <strong>think-aloud protocol</strong> (asking the participant to narrate their thoughts as they go) surfaces confusion that silent observation alone misses. You don't need a huge sample: Jakob Nielsen's well-known estimate is that 5 users find about 85% of the problems. Later studies show that this share varies a lot, so several small rounds are safer than one.</p>
       <p><strong>A/B testing</strong> — running two variants of a design with real production traffic split between them and comparing a target metric (conversion rate, task completion, time-on-task). Unlike heuristic evaluation or moderated usability sessions, A/B testing measures actual behavior at scale rather than observed or self-reported behavior in a session — the two approaches are complementary, not substitutes for each other.</p>
       <p><strong>Visual regression testing</strong> — automatically comparing screenshots of the UI before and after a change to catch unintended visual breakage (see Applitools/Percy, Module 8) — this is the automatable slice of UI testing; the judgment-based heuristic and real-user work above is not something automation replaces.</p>` },
     { h: "11.3 Hands-On Test Automation: Writing Your First Automated Test", body: `
@@ -1378,8 +1378,8 @@ expect(response.status()).toBe(201);</code></pre>
       <div class="table-wrap"><table>
         <thead><tr><th>Category</th><th>Tools</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td><strong>Cross-browser/device cloud testing</strong></td><td>BrowserStack, Sauce Labs, LambdaTest</td><td>Run the same test suite against real browsers/OS/device combinations in the cloud, without maintaining a physical device lab.</td></tr>
-          <tr><td><strong>Low-code / record-and-playback automation</strong></td><td>Katalon Studio, TestCafe, Ghost Inspector</td><td>Lower the barrier to entry for teams without dedicated automation engineers — trade-off is typically less flexibility than code-first frameworks for complex logic.</td></tr>
+          <tr><td><strong>Cross-browser/device cloud testing</strong></td><td>BrowserStack, Sauce Labs, TestMu AI (LambdaTest)</td><td>Run the same test suite against real browsers/OS/device combinations in the cloud, without maintaining a physical device lab.</td></tr>
+          <tr><td><strong>Low-code / record-and-playback automation</strong></td><td>Katalon Studio, TestCafe Studio, Ghost Inspector</td><td>Lower the barrier to entry for teams without dedicated automation engineers — trade-off is typically less flexibility than code-first frameworks for complex logic.</td></tr>
           <tr><td><strong>Visual/perceptual diffing</strong></td><td>Applitools Eyes, Percy, Chromatic</td><td>Covered in Module 8 — worth re-noting here alongside the other UI-testing tools since visual regression is part of a complete UI test strategy.</td></tr>
           <tr><td><strong>Mobile-specific testing</strong></td><td>Appium (Module 8), Firebase Test Lab, Xcode/Android Studio simulators</td><td>Real-device cloud farms (via BrowserStack/Sauce Labs) catch device-specific rendering and performance issues simulators can miss.</td></tr>
         </tbody>
@@ -1410,7 +1410,7 @@ expect(response.status()).toBe(201);</code></pre>
         <li><strong>Heuristic evaluation</strong>: an expert review against Nielsen's 10 usability heuristics.</li>
         <li><strong>UI functional testing</strong>: forms, navigation, validation states, cross-browser and cross-device behavior.</li>
         <li><strong>Visual regression testing</strong>: pixel- or DOM-diff tools (Percy, Applitools, BackstopJS) catch unintended visual changes that functional assertions miss.</li>
-        <li><strong>Accessibility (a11y)</strong> against WCAG 2.1/2.2 levels A, AA and AAA. Automated tools such as axe and Lighthouse catch only about <strong>30–40%</strong> of issues, so manual checks are mandatory: keyboard-only navigation, screen readers (NVDA, VoiceOver), contrast and focus order. See Module 8.9 for tools.</li>
+        <li><strong>Accessibility (a11y)</strong> against WCAG 2.1/2.2 levels A, AA and AAA. Automated tools such as axe and Lighthouse catch only <strong>part</strong> of the issues, so manual checks are mandatory: keyboard-only navigation, screen readers (NVDA, VoiceOver), contrast and focus order. See Module 8.9 for tools.</li>
         <li><strong>Localization / i18n</strong>: date, number and currency formats, translations, text expansion, right-to-left (RTL) layouts.</li>
       </ul>` },
     { h: "11.7 What to Automate & the Test Pyramid", body: `
@@ -1421,7 +1421,7 @@ expect(response.status()).toBe(201);</code></pre>
    Integration     ← a moderate number
   /     |     \\
  Unit (many)       ← fast, isolated, the foundation</code></pre>
-      <p>For microservices, the <strong>testing honeycomb</strong> and <strong>testing trophy</strong> shift the weight toward integration tests and away from end-to-end tests.</p>
+      <p>The <strong>testing honeycomb</strong> (for microservices) and the <strong>testing trophy</strong> (for JavaScript front ends) shift the weight toward integration tests and away from end-to-end tests.</p>
       <p><strong>Practice rules:</strong></p>
       <ul>
         <li>Treat test code like production code: version control, review, no duplication, refactoring.</li>
@@ -1452,7 +1452,7 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td>Covered in</td><td>12.2, 12.3 and Module 8.5</td><td>12.4 to 12.7</td></tr>
         </tbody>
       </table></div>
-      <p>ISTQB draws the same line. Its Certified Tester AI Testing (<strong>CT-AI</strong>) certification focuses on testing AI-based systems; according to ISTQB's announcement of <strong>CT-AI v2.0</strong>, the "using AI for testing" material was dropped from the syllabus so it could concentrate on that. (See 12.8 for the certification path.)</p>` },
+      <p>ISTQB draws the same line. Its Certified Tester AI Testing (<strong>CT-AI</strong>) certification focuses on testing AI-based systems; according to ISTQB's announcement of <strong>CT-AI v2.0</strong>, the "using AI for testing" material was dropped from the syllabus so it could concentrate on that. That material now has its own certification, <strong>CT-GenAI</strong> (Testing with Generative AI). (See 12.8 for the certification path.)</p>` },
     { h: "12.2 Using AI for Testing: What the Tools Do", body: `
       <p>Four capabilities define AI-augmented testing today:</p>
       <ul>
@@ -1529,7 +1529,7 @@ expect(response.status()).toBe(201);</code></pre>
         <li><strong>Model evaluation</strong>: running and interpreting the metrics, including fairness across groups.</li>
         <li><strong>Production monitoring</strong>: drift detection and alerts.</li>
       </ol>
-      <p><strong>Test infrastructure</strong> changes too: reproducible data pipelines, versioned models and datasets, and statistical analysis of results replace deterministic pass/fail gates. <strong>ISO/IEC 25059</strong> extends the ISO/IEC 25010 (SQuaRE) quality model with AI-specific characteristics such as adaptability and functional suitability for ML, and is a useful checklist for which qualities to test.</p>` },
+      <p><strong>Test infrastructure</strong> changes too: reproducible data pipelines, versioned models and datasets, and statistical analysis of results replace deterministic pass/fail gates. <strong>ISO/IEC 25059</strong> extends the ISO/IEC 25010 (SQuaRE) quality model with AI-specific characteristics such as functional adaptability, robustness, transparency and user controllability, and is a useful checklist for which qualities to test.</p>` },
     { h: "12.7 Testing Generative AI & LLM Features", body: `
       <p>When the product includes an LLM feature (a chatbot, a search assistant, a summarizer), exact-match assertions stop working, because the same prompt can produce different valid answers. Test with these techniques instead:</p>
       <ul>
@@ -1542,7 +1542,7 @@ expect(response.status()).toBe(201);</code></pre>
       </ul>
       <p><strong>Report pass rates, not single runs.</strong> Run each prompt several times and state results as rates ("92% of answers met the rubric"), with a threshold agreed in advance. Automated "LLM-as-judge" scoring can scale evaluation, but spot-check it with human reviewers, because the judge can be wrong too.</p>` },
     { h: "12.8 Certification Path & Key Takeaways", body: `
-      <p><strong>ISTQB Certified Tester AI Testing (CT-AI)</strong> is a specialist certification that requires the Foundation Level (CTFL, Module 7) first. According to ISTQB's v2.0 announcement, it covers ML workflows, data preparation, performance evaluation with the metrics from 12.5, generative-AI testing, and ISO/IEC 25059. Exams are offered through ISTQB member boards and exam providers such as BCS and AT*SQA. Check istqb.org for the current syllabus version and exam rules before booking.</p>
+      <p><strong>ISTQB Certified Tester AI Testing (CT-AI)</strong> is a specialist certification that requires the Foundation Level (CTFL, Module 7) first. According to ISTQB's v2.0 announcement, it covers ML workflows, data preparation, performance evaluation with the metrics from 12.5, generative-AI testing, and ISO/IEC 25059. Exams are offered through ISTQB member boards and accredited exam providers. Check istqb.org for the current syllabus version and exam rules before booking.</p>
       <p><strong>Key takeaways:</strong></p>
       <ol>
         <li>"AI testing" means two things: using AI to test, and testing AI. Both now have established practices and certification paths.</li>
@@ -1793,7 +1793,7 @@ ROLLBACK;</code></pre>
         <li><strong>The request is right, the response is wrong</strong> (or 5xx) → the back end. Note the time and the request ID.</li>
         <li><strong>The response is right, the screen is wrong</strong> → the front end displays it wrongly.</li>
       </ol>
-      <p><strong>Also worth using:</strong> throttling (Slow 3G, Offline) for loading and error states; <em>Disable cache</em> for a first visit; <em>Preserve log</em> so that a redirect doesn't clear the list; <em>Copy as cURL</em> to give a developer the exact request.</p>
+      <p><strong>Also worth using:</strong> throttling (3G, Offline) for loading and error states; <em>Disable cache</em> for a first visit; <em>Preserve log</em> so that a redirect doesn't clear the list; <em>Copy as cURL</em> to give a developer the exact request.</p>
       <div class="worked-example">
         <p><strong>Before you attach a HAR file or a copied cURL command:</strong> both can contain cookies, tokens and personal data. Remove them, or use a throwaway test account.</p>
       </div>` },
@@ -1882,6 +1882,296 @@ SELECT id, total FROM orders WHERE id = 1001;
       </div>
       <p><strong>Notice what happened:</strong> four short checks replaced “the total is wrong sometimes”. The record names the layer, the condition and the likely commit. Also check the other places that use the same parser: refunds, discounts, invoices.</p>
       <p><strong>Practice next:</strong> find seeded defects in the <a href="#/practice">Practice Lab</a>, and write one up with the <a href="#/toolkit">QA Toolkit</a>.</p>` }
+  ]
+},
+{
+  id: "automation-tools",
+  num: 15,
+  title: "Automation Tools in Practice: Playwright, pytest, CI & k6",
+  summary: "Pick a tool for the risk, write tests you can trust, run them in CI, and find out why they fail.",
+  overview: "Modules 8, 9 and 11 explain which tools exist and how a suite is built. Here you use them. You'll write a browser test and an access-rights test in Playwright, parametrize checks and clean up data with pytest, run tests on every pull request with GitHub Actions, and turn a performance requirement into a k6 threshold. The last lesson shows how to find the cause of a flaky test.",
+  takeaway: "A tool is worth adding only when it answers a question about risk. Whatever you choose, a trustworthy test checks the result the user cares about, cleans up after itself, and leaves evidence when it fails.",
+  lessons: [
+    { h: "15.1 Start From the Risk, Not the Tool", body: `
+      <p>A team rarely needs every tool below. Ask what could go wrong, then pick the lowest layer that can show it. Lower layers are faster and point more precisely at the cause.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Risk</th><th>Layer</th><th>Tools</th></tr></thead>
+        <tbody>
+          <tr><td>A calculation or a validation rule is wrong</td><td>Unit</td><td>pytest (Python), Vitest (JavaScript/TypeScript)</td></tr>
+          <tr><td>The service accepts bad data or shows someone else's</td><td>API</td><td>Playwright API, pytest with an HTTP client, Postman with the Postman CLI</td></tr>
+          <tr><td>Two services disagree about a message format</td><td>Contract</td><td>Pact</td></tr>
+          <tr><td>A key user journey is broken</td><td>Browser</td><td>Playwright</td></tr>
+          <tr><td>The service is too slow under load</td><td>Load</td><td>k6</td></tr>
+          <tr><td>“It works on my machine”</td><td>Pipeline</td><td>GitHub Actions, Docker</td></tr>
+          <tr><td>A known type of vulnerability or accessibility defect</td><td>Scanner</td><td>ZAP, axe, then a manual check</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Choose one stack.</strong> If the team writes TypeScript, Playwright covers browser and API tests in one project. Adding Python only for pytest would bring a second set of dependencies, reports and skills. pytest is the natural choice where the product or the team already uses Python.</p>
+      <p><strong>A sensible order:</strong></p>
+      <ol>
+        <li>Three independent browser tests for the most important journey.</li>
+        <li>API tests for the rules and access rights behind it.</li>
+        <li>A pipeline that runs them on every pull request and keeps the report.</li>
+        <li>Only then load tests, contract tests or more browsers, if a real risk calls for them.</li>
+      </ol>
+      <p>Lesson 8.1 compares the frameworks, and 11.7 covers what not to automate.</p>` },
+    { h: "15.2 Playwright: A Test You Can Trust", body: `
+      <pre><code>npm init playwright@latest    # creates the project
+npx playwright test           # runs all tests
+npx playwright test --ui      # steps through a test
+npx playwright show-report    # opens the last HTML report</code></pre>
+      <p>This test runs as it is, against a public demo app:</p>
+      <pre><code>import { test, expect } from '@playwright/test';
+
+test('a new task appears in the list', async ({ page }) =&gt; {
+  await page.goto('https://demo.playwright.dev/todomvc');
+  const input = page.getByPlaceholder('What needs to be done?');
+  await input.fill('Learn locators');
+  await input.press('Enter');
+  await expect(page.getByTestId('todo-title')).toHaveText('Learn locators');
+});</code></pre>
+      <ul>
+        <li><strong>Isolation.</strong> Each test gets a new browser context with its own cookies and localStorage. That separates the browsers, not the server. Two tests that change the same account still get in each other's way, so give each test its own user or record.</li>
+        <li><strong>Locators.</strong> Find an element the way a person does: first <code>getByRole('button', { name: 'Save' })</code>, then <code>getByLabel</code>, then visible text. Use <code>getByTestId</code> as an agreed contract when there is no such name. If two buttons match, search inside the right dialog or row.</li>
+        <li><strong>Assertions that wait.</strong> <code>await expect(locator).toHaveText(...)</code> keeps checking until the text appears or the time runs out. <code>expect(await locator.textContent())</code> checks once, which is a common cause of flaky tests. Never replace waiting with <code>waitForTimeout</code>.</li>
+      </ul>
+      <div class="worked-example">
+      <p><strong>Common mistake:</strong> the test clicks “Save” and checks only the URL. The URL is right, but the page shows an error. Check the result the user cares about: the record is in the list, and it is still there after a reload.</p>
+      </div>
+      <p><strong>Try it:</strong> add completing and deleting a task. Then enter an empty name, only spaces, and two tasks with the same name.</p>` },
+    { h: "15.3 Playwright: Evidence and Sign-In", body: `
+      <p>A red test without evidence leaves you guessing. Set up the evidence once, in <code>playwright.config.ts</code>:</p>
+      <pre><code>import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  retries: process.env.CI ? 1 : 0,
+  reporter: [['html', { open: 'never' }]],
+  use: {
+    baseURL: process.env.BASE_URL,
+    trace: 'on-first-retry',
+    screenshot: 'only-on-failure'
+  },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } }
+  ]
+});</code></pre>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Setting</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td><code>retries</code></td><td>One retry, in CI only. A test that passes on the second attempt is reported as flaky, so the problem stays visible.</td></tr>
+          <tr><td><code>trace</code></td><td>Records the retried run step by step. There are no retries on your computer, so there you use <code>npx playwright test --trace on</code>.</td></tr>
+          <tr><td><code>projects</code></td><td>The same tests run in the engines behind Chrome, Firefox and Safari.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Reading a trace.</strong> Open it from the report or with <code>npx playwright show-trace trace.zip</code>:</p>
+      <ol>
+        <li>Find the step that failed.</li>
+        <li>Compare the page before and after it.</li>
+        <li>Look at the requests and console messages around it.</li>
+        <li>Name the source: the product, the test, the data or the environment.</li>
+      </ol>
+      <p><strong>Signing in once.</strong> Filling in the login form in every test is slow. Sign in once in a setup project, save the session with <code>storageState</code>, and let the other tests start signed in. Keep separate tests for the login form itself.</p>
+      <ul>
+        <li>The saved file contains live session cookies. Add its folder to <code>.gitignore</code> and use a test account only.</li>
+        <li>A trace also records requests and typed text, so clean it before sharing, like a HAR file (14.4).</li>
+        <li>Tests that change the account's settings need their own account.</li>
+      </ul>` },
+    { h: "15.4 Playwright API: Contract and Access Rights", body: `
+      <p>The <code>request</code> fixture sends HTTP requests without opening a browser. Use it to test the API itself, or to prepare data quickly for a browser test. Often the most valuable API test is about access: can user B reach user A's data? In Module 6 this risk is called BOLA.</p>
+      <pre><code>import { test, expect } from '@playwright/test';
+
+const userA = { Authorization: \`Bearer \${process.env.TOKEN_A}\` };
+const userB = { Authorization: \`Bearer \${process.env.TOKEN_B}\` };
+
+test('user B cannot read a contact that belongs to user A', async ({ request }) =&gt; {
+  const created = await request.post('/api/contacts', { headers: userA, data: { name: 'Ann Lee' } });
+  expect(created.status()).toBe(201);
+  const { id } = await created.json();
+  try {
+    const own = await request.get(\`/api/contacts/\${id}\`, { headers: userA });
+    expect(await own.json()).toMatchObject({ name: 'Ann Lee' });   // it was really saved
+    const foreign = await request.get(\`/api/contacts/\${id}\`, { headers: userB });
+    expect(foreign.status()).toBe(404);                            // the code your contract defines
+  } finally {
+    await request.delete(\`/api/contacts/\${id}\`, { headers: userA });
+  }
+});</code></pre>
+      <ul>
+        <li><strong>Check that it was saved.</strong> Status 201 alone doesn't prove it; a GET by the returned ID does.</li>
+        <li><strong>Take status codes from the contract.</strong> Someone else's contact may return 403 or 404. Agree on one and check exactly that.</li>
+        <li><strong>Clean up in <code>finally</code>.</strong> The contact is deleted even when an assertion fails.</li>
+        <li><strong>Keep tokens in environment variables,</strong> never in the code or the log.</li>
+      </ul>
+      <p>Plan the other checks as a matrix. The codes are an example; yours come from your contract:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Action</th><th>Owner</th><th>Another user</th><th>No token</th></tr></thead>
+        <tbody>
+          <tr><td>Read</td><td>200</td><td>404</td><td>401</td></tr>
+          <tr><td>Change</td><td>200</td><td>404, and the data is unchanged</td><td>401</td></tr>
+          <tr><td>Delete</td><td>204</td><td>404, and the contact still exists</td><td>401</td></tr>
+        </tbody>
+      </table></div>
+      <div class="worked-example">
+      <p><strong>Check that the test can fail.</strong> The test above was run against two servers. On the correct one it passes. On a copy without the ownership check it fails with “Expected: 404, Received: 200”. A test you have never seen fail proves little.</p>
+      </div>` },
+    { h: "15.5 pytest: Parameters and Fixtures", body: `
+      <pre><code>python -m venv .venv          # a separate environment; activate it next
+python -m pip install pytest
+python -m pytest              # finds and runs test_*.py
+python -m pytest -k age -x    # only matching tests, stop at the first failure
+python -m pytest --lf         # only the tests that failed last time</code></pre>
+      <p><code>parametrize</code> turns a boundary value table (Module 2) into tests. Each row is reported separately:</p>
+      <pre><code>import pytest
+
+def is_allowed(age):              # in a real project, import this from the application
+    return 18 &lt;= age &lt;= 65
+
+@pytest.mark.parametrize("age, allowed", [(17, False), (18, True), (65, True), (66, False)])
+def test_age_limits(age, allowed):
+    assert is_allowed(age) is allowed</code></pre>
+      <p>A <strong>fixture</strong> prepares what a test needs. Everything after <code>yield</code> is cleanup:</p>
+      <pre><code>@pytest.fixture
+def contact(api):                 # api: your own client, defined in conftest.py
+    created = api.create_contact("Ann Lee")
+    yield created                 # the test runs here
+    api.delete_contact(created["id"])   # runs even when the test fails
+
+def test_contact_can_be_renamed(api, contact):
+    api.rename_contact(contact["id"], "Ann Smith")
+    assert api.get_contact(contact["id"])["name"] == "Ann Smith"</code></pre>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Fixture scope</th><th>Lifetime</th><th>Trade-off</th></tr></thead>
+        <tbody>
+          <tr><td><code>function</code> (default)</td><td>New for every test</td><td>Safest: no shared state</td></tr>
+          <tr><td><code>module</code></td><td>One per file</td><td>Faster, but tests in the file can affect each other</td></tr>
+          <tr><td><code>session</code></td><td>One per run</td><td>For expensive resources that no test changes</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>Passes alone, fails after another test?</strong> Look for shared state, starting with fixtures that have a wide scope.</li>
+        <li><strong><code>skip</code></strong> means the test isn't run. <strong><code>xfail</code></strong> means it is expected to fail because of a known defect. Give a reason and a ticket number.</li>
+        <li><strong><code>xfail(strict=True)</code></strong> turns the test red once the defect is fixed, so nobody forgets to remove the mark.</li>
+      </ul>
+      <p><strong>Try it:</strong> make an assertion fail on purpose and prove that the cleanup still ran.</p>` },
+    { h: "15.6 GitHub Actions: Tests on Every Pull Request", body: `
+      <p>Lesson 9.3 covers pipeline design. This is a small complete workflow, saved as <code>.github/workflows/tests.yml</code>. Every job starts on a clean machine, so everything the tests need must be a step:</p>
+      <pre><code>name: tests
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npx playwright test
+        env:
+          BASE_URL: \${{ vars.BASE_URL }}
+      - uses: actions/upload-artifact@v7
+        if: \${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7</code></pre>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Line</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td><code>npm ci</code></td><td>Installs exactly the versions in <code>package-lock.json</code></td></tr>
+          <tr><td><code>\${{ !cancelled() }}</code></td><td>Saves the report after a failure too, when you need it most</td></tr>
+          <tr><td><code>permissions</code></td><td>The job's token can read the repository and nothing else</td></tr>
+          <tr><td><code>timeout-minutes</code></td><td>A test that hangs doesn't occupy the runner for hours</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Prove that it can fail.</strong> Break an assertion on a branch. The pull request must turn red, and the report must be there to download. If the workflow stays green, something hides the exit code: <code>continue-on-error</code>, <code>|| true</code>, or a pipe such as <code>npx playwright test | tee log.txt</code>.</p>
+      <p><strong>Security:</strong></p>
+      <ul>
+        <li>Pull requests from forks don't receive your secrets. Don't switch to <code>pull_request_target</code> to get around that: combined with a checkout of the fork's code, it runs a stranger's code with your secrets.</li>
+        <li>Never insert a pull request title or a branch name directly into <code>run</code>. The text can contain commands. Pass it through <code>env</code>.</li>
+        <li>Pin third-party actions to a full commit SHA, because a tag can be moved to different code.</li>
+        <li>Anyone who can read the repository may be able to download its artifacts. Keep tokens out of traces.</li>
+      </ul>
+      <p>The version numbers were current in January 2027. Check them before you copy the file.</p>` },
+    { h: "15.7 k6: A Performance Requirement as a Test", body: `
+      <p>Lessons 11.1 and 11.5 explain load types and percentiles. In k6 the requirement becomes code, and the run passes or fails:</p>
+      <pre><code>import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+export const options = {
+  stages: [
+    { duration: '30s', target: 10 },   // ramp up to 10 virtual users
+    { duration: '1m', target: 10 },    // hold
+    { duration: '10s', target: 0 }     // ramp down
+  ],
+  thresholds: {
+    http_req_failed: ['rate&lt;0.01'],    // under 1% failed requests
+    http_req_duration: ['p(95)&lt;500']   // 95% of requests under 500 ms
+  }
+};
+
+export default function () {
+  const res = http.get(\`\${__ENV.BASE_URL}/api/health\`);
+  check(res, { 'status is 200': (r) =&gt; r.status === 200 });
+  sleep(1);                            // think time
+}</code></pre>
+      <pre><code>k6 run -e BASE_URL=https://test.example.com load.js</code></pre>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Virtual user (VU)</td><td>Runs the function again and again, like one busy visitor</td></tr>
+          <tr><td>Check</td><td>Judges one response. A failed check doesn't fail the run</td></tr>
+          <tr><td>Threshold</td><td>Judges the whole run. If it is crossed, k6 exits with an error code and CI turns red</td></tr>
+        </tbody>
+      </table></div>
+      <p>The limits here are examples. Take yours from an agreed objective or from a baseline.</p>
+      <ol>
+        <li>Get permission and use a test environment. Never load a public demo site or a system that belongs to someone else.</li>
+        <li>Run one virtual user for a short time. This proves the script works and gives you a baseline.</li>
+        <li>Raise the load in steps.</li>
+        <li>Compare the results with the server's CPU, database and network.</li>
+      </ol>
+      <div class="worked-example">
+      <p><strong>Common mistake:</strong> “p95 went up, so the code got slower.” Without server metrics nobody knows that yet. The cause could be the database, another service, or the load generator running out of CPU.</p>
+      </div>
+      <p>When a system slows down, each virtual user waits longer and sends fewer requests, so the load drops just when it matters. If the requirement is a rate, such as 100 requests per second, use the <code>constant-arrival-rate</code> executor.</p>` },
+    { h: "15.8 Flaky Tests: Finding the Cause", body: `
+      <p>A flaky test passes and fails without any relevant change in the product or the test. A retry gives you a clue, not a fix. Save the trace, the commit and the settings first. Then choose an experiment that separates the possible causes:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>What you see</th><th>Likely cause</th><th>Experiment</th></tr></thead>
+        <tbody>
+          <tr><td>Fails only in the full run</td><td>State left by an earlier test</td><td>Run it alone, then together with the test before it</td></tr>
+          <tr><td>Fails only in parallel</td><td>Two tests change the same record</td><td>Run with <code>--workers=1</code>; if it passes, separate the data</td></tr>
+          <tr><td>Fails only in CI</td><td>Slower machine, other versions, another time zone</td><td>Compare the versions, then run locally with CI's time zone</td></tr>
+          <tr><td>Fails only the first time</td><td>The environment wasn't ready</td><td>Wait for a readiness check instead of a fixed pause</td></tr>
+          <tr><td>Fails at random</td><td>An assertion that checks once, or an animation</td><td>Repeat with <code>--repeat-each=20</code> and read the trace</td></tr>
+        </tbody>
+      </table></div>
+      <div class="worked-example">
+      <p><strong>Worked example.</strong> “Renames a contact” fails in about one CI run out of ten.</p>
+      <ol>
+        <li>The trace shows another test's name in the contact.</li>
+        <li>With <code>--workers=1</code>, 20 runs out of 20 pass. So the cause is parallel running.</li>
+        <li>Both tests sign in as the same user and edit the first contact in the list.</li>
+        <li>Fix: each test creates its own contact through the API and deletes it afterwards.</li>
+        <li>With <code>--repeat-each=20</code> and four workers, every run passes.</li>
+      </ol>
+      <p>A longer timeout would have changed nothing.</p>
+      </div>
+      <p><strong>Quarantine is a debt.</strong> If a test has to leave the main run, write down its owner, the reason, a review date, and what isn't covered in the meantime.</p>
+      <p><strong>Official documentation:</strong> <a href="https://playwright.dev/docs/locators" target="_blank" rel="noopener">Playwright: locators</a> · <a href="https://playwright.dev/docs/trace-viewer" target="_blank" rel="noopener">Playwright: trace viewer</a> · <a href="https://docs.pytest.org/en/stable/how-to/fixtures.html" target="_blank" rel="noopener">pytest: fixtures</a> · <a href="https://docs.github.com/en/actions/reference/security/secure-use" target="_blank" rel="noopener">GitHub Actions: secure use</a> · <a href="https://grafana.com/docs/k6/latest/using-k6/thresholds/" target="_blank" rel="noopener">k6: thresholds</a>.</p>
+      <p><strong>Practice next:</strong> find the planted defects in the <a href="#/practice">Practice Lab</a> and decide which of those checks you would automate, and at which layer.</p>` }
   ]
 }
 ];

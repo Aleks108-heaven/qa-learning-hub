@@ -134,8 +134,8 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
 
   // Dashboard / learning path with Module 13
   await nav('');
-  check('dashboard lists each of the 14 modules exactly once', (await ev("(function(){var h=[].map.call(document.querySelectorAll('#qh-app a[href^=\"#/module/\"]:not(.btn)'),a=>a.getAttribute('href'));return h.length===14 && new Set(h).size===14})()")) === true);
-  check('learning path has 7 stages, Module 13 in the sixth and Module 14 in the last', (await ev("(function(){var s=document.querySelectorAll('.path-stage');return s.length===7 && !!s[5].querySelector('a[href=\"#/module/verification-reporting\"]') && !!s[6].querySelector('a[href=\"#/module/technical-skills\"]')})()")) === true);
+  check('dashboard lists each of the 15 modules exactly once', (await ev("(function(){var h=[].map.call(document.querySelectorAll('#qh-app a[href^=\"#/module/\"]:not(.btn)'),a=>a.getAttribute('href'));return h.length===15 && new Set(h).size===15})()")) === true);
+  check('learning path has 7 stages, Module 13 in the sixth, Modules 14 and 15 in the last', (await ev("(function(){var s=document.querySelectorAll('.path-stage');return s.length===7 && !!s[5].querySelector('a[href=\"#/module/verification-reporting\"]') && !!s[6].querySelector('a[href=\"#/module/technical-skills\"]') && !!s[6].querySelector('a[href=\"#/module/automation-tools\"]')})()")) === true);
   check('sidebar has a Toolkit link after Glossary', (await ev("(function(){var a=[].slice.call(document.querySelectorAll('.nav-link')).map(x=>x.getAttribute('href'));return a.indexOf('#/toolkit')===a.indexOf('#/glossary')+1})()")) === true);
   await nav('#/module/verification-reporting');
   check('Module 13 renders 8 lessons with in-app links to the toolkit kept by the sanitizer', (await ev("document.querySelectorAll('.lesson').length===8 && document.querySelectorAll('.lesson a[href=\"#/toolkit\"]').length>=4")) === true);
@@ -168,6 +168,28 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   await ev("document.getElementById('qh-mark-incomplete').click()");
   check('undo completion: back to in progress, mark-complete focused', (await ev("JSON.parse(localStorage.getItem('qahub_progress_v1')).modules['ai-testing'].status+'|'+document.activeElement.id")) === 'in-progress|qh-mark-complete');
 
+  const sorted = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort()) : v);   // key order does not matter
+  // Progress backup: a saved file restores everything after a reset, and loading never loses newer progress
+  await nav('');
+  const progressDir = fs.mkdtempSync(require('path').join(os.tmpdir(), 'qahub-progress-')), progressFile = require('path').join(progressDir, 'qa-learning-hub-progress.json');
+  await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: progressDir });
+  await ev("document.getElementById('qh-backup-save').click()");
+  for (let i = 0; i < 40 && !fs.existsSync(progressFile); i++) await sleep(50);
+  const saved = fs.existsSync(progressFile) ? JSON.parse(fs.readFileSync(progressFile, 'utf8')) : {}, stored = await ev("localStorage.getItem('qahub_progress_v1')");
+  check('backup: saving writes a file with the whole progress under the CSP', saved.app === 'qa-learning-hub' && sorted(saved.progress) === sorted(JSON.parse(stored)), Object.keys(saved).join());
+  const chooseFile = async f => {
+    const o = (await send('Runtime.evaluate', { expression: "document.getElementById('qh-backup-file')" })).result.result.objectId;
+    await send('DOM.setFileInputFiles', { objectId: o, files: [f] }); await sleep(350);
+    return ev("document.getElementById('qh-backup-note').textContent");
+  };
+  await ev("localStorage.setItem('qahub_progress_v1', JSON.stringify({modules:{'manual-testing':{status:'completed'}},quizzes:{'test-techniques':{best:100}},practice:{bugs:['B8']}}))");
+  await ev('window.beforeReload=1'); await send('Page.reload');
+  for (let i = 0; i < 100 && (await ev("window.beforeReload===undefined && !!document.getElementById('qh-backup-file')")) !== true; i++) await sleep(50);
+  const loadedNote = await chooseFile(progressFile), merged = JSON.parse(await ev("localStorage.getItem('qahub_progress_v1')"));
+  check('backup: loading merges, keeping the further status, the better score and all found defects', loadedNote === 'Progress loaded and combined with what was already here.' && merged.modules['manual-testing'].status === 'completed' && merged.modules['ai-testing'].status === 'in-progress' && merged.quizzes['test-techniques'].best === 100 && merged.practice.bugs.includes('B8'), loadedNote);
+  check('backup: focus returns to the button that opened the file dialog', (await ev('document.activeElement.id')) === 'qh-backup-load');
+  fs.rmSync(progressDir, { recursive: true });
+
   // Reset progress: two-step, no blocking dialog
   await nav('');
   await ev("document.getElementById('qh-reset').focus(); document.getElementById('qh-reset').click()");   // a real click focuses the button
@@ -178,7 +200,7 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   await ev("document.getElementById('qh-reset').focus(); document.getElementById('qh-reset').click(); document.getElementById('qh-reset').click();");
   await sleep(300);
   check('reset: second click clears progress and announces it', (await ev("(function(){var p=JSON.parse(localStorage.getItem('qahub_progress_v1'));return Object.keys(p.modules).length+Object.keys(p.quizzes).length})()")) === 0 && (await ev("document.getElementById('qh-reset-note').textContent")) === 'Progress cleared.');
-  check('reset: dashboard shows 0 completed and no reset button', (await ev("document.querySelector('.stat-num').textContent")) === '0 / 14' && (await ev("!document.getElementById('qh-reset')")) === true);
+  check('reset: dashboard shows 0 completed and no reset button', (await ev("document.querySelector('.stat-num').textContent")) === '0 / 15' && (await ev("!document.getElementById('qh-reset')")) === true);
 
   // ---- QA Toolkit
   const setSel = (sid, v) => ev("(function(){var e=document.getElementById('" + sid + "');e.value='" + v + "';e.dispatchEvent(new Event('change',{bubbles:true}))})()");

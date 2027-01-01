@@ -13,6 +13,10 @@ const header = (/Content-Security-Policy: (.*)/.exec(read('_headers')) || [])[1]
 check('_headers carries the same policy plus frame-ancestors', header.trim() === csp + "; frame-ancestors 'none'");
 check('no inline script, inline style or event handler in index.html', !/<script(?![^>]*src=)|<style|\sstyle=|\son\w+=/i.test(html));
 check('app code makes no network calls and uses no eval', !/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|eval)\s*\(|new Function/.test(['app.js', 'theme.js', 'practice.js'].map(read).join('\n')));
+const sources = ['index.html', 'styles.css', 'fonts.css', 'theme.js', 'practice.js', 'app.js', 'data/tutorials.js', 'data/quiz.js', 'data/glossary.js', 'data/toolkit.js', ...fs.readdirSync(path.join(root, 'data/locales')).map(f => 'data/locales/' + f), ...['tests', 'tools'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.js')).map(f => d + '/' + f))];
+const hidden = sources.filter(f => /[\u200B-\u200F\u202A-\u202E\u2060-\u2069]|(?!^)\uFEFF/.test(read(f)));
+check('no source file hides invisible or text-reversing characters (Trojan Source)', sources.length > 20 && !hidden.length, hidden.join(', ') || sources.length + ' files');
+check('app code does not use document.write, insertAdjacentHTML, outerHTML or timers built from text', !/document\.write|insertAdjacentHTML|outerHTML|set(Timeout|Interval)\(\s*["'`]/.test(['app.js', 'theme.js', 'practice.js'].map(read).join('\n')));
 check('every published script is loaded by index.html', ['theme.js', 'practice.js', 'app.js'].every(f => html.includes('src="' + f + '"')));
 console.log(results.join('\n'));
 process.exit(results.some(l => l.startsWith('FAIL')) ? 1 : 0);

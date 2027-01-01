@@ -32,7 +32,7 @@ async function run(name, base) {
       const pages = ROUTES.concat(modules);
       for (const h of pages) { await go(h); if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) broken.push(h); }
       const h1 = await page.evaluate(() => document.documentElement.lang);
-      check('all ' + pages.length + ' pages fit ' + width + ' px (' + locale + ')', modules.length === 14 && h1 === locale && !broken.length, h1 + ' ' + broken.join(' '));
+      check('all ' + pages.length + ' pages fit ' + width + ' px (' + locale + ')', modules.length === 15 && h1 === locale && !broken.length, h1 + ' ' + broken.join(' '));
       if (width < 600) {
         await page.click('#qh-menu-btn');
         check('mobile menu opens', (await page.getAttribute('#qh-menu-btn', 'aria-expanded')) === 'true' && await page.isVisible('#qh-sidebar-inner'));

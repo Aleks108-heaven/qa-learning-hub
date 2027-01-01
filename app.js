@@ -91,6 +91,11 @@
     resetProgress: "Reset all progress",
     resetConfirm: "Click again to confirm: this clears module status and quiz scores in this browser",
     resetDone: "Progress cleared.",
+    backupIntro: "Your progress is stored only in this browser. Save it to a file to move it to another browser or computer.",
+    backupSave: "Save progress to a file",
+    backupLoad: "Load progress from a file",
+    backupLoaded: "Progress loaded and combined with what was already here.",
+    backupBad: "This file can't be loaded: it isn't a progress file from this course.",
     stage6Title: "Stage 6 · Verification & reporting",
     stage6Desc: "Turn test results into evidence others can act on: findings, verdicts, code reviews and host checks.",
     toolkitTitle: "QA Toolkit",
@@ -165,7 +170,7 @@
     refChecklist: "Host security checklist",
     refLookFor: "Look for:",
     stage7Title: "Stage 7 · Technical practice",
-    stage7Desc: "SQL, DevTools, logs, Git and mobile: the skills that show where a defect really is.",
+    stage7Desc: "SQL, DevTools, logs, Git and mobile, then automation tools: find where a defect really is, and catch it automatically next time.",
     navSearch: "Search",
     skipToContent: "Skip to content",
     ctaStart: "Start with Module 1",
@@ -445,6 +450,27 @@
     saveProgress(progress);
   }
 
+  // ---------- Progress backup ----------
+  // A progress file is untrusted input, like localStorage: it is size-limited, must name this course, and goes through sanitizeProgress().
+  var BACKUP_APP = "qa-learning-hub", BACKUP_MAX_BYTES = 100000;
+  function backupText(){ return JSON.stringify({ app: BACKUP_APP, version: 1, progress: progress }, null, 2); }
+  function readBackup(text){
+    var d;
+    try{ d = JSON.parse(text); }catch(e){ return null; }
+    return isObj(d) && hasOwn(d, "app") && d.app === BACKUP_APP && hasOwn(d, "progress") && isObj(d.progress) ? sanitizeProgress(d.progress) : null;
+  }
+  // Loading never loses anything: the further status, the better score and every found defect are kept.
+  function mergeProgress(add){
+    Object.keys(add.modules).forEach(function(id){
+      if(add.modules[id].status === "completed" || moduleStatus(id) === "not-started") progress.modules[id] = add.modules[id];
+    });
+    Object.keys(add.quizzes).forEach(function(id){
+      if(bestScore(id) == null || add.quizzes[id].best > bestScore(id)) progress.quizzes[id] = add.quizzes[id];
+    });
+    progress.practice.bugs = PRACTICE.BUG_IDS.filter(function(id){ return progress.practice.bugs.indexOf(id) !== -1 || add.practice.bugs.indexOf(id) !== -1; });
+    saveProgress(progress);
+  }
+
   // ---------- helpers ----------
   function esc(s){
     return String(s).replace(/[&<>"']/g, function(c){
@@ -648,7 +674,13 @@
       html += '<div class="cta-row tight"><button class="btn ghost" id="qh-reset" type="button">'+esc(t("resetProgress"))+'</button></div>';
     }
     html += '<p class="reset-note" id="qh-reset-note" role="status" aria-live="polite"></p>';
+    html += '<div class="backup" id="qh-backup"><p class="reset-note">'+esc(t("backupIntro"))+'</p><div class="cta-row tight">';
+    if(hasProgress) html += '<button class="btn ghost" id="qh-backup-save" type="button">'+esc(t("backupSave"))+'</button>';
+    html += '<button class="btn ghost" id="qh-backup-load" type="button">'+esc(t("backupLoad"))+'</button>';
+    html += '<input type="file" id="qh-backup-file" accept=".json,application/json" aria-label="'+esc(t("backupLoad"))+'" hidden></div>';
+    html += '<p class="reset-note" id="qh-backup-note" role="status" aria-live="polite"></p></div>';
     root.innerHTML = html;
+    bindBackup();
     document.getElementById("qh-course-bar").style.width = Math.round(completed / MODULES.length * 100) + "%";
     var resetBtn = document.getElementById("qh-reset");
     if(resetBtn){
@@ -675,7 +707,27 @@
       });
     }
   }
-  var PATH_STAGES = [[1,2,3],[4,5,6],[7,8],[9,10,11],[12],[13],[14]];
+  function bindBackup(){
+    var save = document.getElementById("qh-backup-save"), load = document.getElementById("qh-backup-load"), file = document.getElementById("qh-backup-file");
+    if(save) save.addEventListener("click", function(){ downloadText("qa-learning-hub-progress.json", backupText(), "application/json"); });
+    load.addEventListener("click", function(){ file.click(); });
+    file.addEventListener("change", function(){
+      var f = file.files[0];
+      if(!f) return;
+      (f.size > BACKUP_MAX_BYTES ? Promise.resolve("") : f.text()).catch(function(){ return ""; }).then(function(text){
+        var add = readBackup(text);
+        if(parseRoute().name !== "home") return;   // the learner has left the dashboard in the meantime
+        if(add){ mergeProgress(add); renderSidebar("home"); renderHome(); }
+        document.getElementById("qh-backup-file").value = "";   // lets the same file be chosen again
+        document.getElementById("qh-backup-load").focus({preventScroll:true});
+        setTimeout(function(){
+          var n = document.getElementById("qh-backup-note");
+          if(n) n.textContent = t(add ? "backupLoaded" : "backupBad");
+        }, 60);
+      });
+    });
+  }
+  var PATH_STAGES = [[1,2,3],[4,5,6],[7,8],[9,10,11],[12],[13],[14,15]];
   // The dashboard's only module list: cards grouped by stage, so nothing appears twice.
   function renderLearningPath(MODULES){
     var html = '<h2 class="h2-section">'+esc(t("pathHeading"))+'</h2>';
@@ -1366,8 +1418,8 @@
     var heading = [String(v.id || "").trim(), String(v.title || "").trim()].filter(Boolean).join(" — ").replace(/\s+/g, " ") || "Defect record";
     return "## " + heading + "\n\n| Field | Value |\n| --- | --- |\n" + rows.map(function(r){ return "| " + r[0] + " | " + r[1] + " |"; }).join("\n") + "\n";
   }
-  function downloadText(name, text){
-    var url = URL.createObjectURL(new Blob([text], { type: "text/markdown;charset=utf-8" }));
+  function downloadText(name, text, type){
+    var url = URL.createObjectURL(new Blob([text], { type: (type || "text/markdown") + ";charset=utf-8" }));
     var a = document.createElement("a");
     a.href = url; a.download = name; a.rel = "noopener";
     document.body.appendChild(a); a.click(); document.body.removeChild(a);

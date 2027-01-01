@@ -17,7 +17,7 @@ const results = [];
 const check = (name, ok, extra) => results.push((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  [' + extra + ']' : ''));
 
 // ---- English structure
-check('14 modules, numbered 1..14 in order', en.modules.length === 14 && en.modules.every((m, i) => m.num === i + 1), en.modules.length + ' modules');
+check('15 modules, numbered 1..15 in order', en.modules.length === 15 && en.modules.every((m, i) => m.num === i + 1), en.modules.length + ' modules');
 check('module ids are unique', new Set(en.modules.map(m => m.id)).size === en.modules.length);
 check('every module has title, summary, overview, takeaway and at least one lesson', en.modules.every(m => m.title && m.summary && m.overview && m.takeaway && m.lessons.length > 0));
 check('every module has a quiz bank', en.modules.every(m => Array.isArray(en.quizzes[m.id]) && en.quizzes[m.id].length >= 8));
@@ -41,7 +41,7 @@ const lengthRank = (q, k) => q.options.filter((o, i) => i !== k && o.length > q.
 const banks = [['en', en.quizzes]].concat(LOCALES.map(c => [c, L[c].quizzes]));
 const rankShare = banks.map(([c, z]) => { const n = [0, 0, 0, 0]; let all = 0; Object.values(z).flat().forEach(q => { n[lengthRank(q, q.correct)]++; all++; }); return [c, n.map(x => Math.round(100 * x / all))]; });
 check('quizzes: option length does not give the answer away (each length rank holds under 45% of correct answers, in every language)', rankShare.every(([, r]) => r.every(x => x < 45)), rankShare.map(([c, r]) => c + ' ' + r.join('/')).join(', '));
-check('Module 14 quiz: correct answers are spread evenly over the four positions', [0, 1, 2, 3].every(p => en.quizzes['technical-skills'].filter(q => q.correct === p).length === 4));
+check('Modules 14 and 15 quizzes: correct answers are spread evenly over the four positions', ['technical-skills', 'automation-tools'].every(id => [0, 1, 2, 3].every(p => en.quizzes[id].filter(q => q.correct === p).length === 4)));
 
 // ---- Glossary
 const cats = ['Functional', 'Non-Functional', 'Structural', 'Change-Related', 'Specialized', 'General'];
@@ -89,7 +89,23 @@ check('lesson HTML: tags are balanced in every lesson and locale', htmlProblems.
 
 // Code samples are the same in every language, so a fix in one can't be forgotten in another.
 const codeOf = m => m.lessons.map(l => (l.body.match(/<pre>[\s\S]*?<\/pre>/g) || []).join('')).join('|');
-check('Module 14: code samples are identical in every locale', LOCALES.every(c => codeOf(L[c].modules[13]) === codeOf(en.modules[13])));
+check('Modules 14 and 15: code samples are identical in every locale', [13, 14].every(i => codeOf(en.modules[i]) && LOCALES.every(c => codeOf(L[c].modules[i]) === codeOf(en.modules[i]))));
+
+// ---- Typography: brackets and quotes are paired, and no invisible or damaged characters hide in any text
+const textProblems = [], CLOSES = { ')': '(', ']': '[', '}': '{', '»': '«' };
+const inspect = (where, s) => {
+  if (/[\u0000-\u0008\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF\uFFFD]/.test(s)) textProblems.push(where + ' invisible or damaged character');
+  const plain = s.replace(/<pre>[\s\S]*?<\/pre>|<code>[\s\S]*?<\/code>/g, '').replace(/<[^>]+>/g, ''), open = [];
+  for (const ch of plain) { if ('([{«'.includes(ch)) open.push(ch); else if (CLOSES[ch] && open.pop() !== CLOSES[ch]) { open.push('!'); break; } }
+  if (open.length) textProblems.push(where + ' unpaired bracket: ' + plain.trim().slice(0, 60));
+  const n = c => plain.split(c).length - 1;
+  // “ opens in English and Polish text but closes in German („…“), so either reading may balance.
+  if (n('”') !== n('„') + n('“') && n('“') !== n('„') + n('”')) textProblems.push(where + ' unpaired quotes: ' + plain.trim().slice(0, 60));
+};
+const inspectAll = (where, o) => { if (typeof o === 'string') inspect(where, o); else if (o && typeof o === 'object') Object.keys(o).forEach(k => inspectAll(where + '.' + k, o[k])); };
+inspectAll('en', { modules: en.modules, quizzes: en.quizzes, glossary: en.glossary, ui: enUi });
+LOCALES.forEach(c => inspectAll(c, L[c]));
+check('texts: brackets and quotes are paired, no invisible or damaged characters, in every language', textProblems.length === 0, textProblems.length + ' ' + textProblems.slice(0, 12).join(' | '));
 // Links inside the app must lead somewhere.
 const routes = new Set(['#/home', '#/quiz', '#/quiz/final', '#/glossary', '#/toolkit', '#/practice', '#/search'].concat(en.modules.flatMap(m => ['#/module/' + m.id, '#/quiz/' + m.id])));
 const deadLinks = [];

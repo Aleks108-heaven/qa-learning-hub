@@ -6,15 +6,15 @@ An interactive, self-contained software testing course — built as a single-pag
 
 ## What's inside
 
-- **14 tutorial modules, 146 lessons** — from manual testing fundamentals through security testing and automation to AI testing, evidence-based reporting, and the technical skills behind them (SQL, DevTools, logs, Git, mobile)
+- **15 tutorial modules, 154 lessons** — from manual testing fundamentals through security testing and automation to AI testing, evidence-based reporting, the technical skills behind them (SQL, DevTools, logs, Git, mobile) and hands-on automation tools (Playwright, pytest, GitHub Actions, k6)
 - **A Practice Lab** (`#/practice`) — a bug hunt in an order form with 8 planted defects, a boundary-value drill and an HTTP status-code drill
-- **228 quiz questions** across per-module quiz banks, plus a 20-question mixed Final Exam that always includes at least one question from every module and then lists the modules worth reviewing
+- **244 quiz questions** across per-module quiz banks, plus a 20-question mixed Final Exam that always includes at least one question from every module and then lists the modules worth reviewing
 - **Course search** (`#/search`, Ctrl/⌘+K) across lessons and glossary terms, with links straight to a lesson (`#/module/<id>/<n>`)
-- **196-term glossary**, searchable and filterable by category, with alphabet-aware A-Z navigation
+- **208-term glossary**, searchable and filterable by category, with alphabet-aware A-Z navigation
 - **A QA Toolkit** (`#/toolkit`) — a severity calculator, a final-status helper, a defect-record builder (copy or download Markdown) and a reference library of language pitfalls, read-only host commands and a 13-item host security checklist
 - **6 languages** — English, Ukrainian, Polish, Spanish, Italian, German — with a language switcher; every lesson, quiz question, and glossary entry is translated, not just the UI chrome (the toolkit's reference lists are English only, by design: they are tool names, commands and rule names)
 - **A guided learning path** on the dashboard that groups the modules into seven stages, with one card per module and a course progress bar
-- **Per-viewer progress tracking** (module completion, quiz best-scores, bugs found in the Practice Lab) saved locally in the browser — nothing is sent to a server
+- **Per-viewer progress tracking** (module completion, quiz best-scores, bugs found in the Practice Lab) saved locally in the browser — nothing is sent to a server. Progress can be saved to a file and loaded in another browser
 - **Accessible by design** — keyboard and screen-reader support, WCAG AA text contrast, reduced-motion support, and an Auto / Light / Dark theme picker (see [Accessibility](#accessibility))
 - **Hardened** — strict Content-Security-Policy, HTML allowlist sanitizer, validated storage and routes, self-hosted fonts (see [Security](#security))
 
@@ -30,7 +30,7 @@ The dashboard groups the modules into seven stages. Newcomers can take them in o
 | 4 · Engineering quality at scale | 9–11 | Test/QA architecture, application security, performance, UI/UX and automation |
 | 5 · AI testing | 12 | Using AI to test, and testing AI-based systems |
 | 6 · Verification & reporting | 13 | Evidence rules, rating findings, defect records, report verdicts, code and host review checklists |
-| 7 · Technical skills | 14 | SQL, browser DevTools, logs and the command line, Git, mobile testing basics |
+| 7 · Technical skills | 14–15 | SQL, browser DevTools, logs and the command line, Git, mobile testing basics; Playwright, pytest, GitHub Actions and k6 |
 
 Every module ends with a quiz; the mixed Final Exam is the checkpoint at the end.
 
@@ -52,6 +52,7 @@ Every module ends with a quiz; the mixed Final Exam is the checkpoint at the end
 | 12 | AI Testing: Using AI & Testing AI | 8 | 14 |
 | 13 | Verification, Audit & Reporting in Practice | 8 | 16 |
 | 14 | Technical Skills for Testers: SQL, DevTools, Logs & Git | 8 | 16 |
+| 15 | Automation Tools in Practice: Playwright, pytest, CI & k6 | 8 | 16 |
 
 Module 5 goes from the basics to practice: test charters and a charter library, running and debriefing time-boxed sessions, practical heuristics, risk-based worked examples (login, REST API, multi-tenancy), and turning discoveries into automated regression checks. Module 6 covers request/response anatomy, status codes, input and boundary design, schema and contract testing, tenant isolation, idempotency and concurrency, the OWASP API Security Top 10 (2023), Postman/Playwright automation with CI/CD, and a junior QA roadmap.
 
@@ -60,6 +61,8 @@ Module 12 covers both sides of AI testing: AI-assisted and agentic test tools (a
 Module 13 is about the output of testing: the Confirmed / Suspected / Not Tested evidence rules and the four verification modes, safe scoping, severity as impact × likelihood with confidence reported separately, the defect record, the five final verdicts and the ordered rules that choose between them, language-specific code-review pitfalls, and read-only host health and security checks. It ends with a worked example: a real defect found while reviewing this app (the Final Exam omitting whole modules), written up as a finding. The QA Toolkit page puts the calculators, the record builder and the checklists behind it.
 
 Module 14 covers what a tester uses to look behind the interface: reading and checking data with SQL, the browser DevTools, logs and stack traces, Git, and mobile testing basics. It ends with one defect traced from the screen to the database. The SQL examples were run on SQLite and return the results the lessons describe.
+
+Module 15 is where the tools named in Modules 8, 9 and 11 get used: choosing a tool from the risk, a Playwright browser test and its evidence, an access-rights test through the Playwright API, pytest parameters and fixtures, a GitHub Actions workflow, a k6 threshold, and finding the cause of a flaky test. The main Playwright, pytest and k6 examples were run; the workflow was checked with actionlint but not run on GitHub.
 
 Module 7 is a study-companion overview of the ISTQB Foundation Level v4.0 syllabus — written originally, not reproduced from the copyrighted textbook it's inspired by (see the "Recommended reading" callout on that module for the source citation).
 
@@ -140,7 +143,7 @@ The app has no server, so its attack surface is the URL, `localStorage`, the con
 
 ## Testing
 
-One command runs all seven checks side by side and, only if they all pass, makes one build in `dist/` (about 20 seconds):
+One command runs all seven checks side by side and, only if they all pass, makes one build in `dist/` (about 25 seconds):
 
 ```bash
 node tools/verify.js             # seven checks, then the build
@@ -152,11 +155,11 @@ It needs Node 22+ and Edge or Chrome (set `BROWSER=…` if it isn't auto-detecte
 | # | Check | File | What it proves |
 |---|-------|------|----------------|
 | 1 | Syntax | `tests/syntax.js` | Every JS file parses |
-| 2 | Assets & CSP | `tests/assets.js` | Every referenced file exists; the CSP allows no inline code or third-party hosts |
-| 3 | Content & locales | `tests/content.js` | All six languages match in structure; quiz, glossary, toolkit and Practice Lab data are sound; answer length does not give quiz answers away |
-| 4 | Security attacks | `tests/attack.js` | XSS through links, storage and every text input fails; so do crafted ids and CSP bypasses |
-| 5 | Sanitizer & CSP | `tests/sanitizer-csp.js` | The sanitizer changes no real lesson (146 × 6 languages = 876) and neutralizes hostile HTML |
-| 6 | UI behavior | `tests/ui.js` | Focus, titles, quizzes, exam coverage, search, Practice Lab, toolkit, theme, locales, mobile (121 checks) |
+| 2 | Assets & CSP | `tests/assets.js` | Every referenced file exists; the CSP allows no inline code or third-party hosts; no hidden Unicode characters in the source; no risky DOM calls |
+| 3 | Content & locales | `tests/content.js` | All six languages match in structure; quiz, glossary, toolkit and Practice Lab data are sound; answer length does not give quiz answers away; brackets and quotation marks are paired |
+| 4 | Security attacks | `tests/attack.js` | XSS through links, storage, every text input and a loaded progress file fails; so do crafted ids, broken storage, sanitizer bypasses and CSP bypasses |
+| 5 | Sanitizer & CSP | `tests/sanitizer-csp.js` | The sanitizer changes no real lesson (154 × 6 languages = 924) and neutralizes hostile HTML |
+| 6 | UI behavior | `tests/ui.js` | Focus, titles, quizzes, exam coverage, search, Practice Lab, toolkit, theme, locales, progress file, mobile (124 checks) |
 | 7 | Accessibility | `tests/a11y.js` | Names, headings, ids, contrast, target size and no sideways scroll: 21 pages × 2 themes × 2 widths, plus 320 px in every language |
 
 To run a browser check alone, start `node tests/serve.js` first (port 8766).
@@ -177,7 +180,7 @@ The live demo is hosted by Claude's artifact viewer, which differs from a normal
 - `styles.css` gets a safe-area-aware mobile header, and the app font restored on `body`;
 - `index.html` is the same page inside an emulated host skeleton, for local testing: `ROOT=<outDir> node tests/serve.js`, then `node tests/ui.js`.
 
-The builder also hides the *Download* button, because the host blocks downloads, and adds `host.js`, which puts the open page and typed text back when a new version reloads it.
+The builder also hides the *Download* button and the progress file buttons, because the host blocks downloads, and adds `host.js`, which puts the open page and typed text back when a new version reloads it.
 
 Publish `index.html` (or `page.html`, if the publishing tool adds its own skeleton) plus `styles.css`, `theme.js`, `practice.js`, `app.js`, `host.js` and `data/**` to the existing artifact URL. The self-hosted fonts, `_headers` and the meta CSP are for normal hosting and are not part of the artifact.
 
@@ -195,6 +198,37 @@ Publish `index.html` (or `page.html`, if the publishing tool adds its own skelet
 | deploy | `pages` | `node tools/build.js public`, published to GitLab Pages, default branch only |
 
 Pipelines run for merge requests and for branches without an open merge request. GitLab Pages can't set custom HTTP headers, so on Pages the meta CSP in `index.html` is the only policy (see [SECURITY.md](SECURITY.md)). Before first use, check that shared runners are enabled for the project. The pipeline was validated as YAML and its validate-stage logic was exercised locally, but it has not yet run on a GitLab runner.
+
+## Changelog — January 2027 (Module 15, progress file, wider attack checks)
+
+| Area | What changed |
+|------|--------------|
+| Content | Module 15, *Automation Tools in Practice*: 8 lessons, 16 quiz questions and 12 glossary terms in all six languages. The topics come from QA Atlas, a separate Ukrainian automation reference; the text was rewritten to extend Modules 8, 9 and 11 instead of repeating them |
+| Dashboard | Save progress to a file and load it in another browser. Loading merges: it keeps the further status, the better score and every bug found |
+| Security checks | Five new attack groups (A12–A16), plus checks for hidden Unicode characters, risky DOM calls and unpaired brackets or quotation marks (see [SECURITY.md](SECURITY.md)) |
+| Tooling | The attack and sanitizer checks run in parallel parts |
+
+**Facts corrected in all languages**
+
+- Lesson 8.2 names Reqnroll instead of SpecFlow, which [reached end of life on 31 December 2024](https://reqnroll.net/news/2025/01/specflow-end-of-life-has-been-announced/).
+- Lesson 11.4 uses the new name of LambdaTest, [TestMu AI](https://www.testmuai.com/lambdatest-is-now-testmuai/).
+- Wrong closing quotation marks fixed in 18 German and Polish lessons.
+
+All lessons, quizzes, glossary entries and the toolkit were then reread, and claims about standards, tools, certifications and statistics were checked against the sources linked here. The main corrections:
+
+| Topic | Was | Now |
+|-------|-----|-----|
+| PIN example (2.5) | The table blocked the account after four wrong PINs, the text said three | Both say three |
+| ISTQB exam (Module 7) | White-box techniques at K3, tool categories at K1, four test levels, wrong lesson references | Matches the [CTFL v4.0.1 syllabus](https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf) |
+| Certifications (7.10, 8.8) | CTFL-AT and CSTE recommended as current | [CTFL-AT is being retired](https://istqb.org/certifications/certified-tester-foundation-level-agile-tester-ctfl-at/) in 2027 and [CSTE already is](https://www.peoplecert.org/news-and-announcements/2025/certification-retirements-update) |
+| DORA metrics (8.6) | Four | [Five](https://dora.dev/guides/dora-metrics/) |
+| Accessibility scanners (8.9, 11.6) | "Catch 30–40% of issues" | Only part: [17–41% per tool at GOV.UK](https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/), [57% of issues in Deque's audits](https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues) |
+| Average response time (11.1) | A 200 ms average with 5% of users waiting 4 seconds, which is arithmetically impossible | 400 ms |
+| PATCH (6.12) | Often idempotent | [Not guaranteed to be](https://www.rfc-editor.org/rfc/rfc5789); only if the contract promises it |
+| Tools | BloomRPC, Newman, OWASP ZAP, TestBash | [Archived](https://github.com/bloomrpc/bloomrpc), so Kreya; [no longer updated](https://learning.postman.com/docs/reference/newman-cli/command-line-integration-with-newman), so Postman CLI; [now ZAP](https://www.zaproxy.org/blog/2024-09-24-zap-has-joined-forces-with-checkmarx/); [now MoTaCon](https://www.ministryoftesting.com/news/testbash-is-now-motacon) |
+| Glossary | 23 inaccurate definitions, such as all-pairs testing "testing all combinations" | Corrected; Domain Testing and Qualification Testing moved to Functional |
+
+**Not tested:** the lesson 15.6 workflow on GitHub, and the sign-in setup in lesson 15.3. General testing advice that has no single authoritative source was judged by rereading, not by a citation. The translations have not had a full review by native speakers.
 
 ## Changelog — December 2026 (Module 14, Practice Lab, search, new dashboard)
 
@@ -285,6 +319,6 @@ The project was reviewed with its own verification method (Module 13): evidence 
 
 ## Content sources
 
-Modules 1–6 were built from short reference articles on manual testing, test design techniques, testing types, ad hoc testing, exploratory testing, and REST API testing. Modules 5 and 6 were later expanded from two longer guides, *Exploratory Testing — Complete QA Guide* and *REST API Testing for QA — Complete Guide*. Modules 1, 2, 4 and 7–11 were further extended from *QA & Software Testing — Complete Knowledge Guide* (test levels and process, white-box coverage, the CTFL exam blueprint and ISTQB ladder, performance metrics and the test pyramid, practical security checks, risk-based test architecture, and the QA competency ladder). Module 12 was built from *AI Testing: A Research Overview for Testers*; market figures and vendor claims from that overview were left out or softened, and CT-AI v2.0 details are attributed to ISTQB's announcement. Module 7 references *ISTQB® Certified Tester Foundation Level: A Self-Study Guide, Syllabus v4.0* (Stapp, Roman & Pilaeten — Springer, 2024) for its chapter structure only; all explanations and quiz content in that module are written independently. Modules 8–11 are original content covering tools, career resources, architecture, security, and hands-on practice. Module 13 and the QA Toolkit are built from the project's own QA verification and review material: the evidence rules and report templates, the severity scale, the language pitfall lists, the read-only host commands and the host security checklist. Module 14 and the Practice Lab are original content.
+Modules 1–6 were built from short reference articles on manual testing, test design techniques, testing types, ad hoc testing, exploratory testing, and REST API testing. Modules 5 and 6 were later expanded from two longer guides, *Exploratory Testing — Complete QA Guide* and *REST API Testing for QA — Complete Guide*. Modules 1, 2, 4 and 7–11 were further extended from *QA & Software Testing — Complete Knowledge Guide* (test levels and process, white-box coverage, the CTFL exam blueprint and ISTQB ladder, performance metrics and the test pyramid, practical security checks, risk-based test architecture, and the QA competency ladder). Module 12 was built from *AI Testing: A Research Overview for Testers*; market figures and vendor claims from that overview were left out or softened, and CT-AI v2.0 details are attributed to ISTQB's announcement. Module 7 references *ISTQB® Certified Tester Foundation Level: A Self-Study Guide, Syllabus v4.0* (Stapp, Roman & Pilaeten — Springer, 2024) for its chapter structure only; all explanations and quiz content in that module are written independently. Modules 8–11 are original content covering tools, career resources, architecture, security, and hands-on practice. Module 13 and the QA Toolkit are built from the project's own QA verification and review material: the evidence rules and report templates, the severity scale, the language pitfall lists, the read-only host commands and the host security checklist. Module 14 and the Practice Lab are original content. Module 15 takes its topics from *QA Atlas*, with the text and examples rewritten for this course.
 
 The original source documents (Word and Markdown guides, the ISTQB PDF) aren't included (the `sources/` folder is git-ignored) in this repository — the PDF in particular is a commercially published, copyrighted book and isn't redistributed here.

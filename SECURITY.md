@@ -15,6 +15,7 @@ What an attacker could realistically try, and where each is handled:
 | Lesson/callout/footer HTML in `data/*.js` | Repo contributors, translators, a compromised dependency or PR | Allowlist sanitizer on every render, plus the CSP |
 | Free text typed into the QA Toolkit (defect-record builder) and the toolkit route | The learner, or anyone who tricks them into pasting | Values are read with `.value` and shown with `textContent` or `esc()`, never `innerHTML`; see control 10 |
 | Free text typed into course search and the Practice Lab | The learner, or anyone who tricks them into pasting | Escaped with `esc()` or compared as plain data; never parsed as HTML; see control 11 |
+| A progress file loaded on the dashboard | Whoever gave the learner the file | Size limit, then the same validation as stored progress; see control 12 |
 | Third-party resources (fonts) | Google Fonts, CDN, network attackers | Removed: fonts are self-hosted |
 | Hosting layer (headers, framing) | Whoever hosts the site | `_headers` file for hosts that support it |
 
@@ -33,6 +34,7 @@ What an attacker could realistically try, and where each is handled:
 9. **No secrets or personal data in the tree.** A scan of the working tree and git history found none (the only matches were testing vocabulary such as "Bearer token" in lessons).
 10. **QA Toolkit input handling.** The defect-record builder takes free text. It is read from form controls with `.value`, assembled as a Markdown string and written to the preview with `textContent`, so markup typed or pasted into any field stays text. The reference lists in `data/toolkit.js` are plain strings: only backtick spans become `<code>`, and everything passes through `esc()`. Nothing typed is stored (no `localStorage`, no network). *Copy* uses the Clipboard API on a user click, with a select-and-copy fallback; *Download* builds a `Blob`, links to it with a temporary `<a download>` and revokes the URL. Neither needs a CSP change: the download works under `default-src 'none'`, which `tests/ui.js` verifies by saving the file. The one caveat is outside the app: a downloaded `.md` file contains exactly what the learner typed, so a viewer that renders raw HTML in Markdown would render it.
 11. **Search and Practice Lab input.** Search matches with plain string comparison, so no regular expression is built from user input. The Practice Lab checks form values in `practice.js`, which has no DOM access, and results go through `esc()`. Neither sends anything over the network; only the ids of the defects found are stored.
+12. **Progress file.** *Save* writes the learner's own progress as JSON, with nothing else in it. *Load* refuses files over 100,000 bytes, text that is not valid JSON and files from another app, then passes the content through `sanitizeProgress()` (control 3). Only known ids, valid statuses, scores from 0 to 100 and known defect ids survive. The result is merged, so a file cannot erase progress. Nothing from the file is shown on the page except through those validated values.
 
 ## Reviews
 
@@ -73,6 +75,21 @@ No new vulnerabilities were found. The functional findings from the same review 
 
 No new vulnerabilities were found. Weakening the CSP or the sanitizer in a copy of the project makes the checks fail, so they do detect a regression. The main journeys also ran in Firefox and WebKit without console errors or third-party requests; the attack suite itself runs in Chromium only.
 
+### Follow-up review: January 2027 (Module 15, progress file, injection payloads)
+
+Scope: the new import path, and a wider set of hostile input for the paths that already existed.
+
+| # | Finding | Severity | How it was shown | Status |
+|---|---------|----------|------------------|--------|
+| 13 | Hostile strings (brackets, quotes, tags, template and encoding tricks) typed into course search, glossary search, the practice forms or the record builder | n/a | `A12`: 118 strings; no dialog, no injected node | Not vulnerable |
+| 14 | The same strings in links | n/a | `A13`: no dialog, no script error | Not vulnerable |
+| 15 | Damaged or hostile `localStorage` stopping the app | n/a | `A14`: 14 kinds of broken storage; the app still opens | Not vulnerable |
+| 16 | A hostile progress file running code, polluting prototypes or writing invalid progress | n/a | `A15`: 12 files; each refused or cleaned | Not vulnerable |
+| 17 | Known sanitizer-bypass techniques | n/a | `A16`: 27 payloads; nothing active is left | Not vulnerable |
+| 18 | Hidden Unicode characters in the source (Trojan Source), or risky DOM calls | n/a | New checks in `assets.js` and `content.js` | None found |
+
+No new vulnerabilities were found. Three weakened copies of the app (search without escaping, a weak sanitizer, an import without validation) were run through the suite, and it failed on each one. The first version of `A12` missed the unescaped search, so it was made stronger. Server-side attacks and bots do not apply: the app has no server, accounts or forms that send data.
+
 ### Residual risks to be aware of
 
 - **Framing** (finding 6) on hosts that ignore `_headers`.
@@ -91,8 +108,8 @@ node tests/syntax.js                # no browser: every JS file parses
 node tests/assets.js                # no browser: referenced files exist, CSP is strict
 node tests/content.js               # no browser: structure, locale parity, quiz/glossary hygiene, toolkit data
 node tests/serve.js &               # static server on http://localhost:8766 (no charset header, like python -m http.server)
-node tests/attack.js                # attacks: hash-route XSS, crafted ids, poisoned localStorage, toolkit, search and practice input, CSP bypass, third-party hosts
-node tests/sanitizer-csp.js         # sanitizer is lossless on every real lesson x 6 locales (876 today); hostile payloads are neutralised; CSP stays silent on real content
+node tests/attack.js                # attacks: hash-route XSS, crafted ids, poisoned localStorage, every text input, progress files, sanitizer bypasses, CSP bypass, third-party hosts
+node tests/sanitizer-csp.js         # sanitizer is lossless on every real lesson x 6 locales (924 today); hostile payloads are neutralised; CSP stays silent on real content
 node tests/ui.js                    # accessibility/UX regression checks (focus, titles, quiz flow, toolkit, mobile menu, encoding)
 node tests/a11y.js                  # names, headings, contrast, target size, 320 px layout in both themes
 ```

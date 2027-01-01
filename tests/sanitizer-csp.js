@@ -10,7 +10,10 @@ const edge = process.env.BROWSER || [
   '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 ].find(p => fs.existsSync(p));
 if (!edge) { console.error('No browser found. Set BROWSER=/path/to/chrome-or-edge'); process.exit(2); }
-const sp = os.tmpdir(), port = '9335', base = process.env.BASE_URL || 'http://localhost:8766/index.html';
+// An argument such as "pl,es" checks the lessons of those locales only, so that tools/verify.js can run three parts side by side; the hostile content runs in each.
+const ALL = ['en', 'uk', 'pl', 'es', 'it', 'de'], locales = process.argv[2] ? process.argv[2].split(',') : ALL;
+if (locales.some(l => !ALL.includes(l))) { console.error('Unknown locale in ' + process.argv[2]); process.exit(2); }
+const sp = os.tmpdir(), port = String(9350 + (process.argv[2] ? 1 + ALL.indexOf(locales[0]) : 0)), base = process.env.BASE_URL || 'http://localhost:8766/index.html';
 const proc = spawn(edge, ['--headless=new', ...(process.env.NO_SANDBOX ? ['--no-sandbox'] : []), '--disable-gpu', '--remote-debugging-port=' + port, '--user-data-dir=' + require('path').join(sp, 'qahub-test-profile-' + port), '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''; r.on('data', c => d += c); r.on('end', () => res(JSON.parse(d))); }).on('error', rej));
@@ -54,7 +57,6 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
     return 'skip';
   })()`;
   // (reload-based loops are brittle; instead render each locale/module by switching the in-page select, then reading the DOM)
-  const locales = ['en', 'uk', 'pl', 'es', 'it', 'de'];
   let totalLessons = 0, mismatches = [];
   for (const loc of locales) {
     await nav(''); await ev("localStorage.setItem('qahub_locale_v1','" + loc + "')"); await nav('');
@@ -79,9 +81,9 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
     })()`, true);
     const r = JSON.parse(res); totalLessons += r.n; mismatches = mismatches.concat(r.mism);
   }
-  check('sanitizer is lossless on all real content', mismatches.length === 0 && totalLessons >= 876, totalLessons + ' lessons checked' + (mismatches.length ? '; mismatches: ' + mismatches.slice(0, 5).join(',') : ''));
+  check('sanitizer is lossless on all real content', mismatches.length === 0 && totalLessons >= 154 * locales.length, totalLessons + ' lessons checked (' + locales.join(', ') + ')' + (mismatches.length ? '; mismatches: ' + mismatches.slice(0, 5).join(',') : ''));
 
-  check('CSP silent while rendering all real content (6 locales, ' + totalLessons + ' lessons)', violations.length === 0 && failedReqs.length === 0, violations.concat(failedReqs).join(' | ').slice(0, 160));
+  check('CSP silent while rendering all real content (' + locales.length + ' locales, ' + totalLessons + ' lessons)', violations.length === 0 && failedReqs.length === 0, violations.concat(failedReqs).join(' | ').slice(0, 160));
   violations = [];
   // 2. Hostile content injected into the data layer must be neutralised
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `

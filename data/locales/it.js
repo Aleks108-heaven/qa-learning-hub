@@ -90,6 +90,11 @@ window.QAHUB_LOCALES.it = {
     resetProgress: "Azzera tutti i progressi",
     resetConfirm: "Clicca di nuovo per confermare: cancella lo stato dei moduli e i punteggi dei quiz in questo browser",
     resetDone: "Progressi cancellati.",
+    backupIntro: "I tuoi progressi sono salvati solo in questo browser. Salvali in un file per portarli in un altro browser o computer.",
+    backupSave: "Salva i progressi in un file",
+    backupLoad: "Carica i progressi da un file",
+    backupLoaded: "Progressi caricati e uniti a quelli già presenti.",
+    backupBad: "Impossibile caricare questo file: non è un file dei progressi di questo corso.",
     stage6Title: "Tappa 6 · Verifica e reportistica",
     stage6Desc: "Trasforma i risultati dei test in prove su cui altri possono agire: riscontri, verdetti, revisioni del codice e controlli degli host.",
     toolkitTitle: "QA Toolkit",
@@ -163,8 +168,8 @@ window.QAHUB_LOCALES.it = {
     refCopyCommands: "Copia i comandi",
     refChecklist: "Checklist di sicurezza dell'host",
     refLookFor: "Cosa cercare:",
-    stage7Title: "Fase 7 · Pratica tecnica",
-    stage7Desc: "SQL, DevTools, log, Git e mobile: le competenze che mostrano dove si trova davvero un difetto.",
+    stage7Title: "Tappa 7 · Pratica tecnica",
+    stage7Desc: "SQL, DevTools, log, Git e mobile, poi gli strumenti di automazione: trova dove si trova davvero un difetto e la prossima volta intercettalo in automatico.",
     navSearch: "Cerca",
     skipToContent: "Vai al contenuto",
     ctaStart: "Inizia dal Modulo 1",
@@ -383,7 +388,7 @@ window.QAHUB_LOCALES.it = {
         <li><strong>Gravità &amp; priorità</strong> — la tua valutazione, anche se il prodotto la modifica in seguito.</li>
         <li><strong>Prove</strong> — screenshot, registrazione dello schermo o estratto di log; un'immagine chiude la maggior parte delle discussioni del tipo "non riesco a riprodurlo" prima ancora che inizino.</li>
       </ul>
-      <p>Un report privo dei passi di riproduzione è il motivo singolo più comune per cui un bug viene rimandato indietro al segnalatore invece di essere corretto.</p>` },
+      <p>Un report privo dei passi di riproduzione è uno dei motivi più comuni per cui un bug viene rimandato indietro al segnalatore invece di essere corretto.</p>` },
     { h: "Perché esiste il testing: errore → difetto → malfunzionamento", body: `
       <p>Il testing serve a:</p>
       <ul>
@@ -432,6 +437,7 @@ window.QAHUB_LOCALES.it = {
       <p>Il processo di test fondamentale (allineato a ISTQB e ISO/IEC/IEEE 29119):</p>
       <ol>
         <li><strong>Pianificazione</strong>: strategia, calendario, risorse, criteri di ingresso e uscita.</li>
+        <li><strong>Monitoraggio e controllo</strong>: confronta l'avanzamento con il piano e correggi la rotta. Si svolge in parallelo a tutte le altre attività.</li>
         <li><strong>Analisi</strong>: studiare la base di test (requisiti, specifiche, rischi) e individuare le <em>condizioni di test</em>, cioè cosa testare.</li>
         <li><strong>Progettazione</strong>: ricavare e prioritizzare i test case da quelle condizioni, cioè come testare.</li>
         <li><strong>Implementazione</strong>: preparare dati di test, ambienti, script e suite.</li>
@@ -487,10 +493,9 @@ window.QAHUB_LOCALES.it = {
       <div class="table-wrap"><table>
         <thead><tr><th>Stato</th><th>PIN corretto</th><th>PIN errato</th></tr></thead>
         <tbody>
-          <tr><td>Inizio</td><td>Accesso concesso</td><td>1° tentativo</td></tr>
-          <tr><td>1° tentativo</td><td>Accesso concesso</td><td>2° tentativo</td></tr>
-          <tr><td>2° tentativo</td><td>Accesso concesso</td><td>3° tentativo</td></tr>
-          <tr><td>3° tentativo</td><td>Accesso concesso</td><td>Account bloccato</td></tr>
+          <tr><td>Inizio</td><td>Accesso concesso</td><td>1 errore</td></tr>
+          <tr><td>1 errore</td><td>Accesso concesso</td><td>2 errori</td></tr>
+          <tr><td>2 errori</td><td>Accesso concesso</td><td>Account bloccato</td></tr>
           <tr><td>Accesso concesso</td><td>–</td><td>–</td></tr>
           <tr><td>Account bloccato</td><td>–</td><td>–</td></tr>
         </tbody>
@@ -503,7 +508,7 @@ window.QAHUB_LOCALES.it = {
     { h: "Scegliere la Tecnica Giusta", body: `
       <p>Allinea la tecnica agli obiettivi del progetto, valuta il rischio e adattala al modello di sviluppo — ad esempio, prediligendo approcci adatti all'agile su sistemi iterativi. Bilancia tempo, budget e vincoli di competenze. La migliore pratica è <strong>combinare più tecniche</strong> piuttosto che affidarsi a una sola.</p>` },
     { h: "Pairwise Testing & Use Case Testing", body: `
-      <p>Il <strong>Pairwise (combinatorial) testing</strong> affronta un problema che l'Equivalence Partitioning e la BVA non risolvono da soli: quando una funzionalità ha molti parametri di input indipendenti, testare ogni combinazione esplode rapidamente (5 parametri con 4 valori ciascuno = 1.024 combinazioni). Il pairwise testing si basa sull'osservazione che la maggior parte dei difetti del mondo reale sono innescati da un'interazione tra appena <strong>due</strong> parametri, non cinque contemporaneamente — così un sottoinsieme ben scelto di casi di test che copre ogni possibile <em>coppia</em> di valori di parametro intercetta la grande maggioranza dei bug di interazione a una frazione del costo.</p>
+      <p>Il <strong>Pairwise (combinatorial) testing</strong> affronta un problema che l'Equivalence Partitioning e la BVA non risolvono da soli: quando una funzionalità ha molti parametri di input indipendenti, testare ogni combinazione esplode rapidamente (5 parametri con 4 valori ciascuno = 1.024 combinazioni). Il pairwise testing si basa sull'osservazione che la maggior parte dei difetti del mondo reale sono innescati da un solo parametro o dall'interazione di appena <strong>due</strong>, e solo di rado da cinque contemporaneamente — così un sottoinsieme ben scelto di casi di test che copre ogni possibile <em>coppia</em> di valori di parametro intercetta la grande maggioranza dei bug di interazione a una frazione del costo.</p>
       <p><em>Esempio svolto:</em> un modulo con Browser (Chrome/Firefox/Safari), Sistema Operativo (Windows/Mac/Linux) e Lingua (EN/ES) ha 18 possibili combinazioni complete — il pairwise le riduce a circa 9 casi di test esercitando comunque ogni coppia Browser×SO, Browser×Lingua e SO×Lingua almeno una volta. L'<strong>Orthogonal Array Testing</strong> è il metodo statistico sottostante spesso usato per generare questi insiemi ridotti.</p>
       <p>L'<strong>Use Case Testing</strong> deriva i casi di test direttamente dai casi d'uso documentati — le interazioni passo dopo passo tra un attore (utente o sistema esterno) e il sistema sotto test, incluso lo scenario di successo principale e i suoi flussi alternativi/eccezionali. È particolarmente efficace per validare che un flusso di lavoro si comporti correttamente end-to-end dal punto di vista dell'utente, complementando tecniche più focalizzate sull'input come ECP e BVA.</p>` },
     { h: "Tecniche white-box e copertura del codice", body: `
@@ -904,7 +909,7 @@ Tester / Data</code></pre>
 comportamento atteso stabile → creare un test di regressione → automatizzare se utile</code></pre>
       <p><em>Esempio:</em> l'esplorazione rivela che un doppio clic su <strong>Salva</strong> crea due contatti. Confermalo manualmente → apri il difetto → lo sviluppatore lo corregge → aggiungi un controllo di regressione in Playwright come <code>expect(contactCount).toBe(1)</code>. Ora l'automazione protegge il comportamento scoperto dall'esplorazione.</p>
       <p><strong>Una routine con Playwright:</strong> distribuire la build → eseguire gli smoke test → scegliere un charter → esplorare manualmente con DevTools e log di rete → riprodurre ciò che è interessante → decidere se è un difetto → aprire il bug → automatizzarlo se importante e stabile.</p>
-      <p><strong>Strumenti di supporto:</strong> test management (Jira, Azure DevOps, TestRail, Zephyr, Xray) · note (Markdown, Notion, OneNote, Google Docs) · evidenze (screenshot, registrazioni, DevTools, log di rete/console) · esplorazione API (Postman, Insomnia, curl) · automazione successiva (Playwright, Cypress, Selenium, REST Assured, Newman) · seguito sulle prestazioni (JMeter, k6). Non sono gli strumenti a rendere esplorativa una sessione, ma l'approccio.</p>` },
+      <p><strong>Strumenti di supporto:</strong> test management (Jira, Azure DevOps, TestRail, Zephyr, Xray) · note (Markdown, Notion, OneNote, Google Docs) · evidenze (screenshot, registrazioni, DevTools, log di rete/console) · esplorazione API (Postman, Insomnia, curl) · automazione successiva (Playwright, Cypress, Selenium, REST Assured, Postman CLI) · seguito sulle prestazioni (JMeter, k6). Non sono gli strumenti a rendere esplorativa una sessione, ma l'approccio.</p>` },
     { h: "Report, copertura, metriche e Definition of Done", body: `
       <p><strong>Un bug trovato esplorando deve comunque essere riproducibile.</strong> Titolo di esempio: <em>L'API restituisce HTTP 500 registrando un'email già esistente.</em> Includi precondizioni (esiste un utente con <code>test@example.com</code>), passi (POST <code>/users</code> con quell'email), atteso (una risposta di errore del client secondo il contratto API), effettivo (HTTP 500), evidenze (richiesta, risposta, timestamp, ambiente, log) e l'origine (<em>trovato nella sessione «Registrazione: dati duplicati e limite»</em>).</p>
       <p><strong>La copertura ha più dimensioni:</strong> funzionalità, rischio, dati, flusso, stato, ruolo, piattaforma e integrazione. «Ho testato la schermata» non è un'affermazione di copertura. Dovresti poter dire <strong>cosa è stato esplorato e cosa resta sconosciuto</strong>.</p>
@@ -1034,14 +1039,14 @@ Content-Type: application/json
       <p><strong>Testare l'autenticazione e l'autorizzazione</strong> è una delle attività a più alto valore che il test delle API svolge, poiché un controllo di autenticazione rotto espone dati o azioni a persone che non dovrebbero averli:</p>
       <ul>
         <li><strong>Chiavi API</strong> — lo schema più semplice; testa che le richieste senza una chiave valida vengano rifiutate, e che una chiave revocata smetta di funzionare immediatamente.</li>
-        <li><strong>OAuth 2.0</strong> — lo standard per l'accesso delegato (es. "accedi con Google"); testa la gestione della scadenza dei token, i flussi di refresh-token, e che gli scope siano effettivamente applicati (un token con scope "read" non dovrebbe poter scrivere).</li>
+        <li><strong>OAuth 2.0</strong> — lo standard per l'accesso delegato (es. consentire a un'app di leggere il tuo calendario; "accedi con Google" vi aggiunge OpenID Connect); testa la gestione della scadenza dei token, i flussi di refresh-token, e che gli scope siano effettivamente applicati (un token con scope "read" non dovrebbe poter scrivere).</li>
         <li><strong>JWT (JSON Web Token)</strong> — token autocontenuti che trasportano claim; testa la validazione della firma (un token manomesso deve essere rifiutato), la scadenza (claim <code>exp</code>), e che il server non si fidi ciecamente dei claim senza verificare la firma.</li>
       </ul>
       <p>Il <strong>test dell'autorizzazione</strong> va oltre "questo utente è loggato" fino a "questo specifico utente può fare questa specifica cosa" — testando con più account di ruoli/permessi diversi per confermare che un utente non possa accedere o modificare i dati di un altro utente (una categoria di bug abbastanza seria da avere un proprio nome nel Modulo 10: Broken Access Control).</p>
       <p><strong>Oltre REST:</strong> non ogni API è REST, e ogni stile cambia l'aspetto del testing:</p>
       <ul>
-        <li><strong>GraphQL</strong> — un singolo endpoint dove il client specifica esattamente quali dati vuole nella query. Il focus del testing si sposta verso la validazione dello schema, il controllo che le query non possano richiedere dati eccessivi/annidati (un rischio di denial-of-service unico di GraphQL), e il test delle mutation (l'equivalente GraphQL di POST/PUT) con lo stesso rigore di autorizzazione delle scritture REST.</li>
-        <li><strong>gRPC</strong> — un protocollo binario, contract-first (che usa Protocol Buffers) costruito per una comunicazione veloce tra servizi. Il testing tipicamente lavora direttamente a partire dalla definizione del contratto <code>.proto</code>, e strumenti come <code>grpcurl</code> o BloomRPC svolgono per gRPC il ruolo che Postman/cURL svolgono per REST.</li>
+        <li><strong>GraphQL</strong> — un singolo endpoint dove il client specifica esattamente quali dati vuole nella query. Il focus del testing si sposta verso la validazione dello schema, il controllo che le query non possano richiedere dati eccessivi/annidati (un rischio di denial-of-service tipico di GraphQL), e il test delle mutation (l'equivalente GraphQL di POST/PUT) con lo stesso rigore di autorizzazione delle scritture REST.</li>
+        <li><strong>gRPC</strong> — un protocollo binario, contract-first (che usa Protocol Buffers) costruito per una comunicazione veloce tra servizi. Il testing tipicamente lavora direttamente a partire dalla definizione del contratto <code>.proto</code>, e strumenti come <code>grpcurl</code> o Kreya svolgono per gRPC il ruolo che Postman/cURL svolgono per REST.</li>
       </ul>` },
     { h: "Isolamento tra utenti e tenant", body: `
       <p>L'<strong>autenticazione</strong> chiede <em>chi sei?</em>; l'<strong>autorizzazione</strong> chiede <em>sei autorizzato a farlo?</em> Per l'autenticazione copri Basic Auth, token Bearer, chiavi API, OAuth 2.0 e JWT con credenziali valide, non valide, mancanti, scadute, malformate, errate e revocate.</p>
@@ -1049,7 +1054,7 @@ Content-Type: application/json
       <p>Nei sistemi <strong>multi-tenant</strong> verifica che un utente del tenant A non possa leggere, aggiornare, eliminare, cercare o anche solo <em>dedurre</em> risorse del tenant B. Esamina ID, filtri, paginazione, esportazioni, endpoint massivi e riferimenti indiretti, dove spesso si nascondono le falle.</p>` },
     { h: "Workflow, stato e dati insidiosi", body: `
       <p><strong>Ciclo CRUD:</strong> <code>CREATE → READ → UPDATE → READ → DELETE → READ</code>. Ogni READ dimostra che il passo precedente ha avuto davvero effetto. Poi concatena workflow reali: <em>Registrazione → Login → Ottieni token → Crea contatto → Leggi → Aggiorna → Elimina → Verifica l'eliminazione</em>.</p>
-      <p><strong>Idempotenza e duplicati:</strong> ripetere un'operazione che il contratto definisce idempotente (PUT, DELETE, spesso PATCH) deve lasciare la risorsa nello stesso stato previsto. Ripeti anche i POST: creano ordini, contatti o pagamenti duplicati?</p>
+      <p><strong>Idempotenza e duplicati:</strong> ripetere un'operazione che il contratto definisce idempotente (PUT e DELETE; PATCH solo se il contratto lo promette) deve lasciare la risorsa nello stesso stato previsto. Ripeti anche i POST: creano ordini, contatti o pagamenti duplicati?</p>
       <p><strong>Paginazione, ordinamento, filtri:</strong> prima/intermedia/ultima pagina, oltre l'ultima, pagina zero/negativa, limite min/max/enorme, record duplicati o mancanti tra le pagine; crescente/decrescente, campi di ordinamento non validi, più campi, sensibilità alle maiuscole; filtri validi/non validi/vuoti, più filtri, filtri combinati con la paginazione.</p>
       <p><strong>Date e orari:</strong> UTC vs ora locale, conversioni di fuso orario, passaggi all'ora legale, anni/giorni bisestili, mezzanotte/fine giornata, date passate/future e non valide, formati supportati. Definisci la semantica esatta di valori come <code>2026-09-23T10:00:00Z</code>.</p>
       <p><strong>Concorrenza:</strong> due utenti che modificano la stessa risorsa contemporaneamente. Verifica il locking ottimistico (es. <code>ETag</code>/<code>If-Match</code> → 409/412), race condition, aggiornamenti persi, operazioni duplicate e lo stato finale.</p>` },
@@ -1150,18 +1155,18 @@ expect(response.status()).toBe(201);</code></pre>
       <p>L'<strong>approccio dell'intero team</strong> (whole-team approach) tratta il testing come una responsabilità condivisa del team, mentre l'<strong>indipendenza del tester</strong> continua ad aggiungere valore portando una prospettiva libera dalle assunzioni dell'autore.</p>` },
     { h: "7.2 Il Testing Lungo l'SDLC", body: `
       <p><span class="k-badge">K2</span> Il modello di ciclo di vita di sviluppo scelto — sequenziale/Waterfall, iterativo o Agile — determina come e quando avviene il testing. DevOps e la consegna continua spingono il testing prima e più frequentemente, un'idea spesso chiamata <strong>"shift-left."</strong> Le retrospettive servono come meccanismo di miglioramento del processo in tutti i modelli.</p>
-      <p>I <strong>livelli di test</strong> (componente/unità, integrazione, sistema, accettazione) descrivono <em>dove</em> avviene il testing; i <strong>tipi di test</strong> (funzionale, non funzionale, white-box/strutturale, legato al cambiamento) descrivono <em>cosa</em> viene testato — le due sono dimensioni indipendenti.</p>
+      <p>I <strong>livelli di test</strong> (componente/unità, integrazione di componenti, sistema, integrazione di sistemi, accettazione) descrivono <em>dove</em> avviene il testing; i <strong>tipi di test</strong> (funzionale, non funzionale, white-box/strutturale, legato al cambiamento) descrivono <em>cosa</em> viene testato — le due sono dimensioni indipendenti.</p>
       <p>Il <strong>test di conferma (ri-test)</strong> riesegue un test precedentemente fallito dopo una correzione per confermare che il difetto sia risolto; il <strong>test di regressione</strong> riesegue i test esistenti per confermare che una modifica non abbia rotto funzionalità precedentemente funzionanti. Il <strong>test di manutenzione</strong> è innescato dalla modifica, migrazione o dismissione di un sistema.</p>` },
     { h: "7.3 Test Statico", body: `
       <p><span class="k-badge">K2</span> Il test statico esamina i prodotti di lavoro — requisiti, progetti, codice, casi di test — <strong>senza eseguirli</strong>, fornendo un feedback precoce e frequente prima ancora che il test dinamico sia possibile.</p>
-      <p>Il <strong>processo di revisione formale:</strong> pianificazione → avvio → revisione individuale → comunicazione/analisi dei problemi → correzione &amp; reporting. Ruoli tipici del revisore: <strong>autore</strong>, <strong>moderatore/facilitatore</strong>, <strong>revisori</strong>, <strong>verbalizzante (scribe)</strong> e <strong>manager</strong>.</p>
+      <p>Il <strong>processo di revisione formale:</strong> pianificazione → avvio della revisione → revisione individuale → comunicazione/analisi dei problemi → correzione &amp; reporting. Ruoli tipici del revisore: <strong>autore</strong>, <strong>moderatore/facilitatore</strong>, <strong>revisori</strong>, <strong>verbalizzante (scribe)</strong>, <strong>responsabile della revisione</strong> e <strong>manager</strong>.</p>
       <p><strong>Quattro tipi di revisione</strong>, dal meno al più formale: <strong>Revisione Informale</strong> &rarr; <strong>Walkthrough</strong> &rarr; <strong>Revisione Tecnica</strong> &rarr; <strong>Ispezione</strong>.</p>
       <p>Le revisioni hanno successo quando hanno obiettivi chiari, i partecipanti giusti e una cultura psicologicamente sicura, priva di colpevolizzazione.</p>` },
     { h: "7.4 Analisi e Progettazione dei Test", body: `
       <p><span class="k-badge">K2</span> Tre famiglie di tecniche di test:</p>
       <ul>
         <li><strong>Black-box</strong> (basate sul comportamento) — nessuna conoscenza degli aspetti interni. Coperte con esempi svolti nel <em>Modulo 2</em>: <span class="k-badge">K3</span> Partizionamento in Classi di Equivalenza, Analisi dei Valori Limite, Test con Tabelle Decisionali e Test di Transizione di Stato.</li>
-        <li><strong>White-box</strong> (basate sulla struttura) — usa la conoscenza del codice/architettura. <span class="k-badge">K3</span> Il <strong>Test/Copertura delle Istruzioni</strong> chiede se ogni istruzione eseguibile è stata eseguita almeno una volta; il <strong>Test/Copertura dei Rami</strong> chiede se ogni esito di decisione (vero e falso) è stato esercitato.</li>
+        <li><strong>White-box</strong> (basate sulla struttura) — usa la conoscenza del codice/architettura. <span class="k-badge">K2</span> Il <strong>Test/Copertura delle Istruzioni</strong> chiede se ogni istruzione eseguibile è stata eseguita almeno una volta; il <strong>Test/Copertura dei Rami</strong> chiede se ogni esito di decisione (vero e falso) è stato esercitato.</li>
         <li><strong>Basate sull'esperienza</strong> — usano l'intuito e la storia del tester: <strong>Error Guessing</strong>, <strong>Test Esplorativo</strong> (vedi <em>Moduli 4 &amp; 5</em>) e il <strong>Test Basato su Checklist</strong>.</li>
       </ul>
       <p><strong>Approcci basati sulla collaborazione:</strong> scrivere user story in modo collaborativo, definire i criteri di accettazione, e l'<strong>Acceptance Test-Driven Development (ATDD)</strong>.</p>` },
@@ -1171,15 +1176,15 @@ expect(response.status()).toBe(201);</code></pre>
       <p><span class="k-badge">K2</span> <strong>Gestione del rischio:</strong> rischio = probabilità &times; impatto. I <strong>rischi di prodotto</strong> minacciano se il prodotto di lavoro soddisfi le esigenze degli stakeholder; i <strong>rischi di progetto</strong> minacciano la capacità del progetto di essere consegnato (pianificazione, risorse). Il test basato sul rischio dà priorità alle aree a rischio più elevato.</p>
       <p>Il <strong>monitoraggio, controllo e completamento dei test</strong> tracciano le metriche e comunicano lo stato tramite report di test. La <strong>gestione della configurazione</strong> supporta la tracciabilità. Un <strong>report di difetto</strong> include tipicamente un riepilogo, i passi per riprodurlo, il risultato atteso vs. quello effettivo, la gravità e la priorità.</p>` },
     { h: "7.6 Strumenti di Test", body: `
-      <p><span class="k-badge">K1</span> Categorie di strumenti a supporto del testing: gestione dei test, analisi statica, progettazione dei test, preparazione dei dati di test, esecuzione/automazione, e performance/monitoraggio, tra le altre.</p>
+      <p><span class="k-badge">K2</span> Categorie di strumenti a supporto del testing: gestione dei test, analisi statica, progettazione dei test, preparazione dei dati di test, esecuzione/automazione, e performance/monitoraggio, tra le altre.</p>
       <p><strong>Benefici dell'automazione dei test:</strong> ripetibilità, velocità e risultati oggettivi. <strong>Rischi:</strong> aspettative irrealistiche, costo di manutenzione continuo, un falso senso di sicurezza e dipendenza dallo strumento (tool lock-in).</p>` },
     { h: "7.7 Consigli di Studio & Insidie Comuni dell'Esame", body: `
       <p>Indicazioni di studio originali per questo modulo — non tratte dall'esame ufficiale né dalle domande di pratica proprie del Self-Study Guide:</p>
       <ul>
         <li><strong>Studia per livello K, non solo per capitolo.</strong> Un termine K1 richiede solo riconoscimento; una tecnica K3 richiede che tu la applichi davvero a uno scenario. Spendi il tuo tempo limitato sul materiale K2/K3, poiché è lì che vive la maggior parte delle domande d'esame.</li>
         <li><strong>Fai attenzione ai distrattori "il migliore" vs. "uno".</strong> Una domanda trabocchetto comune fornisce quattro affermazioni tecnicamente vere ma solo una è la <em>migliore</em> risposta per lo scenario specifico descritto — leggi lo scenario due volte prima di scegliere.</li>
-        <li><strong>Non confondere termini dal suono simile.</strong> Errore/Difetto/Guasto/Causa Radice (7.1), Verifica/Validazione, e i quattro tipi di revisione (7.3) vengono testati frequentemente proprio perché è facile confonderli sotto pressione temporale.</li>
-        <li><strong>Esercitati con gli esempi svolti del Modulo 2</strong> (BVA, ECP, Tabelle Decisionali, Transizione di Stato) finché non riesci a produrre i casi di test da zero, non solo a riconoscere un esempio corretto — il 7.4 attinge direttamente da questo.</li>
+        <li><strong>Non confondere termini dal suono simile.</strong> Errore/Difetto/Guasto/Causa Radice (7.2), Verifica/Validazione, e i quattro tipi di revisione (7.4) vengono testati frequentemente proprio perché è facile confonderli sotto pressione temporale.</li>
+        <li><strong>Esercitati con gli esempi svolti del Modulo 2</strong> (BVA, ECP, Tabelle Decisionali, Transizione di Stato) finché non riesci a produrre i casi di test da zero, non solo a riconoscere un esempio corretto — il 7.5 attinge direttamente da questo.</li>
         <li><strong>Gestione del tempo:</strong> con 40 domande in una finestra fissa, non lasciare che una domanda difficile consumi tempo sproporzionato — segnala, vai avanti, e torna indietro se il tempo lo permette.</li>
         <li><strong>La notte prima:</strong> scorri il glossario (i termini del Modulo 7 sono tutti nel Glossario di questa app), non stipare materiale nuovo, e dormi — gli esami basati sul riconoscimento premiano una memoria riposata più di una maratona di lettura dell'ultimo minuto.</li>
       </ul>` },
@@ -1201,11 +1206,11 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td>6</td><td>Strumenti di test</td><td>2</td></tr>
         </tbody>
       </table></div>
-      <p>I capitoli 4 e 5 insieme valgono circa metà dell'esame, ed è lì che si concentrano le domande <strong>K3 (applicare)</strong>: ricavare partizioni e limiti, compilare tabelle decisionali, percorrere transizioni di stato, calcolare la copertura, prioritizzare in base al rischio.</p>
+      <p>I capitoli 4 e 5 insieme valgono circa metà dell'esame, e da lì provengono tutte e otto le domande <strong>K3 (applicare)</strong>: partizioni e limiti, tabelle decisionali, transizioni di stato, ATDD, stima, prioritizzazione dei casi di test e stesura di un report di difetto.</p>
       <p><strong>Percorso di studio:</strong> leggi il syllabus ufficiale e il glossario ISTQB su istqb.org; esercitati sulle tecniche K3 finché non diventano automatiche; fai almeno una simulazione completa e cronometrata da 40 domande e rivedila capitolo per capitolo; scegli un corso accreditato o lo studio autonomo, entrambe le strade sono valide. Fai attenzione alle novità della v4.0: contesto DevOps/CI-CD, approcci collaborativi (ATDD, BDD) e maggiore enfasi sul testing basato sul rischio.</p>
       <p><em>Verifica sempre i dettagli dell'esame sul syllabus ufficiale in vigore. Le cifre qui si riferiscono alla v4.0.</em></p>` },
     { h: "7.9 Oltre il Foundation: la scala ISTQB", body: `
-      <p><strong>Estensione Agile Tester (CTFL-AT)</strong>: mentalità di test agile, il ruolo del tester in Scrum e Kanban, i «three amigos» (business, sviluppo e test che discutono insieme una storia), la Definition of Done e i <strong>quadranti del testing agile</strong> (Crispin/Gregory, da Marick):</p>
+      <p><strong>Agile Tester</strong>. L'estensione del livello Foundation (CTFL-AT) viene ritirata: gli ultimi esami sono il 6 maggio 2027 in inglese e il 6 novembre 2027 nelle altre lingue. La sostituisce l'Agile Tester di Livello Avanzato (CTAL-AT). Le basi restano utili: mentalità di test agile, il ruolo del tester in Scrum e Kanban, i «three amigos» (business, sviluppo e test che discutono insieme una storia), la Definition of Done e i <strong>quadranti del testing agile</strong> (Crispin/Gregory, da Marick):</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Quadrante</th><th>Focus</th><th>Esempi</th></tr></thead>
         <tbody>
@@ -1215,14 +1220,14 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td>Q4</td><td>Orientato alla tecnologia, critica il prodotto</td><td>Prestazioni, sicurezza, altri non funzionali</td></tr>
         </tbody>
       </table></div>
-      <p><strong>Livello Avanzato (CTAL)</strong>, tre moduli:</p>
+      <p><strong>Livello Avanzato (CTAL)</strong>, tre moduli principali (il livello comprende anche Test Automation Engineering e Agile Tester):</p>
       <ul>
         <li><strong>Test Analyst</strong>: tecniche black-box avanzate, usabilità, revisioni, analisi dei difetti.</li>
         <li><strong>Technical Test Analyst</strong>: copertura white-box più approfondita inclusa MC/DC, progettazione di test di sicurezza e prestazioni, architettura dell'automazione.</li>
-        <li><strong>Test Manager</strong>: strategia, rischio, stima, metriche, persone e miglioramento dei processi.</li>
+        <li><strong>Test Management</strong>: strategia, rischio, stima, metriche, persone e miglioramento dei processi.</li>
       </ul>
-      <p>Il <strong>Livello Expert (CTEL)</strong> tratta temi come la gestione del test e il miglioramento del processo di test. I percorsi <strong>specialistici</strong> includono Test Automation Engineer, Agile Technical Tester e testing mobile, automotive, di sicurezza e dell'IA.</p>
-      <p>Una sequenza comune: CTFL → Agile Tester o Test Automation Engineer → il modulo CTAL adatto al proprio ruolo.</p>` }
+      <p>Il <strong>Livello Expert (CTEL)</strong> tratta temi come la gestione del test e il miglioramento del processo di test. Le certificazioni <strong>specialistiche</strong> includono testing mobile, automotive, di performance, di sicurezza, di accessibilità e dell'IA (CT-AI), e il testing con l'IA generativa (CT-GenAI).</p>
+      <p>Una sequenza comune: CTFL → una certificazione specialistica adatta al proprio lavoro (facoltativa) → il modulo CTAL adatto al proprio ruolo.</p>` }
   ]
 },
 {
@@ -1253,7 +1258,7 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td><strong>Java</strong></td><td>Automazione UI enterprise (Selenium), test API (REST Assured)</td><td>Il linguaggio più comune nei grandi team di automazione consolidati; verboso ma estremamente ben supportato con framework maturi (JUnit, TestNG).</td></tr>
           <tr><td><strong>Python</strong></td><td>Test API, scripting generale, strumenti di test ad alta intensità di dati, Robot Framework, Locust</td><td>Leggibile, veloce da scrivere, enorme ecosistema di librerie (pytest, requests) — spesso il punto di ingresso più facile per i tester che provengono da un background non da sviluppatore.</td></tr>
           <tr><td><strong>JavaScript / TypeScript</strong></td><td>Automazione UI web moderna (Playwright, Cypress), script di performance k6</td><td>Adattamento naturale quando l'app sotto test è essa stessa una web app JS/TS — i tester possono leggere la codebase stessa dell'app e condividere gli strumenti con gli sviluppatori.</td></tr>
-          <tr><td><strong>C#</strong></td><td>Automazione UI e API su stack .NET (Selenium, Playwright, SpecFlow)</td><td>La scelta predefinita nei team che costruiscono con .NET; forte supporto strumenti all'interno di Visual Studio.</td></tr>
+          <tr><td><strong>C#</strong></td><td>Automazione UI e API su stack .NET (Selenium, Playwright, Reqnroll)</td><td>La scelta predefinita nei team che costruiscono con .NET; forte supporto strumenti all'interno di Visual Studio.</td></tr>
           <tr><td><strong>SQL</strong></td><td>Non un linguaggio di automazione, ma essenziale ovunque</td><td>Necessario costantemente per la validazione dei dati, la preparazione dei dati di test e la verifica di cosa sia effettivamente finito nel database dopo un test.</td></tr>
           <tr><td><strong>Bash / Shell scripting</strong></td><td>Collante CI/CD, configurazione dell'ambiente, ispezione rapida di log/file</td><td>Non usato per scrivere la logica dei test, ma compare in quasi ogni pipeline che un tester tocca.</td></tr>
         </tbody>
@@ -1271,7 +1276,7 @@ expect(response.status()).toBe(201);</code></pre>
       <ul>
         <li><strong>JMeter</strong> — maturo, guidato da GUI, enorme supporto ai protocolli; può diventare pesante in termini di risorse a volumi di carico elevati.</li>
         <li><strong>k6</strong> — scripta i test di carico in JavaScript, CLI-first, si integra bene con CI/CD ed esecuzione su cloud.</li>
-        <li><strong>Gatling</strong> — basato su Scala, noto per report dettagliati e uso efficiente delle risorse ad alta concorrenza.</li>
+        <li><strong>Gatling</strong> — i test si scrivono in Java, Kotlin, Scala, JavaScript o TypeScript; noto per report dettagliati e uso efficiente delle risorse ad alta concorrenza.</li>
         <li><strong>Locust</strong> — basato su Python, definisce il comportamento utente come codice, scala orizzontalmente su processi worker.</li>
       </ul>` },
     { h: "8.4 Strumenti di Bug Tracking, CI/CD & Collaborazione", body: `
@@ -1304,7 +1309,7 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td><strong>Copertura dei Test</strong></td><td>Quanto del codice o dei requisiti viene esercitato dai test. Un'alta copertura da sola non garantisce la qualità — non dice nulla sulla forza delle asserzioni.</td></tr>
           <tr><td><strong>Tasso di Flakiness</strong></td><td>Quota di test automatizzati che falliscono in modo intermittente senza alcuna modifica al codice — un tasso in aumento erode la fiducia nell'intera suite più velocemente di quasi ogni altra cosa.</td></tr>
           <tr><td><strong>MTTD / MTTR</strong></td><td>Tempo Medio di Rilevamento / Tempo Medio di Risoluzione di un difetto — quanto velocemente i problemi vengono trovati e risolti una volta che esistono.</td></tr>
-          <tr><td><strong>Lead Time per le Modifiche</strong> &amp; <strong>Frequenza di Deployment</strong></td><td>Due delle quattro metriche DORA; il tempo di ciclo della QA è spesso la leva più grande sul lead time.</td></tr>
+          <tr><td><strong>Lead Time per le Modifiche</strong> &amp; <strong>Frequenza di Deployment</strong></td><td>Due delle cinque metriche DORA (prima erano quattro); il tempo di ciclo della QA è spesso la leva più grande sul lead time.</td></tr>
           <tr><td><strong>Andamento del Tasso di Pass/Fail</strong></td><td>Tracciato nel tempo tra le build, non come singolo numero — un lento trend discendente nel tasso di successo spesso predice un rischio di rilascio prima che qualcuno lo dica ad alta voce.</td></tr>
         </tbody>
       </table></div>
@@ -1324,12 +1329,12 @@ expect(response.status()).toBe(201);</code></pre>
     { h: "8.8 Risorse di Carriera — Certificazioni, Comunità & Letture", body: `
       <p><strong>Certificazioni da conoscere</strong> (oltre a ISTQB CTFL trattata nel Modulo 7):</p>
       <ul>
-        <li><strong>ISTQB Advanced Level</strong> (Test Analyst, Test Manager, Technical Test Analyst) — il naturale passo successivo dopo il Foundation Level.</li>
-        <li><strong>ISTQB Agile Tester</strong> — certificazione di estensione focalizzata sul testing nei team Agile/Scrum.</li>
-        <li><strong>Certified Software Tester (CSTE)</strong> — offerta da QAI, un'alternativa al percorso ISTQB con un'ampiezza simile.</li>
+        <li><strong>ISTQB Advanced Level</strong> (Test Analyst, Technical Test Analyst, Test Management) — il naturale passo successivo dopo il Foundation Level.</li>
+        <li><strong>ISTQB Advanced Level Agile Tester (CTAL-AT)</strong> — testing nei team Agile/Scrum. Sostituisce l'estensione del livello Foundation CTFL-AT (vedi 7.10).</li>
+        <li><strong>Certified Software Quality Engineer (CSQE)</strong> — offerta da ASQ, più ampia del solo testing e rivolta a ingegneri esperti. (La vecchia CSTE è stata ritirata a febbraio 2026.)</li>
         <li>Credenziali specifiche per strumento (es. certificati Selenium/Playwright/Postman rilasciati dai vendor) — utili per dimostrare profondità pratica accanto a una certificazione di base.</li>
       </ul>
-      <p><strong>Comunità da seguire:</strong> Ministry of Testing (corsi, articoli e un'ampia comunità di professionisti), le comunità r/QualityAssurance e r/softwaretesting, gruppi di meetup locali/regionali, e talk di conferenze da fonti come TestBash e STAREAST (molti vengono pubblicati gratuitamente in seguito).</p>
+      <p><strong>Comunità da seguire:</strong> Ministry of Testing (corsi, articoli e un'ampia comunità di professionisti), le comunità r/QualityAssurance e r/softwaretesting, gruppi di meetup locali/regionali, e talk di conferenze da fonti come MoTaCon (ex TestBash) e STAREAST (alcuni vengono pubblicati gratuitamente in seguito).</p>
       <p><strong>Libri da leggere oltre a un syllabus di certificazione:</strong> <em>Lessons Learned in Software Testing</em> (Kaner, Bach, Pettichord) per il pensiero context-driven; <em>Explore It!</em> (Elisabeth Hendrickson) per un playbook pratico di test esplorativo; <em>Agile Testing</em> e <em>More Agile Testing</em> (Crispin &amp; Gregory) per il testing all'interno dei team Agile.</p>
       <p>L'abitudine con la leva più alta per rimanere affilati: tieni un registro personale continuo dei bug interessanti che trovi e di come li hai trovati — diventa sia una risorsa di preparazione ai colloqui sia uno strumento di riconoscimento dei pattern nel tempo.</p>` },
     { h: "8.9 Strumenti & Pratiche di Test di Accessibilità", body: `
@@ -1343,13 +1348,13 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td><strong>Screen reader</strong> (NVDA, JAWS, VoiceOver)</td><td>Strumento di test manuale — navigare nell'app usando solo uno screen reader fa emergere problemi che gli scanner automatizzati non colgono affatto, come un ordine di lettura illogico o elementi interattivi senza etichetta.</td></tr>
         </tbody>
       </table></div>
-      <p><strong>Gli scanner automatizzati intercettano circa il 30-40% dei problemi di accessibilità</strong> — sono eccellenti nei controlli oggettivi (rapporti di contrasto, attributi mancanti) ma non possono giudicare se un testo alternativo è effettivamente significativo o se un utente che usa solo la tastiera può completare un intero flusso di lavoro senza mouse. Un vero passaggio di test di accessibilità include sempre la navigazione manuale solo da tastiera e almeno un controllo a campione con uno screen reader.</p>` },
+      <p><strong>Gli scanner automatizzati intercettano solo una parte dei problemi di accessibilità.</strong> Quanto grande dipende dallo strumento e da come si conta: in un test di GOV.UK il migliore di dieci strumenti ha trovato il 41% delle barriere create apposta, mentre lo studio di Deque su audit reali attribuisce all'automazione il 57% dei problemi. Gli scanner sono eccellenti nei controlli oggettivi (rapporti di contrasto, attributi mancanti) ma non possono giudicare se un testo alternativo è effettivamente significativo o se un utente che usa solo la tastiera può completare un intero flusso di lavoro senza mouse. Un vero passaggio di test di accessibilità include sempre la navigazione manuale solo da tastiera e almeno un controllo a campione con uno screen reader.</p>` },
     { h: "8.10 Scala delle competenze: Junior → Mid → Senior → Lead", body: `
       <div class="table-wrap"><table>
         <thead><tr><th>Livello</th><th>Come si presenta</th><th>Obiettivo di certificazione tipico</th></tr></thead>
         <tbody>
           <tr><td><strong>Junior</strong> (0–2 anni)</td><td>Esegue test case ben definiti; scrive bug report chiari e riproducibili; impara PE/BVA; segue il piano di test; esegue l'automazione esistente.</td><td>ISTQB CTFL entro il primo anno</td></tr>
-          <tr><td><strong>Mid</strong> (2–5 anni)</td><td>Progetta test case in autonomia e sceglie le tecniche in base al rischio; individua lacune nei requisiti; segue le funzionalità dall'inizio alla fine; costruisce e mantiene l'automazione, fa debug dei test instabili, integra la CI; contribuisce ai piani di test; fa da mentore informale ai junior.</td><td>CTFL + Agile Tester o Test Automation Engineer</td></tr>
+          <tr><td><strong>Mid</strong> (2–5 anni)</td><td>Progetta test case in autonomia e sceglie le tecniche in base al rischio; individua lacune nei requisiti; segue le funzionalità dall'inizio alla fine; costruisce e mantiene l'automazione, fa debug dei test instabili, integra la CI; contribuisce ai piani di test; fa da mentore informale ai junior.</td><td>CTFL + una certificazione specialistica o Test Automation Engineering</td></tr>
           <tr><td><strong>Senior</strong> (5+ anni)</td><td>Definisce la strategia di test; è responsabile dell'analisi del rischio e dei criteri di uscita e influenza le decisioni di rilascio; progetta framework di automazione e pipeline di test CI/CD; fa da mentore formale; approfondisce almeno una specialità (prestazioni, sicurezza, mobile).</td><td>Il modulo CTAL adatto al ruolo</td></tr>
           <tr><td><strong>Lead / Head of QA</strong></td><td>Stabilisce strategia, standard e cultura della qualità dell'intera organizzazione; fa crescere altri senior; comunica lo stato della qualità alla dirigenza.</td><td>CTAL completo, livello Expert in una specialità</td></tr>
         </tbody>
@@ -1371,7 +1376,7 @@ expect(response.status()).toBe(201);</code></pre>
         <li><strong>Specializzazione:</strong> ingegneria delle prestazioni, sicurezza/AppSec, mobile, accessibilità, testing di IA/ML.</li>
       </ul>
       <p><strong>Abitudini ad alto impatto:</strong> impara a leggere codice e log; padroneggia SQL e HTTP; esercitati a spiegare il rischio di qualità a chi non è tester; contribuisci a strumenti di test open source; scrivi di testing per farti conoscere.</p>
-      <p><strong>Metriche da aggiungere all'8.6:</strong> <em>defect leakage</em> (difetti trovati dopo il rilascio rispetto a prima), <em>tasso di rifiuto</em> (bug report respinti come non validi), <em>MTTR</em> (tempo medio di riparazione) e <em>ROI dell'automazione</em> (esecuzioni × tempo risparmiato − costo di manutenzione).</p>
+      <p><strong>Metriche da aggiungere all'8.6:</strong> <em>defect leakage</em> (difetti trovati dopo il rilascio rispetto a prima), <em>tasso di rifiuto</em> (bug report respinti come non validi) e <em>ROI dell'automazione</em> (esecuzioni × tempo risparmiato − costo di manutenzione).</p>
       <p><strong>Anti-metriche da evitare:</strong> righe di codice di test, numero grezzo di test, tasso di superamento da solo, percentuale di copertura come unico criterio di uscita e qualunque cosa penalizzi i tester per aver trovato bug.</p>` }
   ]
 },
@@ -1531,7 +1536,7 @@ expect(response.status()).toBe(201);</code></pre>
         <thead><tr><th>Approccio</th><th>Come funziona</th><th>Strumenti di esempio</th></tr></thead>
         <tbody>
           <tr><td><strong>SAST</strong> (Static Application Security Testing)</td><td>Scansiona il codice sorgente senza eseguirlo, cercando pattern noti come pericolosi (es. SQL concatenato con stringhe, segreti hardcoded). Viene eseguito presto — può far parte di ogni commit.</td><td>SonarQube, Semgrep, Checkmarx</td></tr>
-          <tr><td><strong>DAST</strong> (Dynamic Application Security Testing)</td><td>Attacca un'applicazione in esecuzione dall'esterno, come farebbe un vero attaccante, senza conoscenza del codice sorgente. Intercetta problemi runtime/di configurazione che SAST non può vedere.</td><td>OWASP ZAP, Burp Suite</td></tr>
+          <tr><td><strong>DAST</strong> (Dynamic Application Security Testing)</td><td>Attacca un'applicazione in esecuzione dall'esterno, come farebbe un vero attaccante, senza conoscenza del codice sorgente. Intercetta problemi runtime/di configurazione che SAST non può vedere.</td><td>ZAP (ex OWASP ZAP), Burp Suite</td></tr>
           <tr><td><strong>IAST</strong> (Interactive Application Security Testing)</td><td>Combina entrambi — un agente strumentato all'interno di un'applicazione in esecuzione osserva traffico/esecuzione reali per trovare vulnerabilità con più contesto e meno falsi positivi rispetto al solo DAST.</td><td>Contrast Security, Seeker</td></tr>
           <tr><td><strong>SCA</strong> (Software Composition Analysis / scansione delle dipendenze)</td><td>Scansiona librerie e dipendenze di terze parti alla ricerca di CVE noti (vulnerabilità pubblicate), affrontando direttamente il rischio «Software Supply Chain Failures».</td><td>Snyk, Dependabot, OWASP Dependency-Check</td></tr>
         </tbody>
@@ -1584,7 +1589,7 @@ expect(response.status()).toBe(201);</code></pre>
         <li><strong>Cercare esposizione di dati</strong>: dati sensibili in log, risposte API o URL; TLS in transito; cifratura a riposo.</li>
         <li><strong>Cercare configurazioni errate</strong>: credenziali predefinite, pagine di errore prolisse, endpoint di amministrazione esposti, CORS troppo permissivo.</li>
       </ul>
-      <p><strong>Strumenti:</strong> OWASP ZAP, Burp Suite, nmap, sqlmap, semgrep, Trivy.</p>
+      <p><strong>Strumenti:</strong> ZAP, Burp Suite, nmap, sqlmap, semgrep, Trivy.</p>
       <p><strong>Integrazione shift-left:</strong></p>
       <ul>
         <li>Esegui SAST, DAST e SCA (scansione delle dipendenze) nella <strong>CI</strong>, non solo prima di un rilascio. Le librerie vulnerabili, come i problemi di tipo Log4Shell, vengono intercettate dallo SCA automatizzato.</li>
@@ -1613,12 +1618,12 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td><strong>Soak Testing</strong></td><td>Comportamento su una durata lunga e prolungata</td><td>Esegui un carico moderato per molte ore o giorni, osservando memory leak ed esaurimento lento delle risorse che i test brevi non riescono a far emergere.</td></tr>
         </tbody>
       </table></div>
-      <p><strong>Metriche che contano:</strong> il tempo di risposta medio è fuorviante da solo — un sistema con una media di 200ms potrebbe comunque lasciare il 5% degli utenti in attesa per 4 secondi. Per questo i risultati di performance vengono solitamente riportati come <strong>percentili</strong>: <strong>p95</strong> (il 95% delle richieste è stato più veloce di questo valore) e <strong>p99</strong> (il 99% lo è stato) rivelano l'esperienza della coda che la media da sola nasconde. Il <strong>Throughput</strong> (richieste gestite al secondo) e il tasso di errore sotto carico completano il set di metriche principali.</p>
+      <p><strong>Metriche che contano:</strong> il tempo di risposta medio è fuorviante da solo — un sistema con una media di 400 ms potrebbe comunque lasciare il 5% degli utenti in attesa per 4 secondi. Per questo i risultati di performance vengono solitamente riportati come <strong>percentili</strong>: <strong>p95</strong> (il 95% delle richieste è stato più veloce di questo valore) e <strong>p99</strong> (il 99% lo è stato) rivelano l'esperienza della coda che la media da sola nasconde. Il <strong>Throughput</strong> (richieste gestite al secondo) e il tasso di errore sotto carico completano il set di metriche principali.</p>
       <p><strong>Un flusso di lavoro base per il test di carico:</strong> definisci scenari utente realistici (non solo colpire un singolo endpoint in un ciclo) → imposta un profilo di carico target (pattern di ramp-up, concorrenza di picco, durata) → eseguilo contro un ambiente non di produzione dimensionato come la produzione → cattura il tempo di risposta p95/p99, il throughput e il tasso di errore → confronta rispetto alla soglia concordata (vedi la lezione sul test non funzionale del Modulo 3) → riporta e ri-testa dopo qualsiasi correzione.</p>` },
     { h: "11.2 Metodologia di Test UI/UX", body: `
       <p>Il test UI verifica che l'interfaccia si renda e si comporti correttamente (i pulsanti funzionano, i layout non si rompono); <strong>il test UX va oltre e chiede se l'esperienza serve davvero bene l'utente</strong> — sono domande diverse che richiedono metodi diversi.</p>
       <p>La <strong>valutazione euristica (heuristic evaluation)</strong> — valutare una UI rispetto a un insieme noto di principi di usabilità senza bisogno di utenti reali. Le 10 euristiche di usabilità di Jakob Nielsen sono il punto di partenza più usato, tra cui: visibilità dello stato del sistema, corrispondenza tra il sistema e il mondo reale, controllo e libertà dell'utente, coerenza e standard, prevenzione degli errori, e riconoscimento piuttosto che richiamo. Un tester può eseguire da solo un passaggio euristico in un pomeriggio e individuare una parte significativa dei problemi di usabilità prima ancora di reclutare un utente.</p>
-      <p>Il <strong>test di usabilità con utenti reali</strong> — sessioni basate su compiti ("trova e compra una maglietta blu di taglia media") in cui osservi, senza guidare; un <strong>think-aloud protocol</strong> (chiedere al partecipante di narrare i propri pensieri mentre procede) fa emergere confusione che la sola osservazione silenziosa non mostrerebbe. Anche solo 5 utenti in una sessione tipicamente fanno emergere la maggioranza dei problemi di usabilità principali di un design — non serve un campione enorme per ottenere un segnale reale.</p>
+      <p>Il <strong>test di usabilità con utenti reali</strong> — sessioni basate su compiti ("trova e compra una maglietta blu di taglia media") in cui osservi, senza guidare; un <strong>think-aloud protocol</strong> (chiedere al partecipante di narrare i propri pensieri mentre procede) fa emergere confusione che la sola osservazione silenziosa non mostrerebbe. Non serve un campione enorme: secondo la nota stima di Jakob Nielsen, 5 utenti trovano circa l'85% dei problemi. Studi successivi mostrano che questa quota varia molto, quindi più cicli piccoli sono più sicuri di uno solo.</p>
       <p>L'<strong>A/B testing</strong> — eseguire due varianti di un design con traffico di produzione reale diviso tra loro e confrontare una metrica target (tasso di conversione, completamento del compito, tempo sul compito). A differenza della valutazione euristica o delle sessioni di usabilità moderate, l'A/B testing misura il comportamento reale su larga scala anziché il comportamento osservato o auto-riportato in una sessione — i due approcci sono complementari, non sostituti l'uno dell'altro.</p>
       <p>Il <strong>Visual Regression Testing</strong> — confrontare automaticamente screenshot della UI prima e dopo una modifica per intercettare rotture visive non intenzionali (vedi Applitools/Percy, Modulo 8) — questa è la fetta automatizzabile del test UI; il lavoro basato sul giudizio euristico e sugli utenti reali sopra descritto non è qualcosa che l'automazione sostituisce.</p>` },
     { h: "11.3 Test di Automazione Pratico: Scrivere il Tuo Primo Test Automatizzato", body: `
@@ -1646,8 +1651,8 @@ expect(response.status()).toBe(201);</code></pre>
       <div class="table-wrap"><table>
         <thead><tr><th>Categoria</th><th>Strumenti</th><th>Note</th></tr></thead>
         <tbody>
-          <tr><td><strong>Test cloud cross-browser/dispositivo</strong></td><td>BrowserStack, Sauce Labs, LambdaTest</td><td>Esegui la stessa suite di test contro combinazioni reali di browser/sistema operativo/dispositivo nel cloud, senza mantenere un laboratorio fisico di dispositivi.</td></tr>
-          <tr><td><strong>Automazione low-code / record-and-playback</strong></td><td>Katalon Studio, TestCafe, Ghost Inspector</td><td>Abbassano la barriera d'ingresso per i team senza ingegneri di automazione dedicati — il compromesso è tipicamente una minore flessibilità rispetto ai framework code-first per la logica complessa.</td></tr>
+          <tr><td><strong>Test cloud cross-browser/dispositivo</strong></td><td>BrowserStack, Sauce Labs, TestMu AI (LambdaTest)</td><td>Esegui la stessa suite di test contro combinazioni reali di browser/sistema operativo/dispositivo nel cloud, senza mantenere un laboratorio fisico di dispositivi.</td></tr>
+          <tr><td><strong>Automazione low-code / record-and-playback</strong></td><td>Katalon Studio, TestCafe Studio, Ghost Inspector</td><td>Abbassano la barriera d'ingresso per i team senza ingegneri di automazione dedicati — il compromesso è tipicamente una minore flessibilità rispetto ai framework code-first per la logica complessa.</td></tr>
           <tr><td><strong>Diffing visivo/percettivo</strong></td><td>Applitools Eyes, Percy, Chromatic</td><td>Trattati nel Modulo 8 — vale la pena ri-menzionarli qui insieme agli altri strumenti di test UI dato che la regressione visiva fa parte di una strategia completa di test UI.</td></tr>
           <tr><td><strong>Test specifico per mobile</strong></td><td>Appium (Modulo 8), Firebase Test Lab, simulatori Xcode/Android Studio</td><td>I farm di dispositivi reali nel cloud (via BrowserStack/Sauce Labs) intercettano problemi di rendering e performance specifici del dispositivo che i simulatori possono perdere.</td></tr>
         </tbody>
@@ -1678,7 +1683,7 @@ expect(response.status()).toBe(201);</code></pre>
         <li><strong>Valutazione euristica</strong>: una revisione esperta in base alle 10 euristiche di usabilità di Nielsen.</li>
         <li><strong>Test funzionali della UI</strong>: moduli, navigazione, stati di validazione, comportamento su browser e dispositivi diversi.</li>
         <li><strong>Test di regressione visiva</strong>: strumenti di confronto su pixel o DOM (Percy, Applitools, BackstopJS) intercettano modifiche visive involontarie che le asserzioni funzionali non vedono.</li>
-        <li><strong>Accessibilità (a11y)</strong> secondo WCAG 2.1/2.2, livelli A, AA e AAA. Gli strumenti automatici come axe e Lighthouse individuano solo circa il <strong>30–40%</strong> dei problemi, quindi i controlli manuali sono obbligatori: navigazione solo da tastiera, screen reader (NVDA, VoiceOver), contrasto e ordine del focus. Strumenti nel Modulo 8.9.</li>
+        <li><strong>Accessibilità (a11y)</strong> secondo WCAG 2.1/2.2, livelli A, AA e AAA. Gli strumenti automatici come axe e Lighthouse individuano solo <strong>una parte</strong> dei problemi, quindi i controlli manuali sono obbligatori: navigazione solo da tastiera, screen reader (NVDA, VoiceOver), contrasto e ordine del focus. Strumenti nel Modulo 8.9.</li>
         <li><strong>Localizzazione / i18n</strong>: formati di data, numero e valuta, traduzioni, espansione del testo, layout da destra a sinistra (RTL).</li>
       </ul>` },
     { h: "11.7 Cosa automatizzare e la piramide dei test", body: `
@@ -1689,7 +1694,7 @@ expect(response.status()).toBe(201);</code></pre>
    Integration     ← un numero moderato
   /     |     \\
  Unit (many)       ← veloci, isolati, le fondamenta</code></pre>
-      <p>Per i microservizi, il <strong>testing honeycomb</strong> (alveare) e il <strong>testing trophy</strong> (trofeo) spostano il peso verso i test di integrazione e lontano da quelli end-to-end.</p>
+      <p>Il <strong>testing honeycomb</strong> (alveare, per i microservizi) e il <strong>testing trophy</strong> (trofeo, per i frontend JavaScript) spostano il peso verso i test di integrazione e lontano da quelli end-to-end.</p>
       <p><strong>Regole pratiche:</strong></p>
       <ul>
         <li>Tratta il codice di test come codice di produzione: controllo di versione, review, niente duplicazioni, refactoring.</li>
@@ -1720,7 +1725,7 @@ expect(response.status()).toBe(201);</code></pre>
           <tr><td>Trattato in</td><td>12.2, 12.3 e Modulo 8.5</td><td>Da 12.4 a 12.7</td></tr>
         </tbody>
       </table></div>
-      <p>ISTQB traccia la stessa linea. La certificazione Certified Tester AI Testing (<strong>CT-AI</strong>) si concentra sul testing di sistemi basati sull'IA; secondo l'annuncio ISTQB di <strong>CT-AI v2.0</strong>, i contenuti su «usare l'IA per testare» sono stati tolti dal syllabus per concentrarsi su questo. (Il percorso di certificazione è in 12.8.)</p>` },
+      <p>ISTQB traccia la stessa linea. La certificazione Certified Tester AI Testing (<strong>CT-AI</strong>) si concentra sul testing di sistemi basati sull'IA; secondo l'annuncio ISTQB di <strong>CT-AI v2.0</strong>, i contenuti su «usare l'IA per testare» sono stati tolti dal syllabus per concentrarsi su questo. Quei contenuti hanno ora una certificazione propria, <strong>CT-GenAI</strong> (Testing with Generative AI). (Il percorso di certificazione è in 12.8.)</p>` },
     { h: "12.2 Usare l'IA per testare: cosa fanno gli strumenti", body: `
       <p>Quattro capacità definiscono oggi il testing potenziato dall'IA:</p>
       <ul>
@@ -1797,7 +1802,7 @@ expect(response.status()).toBe(201);</code></pre>
         <li><strong>Valutazione del modello</strong>: eseguire e interpretare le metriche, inclusa l'equità tra gruppi.</li>
         <li><strong>Monitoraggio in produzione</strong>: rilevamento del drift e allarmi.</li>
       </ol>
-      <p>Cambia anche l'<strong>infrastruttura di test</strong>: pipeline di dati riproducibili, modelli e dataset versionati e analisi statistica dei risultati sostituiscono i gate deterministici superato/non superato. La <strong>ISO/IEC 25059</strong> estende il modello di qualità ISO/IEC 25010 (SQuaRE) con caratteristiche specifiche dell'IA, come l'adattabilità e l'idoneità funzionale per il ML, ed è una checklist utile per decidere quali qualità testare.</p>` },
+      <p>Cambia anche l'<strong>infrastruttura di test</strong>: pipeline di dati riproducibili, modelli e dataset versionati e analisi statistica dei risultati sostituiscono i gate deterministici superato/non superato. La <strong>ISO/IEC 25059</strong> estende il modello di qualità ISO/IEC 25010 (SQuaRE) con caratteristiche specifiche dell'IA, come l'adattabilità funzionale, la robustezza, la trasparenza e la controllabilità da parte dell'utente, ed è una checklist utile per decidere quali qualità testare.</p>` },
     { h: "12.7 Testare l'IA generativa e le funzioni con LLM", body: `
       <p>Quando il prodotto include una funzione con LLM (un chatbot, un assistente di ricerca, un riassuntore), le asserzioni di corrispondenza esatta smettono di funzionare, perché lo stesso prompt può produrre risposte diverse e valide. Testa invece con queste tecniche:</p>
       <ul>
@@ -1810,7 +1815,7 @@ expect(response.status()).toBe(201);</code></pre>
       </ul>
       <p><strong>Riporta tassi, non singole esecuzioni.</strong> Esegui ogni prompt più volte ed esprimi i risultati come tassi («il 92% delle risposte ha rispettato la rubrica»), con una soglia concordata in anticipo. La valutazione automatica «LLM-as-judge» permette di scalare, ma va controllata a campione da persone, perché anche il giudice può sbagliare.</p>` },
     { h: "12.8 Percorso di certificazione e punti chiave", body: `
-      <p><strong>ISTQB Certified Tester AI Testing (CT-AI)</strong> è una certificazione specialistica che richiede prima il livello Foundation (CTFL, Modulo 7). Secondo l'annuncio ISTQB sulla v2.0, copre i flussi di ML, la preparazione dei dati, la valutazione delle prestazioni con le metriche di 12.5, il testing dell'IA generativa e la ISO/IEC 25059. Gli esami sono offerti tramite i board membri di ISTQB e fornitori come BCS e AT*SQA. Prima di prenotare, verifica su istqb.org la versione vigente del syllabus e le regole d'esame.</p>
+      <p><strong>ISTQB Certified Tester AI Testing (CT-AI)</strong> è una certificazione specialistica che richiede prima il livello Foundation (CTFL, Modulo 7). Secondo l'annuncio ISTQB sulla v2.0, copre i flussi di ML, la preparazione dei dati, la valutazione delle prestazioni con le metriche di 12.5, il testing dell'IA generativa e la ISO/IEC 25059. Gli esami sono offerti tramite i board membri di ISTQB e fornitori d'esame accreditati. Prima di prenotare, verifica su istqb.org la versione vigente del syllabus e le regole d'esame.</p>
       <p><strong>Punti chiave:</strong></p>
       <ol>
         <li>«Testing dell'IA» significa due cose: usare l'IA per testare e testare l'IA. Entrambe hanno ormai pratiche consolidate e percorsi di certificazione.</li>
@@ -2061,7 +2066,7 @@ ROLLBACK;</code></pre>
         <li><strong>La richiesta è giusta, la risposta no</strong> (o 5xx) → il back end. Annota l'ora e l'ID della richiesta.</li>
         <li><strong>La risposta è giusta, lo schermo no</strong> → il front end la visualizza male.</li>
       </ol>
-      <p><strong>Vale la pena usare anche:</strong> la limitazione della velocità (Slow 3G, Offline) per gli stati di caricamento e di errore; <em>Disable cache</em> per simulare una prima visita; <em>Preserve log</em> perché un reindirizzamento non svuoti l'elenco; <em>Copy as cURL</em> per dare allo sviluppatore la richiesta esatta.</p>
+      <p><strong>Vale la pena usare anche:</strong> la limitazione della velocità (3G, Offline) per gli stati di caricamento e di errore; <em>Disable cache</em> per simulare una prima visita; <em>Preserve log</em> perché un reindirizzamento non svuoti l'elenco; <em>Copy as cURL</em> per dare allo sviluppatore la richiesta esatta.</p>
       <div class="worked-example">
         <p><strong>Prima di allegare un file HAR o un comando cURL copiato:</strong> entrambi possono contenere cookie, token e dati personali. Rimuovili oppure usa un account di test usa e getta.</p>
       </div>` },
@@ -2151,6 +2156,296 @@ SELECT id, total FROM orders WHERE id = 1001;
       <p><strong>Nota che cosa è successo:</strong> quattro brevi verifiche hanno sostituito «il totale a volte è sbagliato». La segnalazione indica il livello, la condizione e il commit probabile. Controlla anche gli altri punti che usano lo stesso parser: rimborsi, sconti, fatture.</p>
       <p><strong>Continua a esercitarti:</strong> trova i difetti nascosti nel <a href="#/practice">Laboratorio pratico</a> e documentane uno con il <a href="#/toolkit">QA Toolkit</a>.</p>` }
   ]
+},
+{
+  id: "automation-tools",
+  num: 15,
+  title: "Strumenti di automazione in pratica: Playwright, pytest, CI e k6",
+  summary: "Scegli lo strumento in base al rischio, scrivi test affidabili, eseguili in CI e scopri perché falliscono.",
+  overview: "I moduli 8, 9 e 11 spiegano quali strumenti esistono e come si costruisce una suite. Qui li usi. Scriverai un test nel browser e un test sui diritti di accesso in Playwright, parametrizzerai i controlli e ripulirai i dati con pytest, eseguirai i test a ogni pull request con GitHub Actions e trasformerai un requisito di prestazioni in una soglia di k6. L'ultima lezione mostra come trovare la causa di un test instabile.",
+  takeaway: "Vale la pena aggiungere uno strumento solo quando risponde a una domanda su un rischio. Qualunque cosa tu scelga, un test affidabile verifica il risultato che conta per l'utente, ripulisce ciò che crea e lascia prove quando fallisce.",
+  lessons: [
+    { h: "15.1 Parti dal rischio, non dallo strumento", body: `
+      <p>Un team raramente ha bisogno di tutti gli strumenti qui sotto. Chiediti che cosa potrebbe andare storto e scegli il livello più basso che può mostrarlo. I livelli bassi sono più veloci e indicano la causa con più precisione.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Rischio</th><th>Livello</th><th>Strumenti</th></tr></thead>
+        <tbody>
+          <tr><td>Un calcolo o una regola di validazione è sbagliata</td><td>Unitario</td><td>pytest (Python), Vitest (JavaScript/TypeScript)</td></tr>
+          <tr><td>Il servizio accetta dati errati o mostra quelli di altri</td><td>API</td><td>Playwright API, pytest con un client HTTP, Postman con Postman CLI</td></tr>
+          <tr><td>Due servizi interpretano diversamente il formato di un messaggio</td><td>Contratto</td><td>Pact</td></tr>
+          <tr><td>Un percorso chiave dell'utente non funziona</td><td>Browser</td><td>Playwright</td></tr>
+          <tr><td>Il servizio è troppo lento sotto carico</td><td>Carico</td><td>k6</td></tr>
+          <tr><td>«Sul mio computer funziona»</td><td>Pipeline</td><td>GitHub Actions, Docker</td></tr>
+          <tr><td>Un tipo noto di vulnerabilità o di difetto di accessibilità</td><td>Scanner</td><td>ZAP, axe, poi un controllo manuale</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Scegli un solo stack.</strong> Se il team scrive in TypeScript, Playwright copre i test nel browser e quelli API in un unico progetto. Aggiungere Python solo per pytest porta un secondo insieme di dipendenze, report e competenze. pytest è la scelta naturale dove il prodotto o il team usa già Python.</p>
+      <p><strong>Un ordine sensato:</strong></p>
+      <ol>
+        <li>Tre test nel browser, indipendenti, per il percorso più importante.</li>
+        <li>Test API per le regole e i diritti di accesso su cui si basa.</li>
+        <li>Una pipeline che li esegue a ogni pull request e conserva il report.</li>
+        <li>Solo dopo, test di carico, di contratto o altri browser, se un rischio reale lo richiede.</li>
+      </ol>
+      <p>La lezione 8.1 confronta i framework e la 11.7 spiega che cosa non automatizzare.</p>` },
+    { h: "15.2 Playwright: un test di cui fidarsi", body: `
+      <pre><code>npm init playwright@latest    # creates the project
+npx playwright test           # runs all tests
+npx playwright test --ui      # steps through a test
+npx playwright show-report    # opens the last HTML report</code></pre>
+      <p>Questo test funziona così com'è, su un'applicazione demo pubblica:</p>
+      <pre><code>import { test, expect } from '@playwright/test';
+
+test('a new task appears in the list', async ({ page }) =&gt; {
+  await page.goto('https://demo.playwright.dev/todomvc');
+  const input = page.getByPlaceholder('What needs to be done?');
+  await input.fill('Learn locators');
+  await input.press('Enter');
+  await expect(page.getByTestId('todo-title')).toHaveText('Learn locators');
+});</code></pre>
+      <ul>
+        <li><strong>Isolamento.</strong> Ogni test riceve un nuovo contesto del browser, con i propri cookie e il proprio localStorage. Questo separa i browser, non il server. Due test che modificano lo stesso account si disturbano comunque, quindi assegna a ogni test un utente o un record proprio.</li>
+        <li><strong>Locator.</strong> Cerca un elemento come farebbe una persona: prima <code>getByRole('button', { name: 'Save' })</code>, poi <code>getByLabel</code>, poi il testo visibile. Usa <code>getByTestId</code> come contratto concordato quando quel nome non esiste. Se corrispondono due pulsanti, cerca dentro la finestra di dialogo o la riga giusta.</li>
+        <li><strong>Asserzioni che aspettano.</strong> <code>await expect(locator).toHaveText(...)</code> ripete il controllo finché il testo compare o il tempo scade. <code>expect(await locator.textContent())</code> controlla una volta sola ed è una causa frequente di test instabili. Non sostituire mai l'attesa con <code>waitForTimeout</code>.</li>
+      </ul>
+      <div class="worked-example">
+      <p><strong>Errore comune:</strong> il test fa clic su «Salva» e controlla solo l'URL. L'URL è giusto, ma la pagina mostra un errore. Verifica il risultato che conta per l'utente: il record è nell'elenco e c'è ancora dopo aver ricaricato la pagina.</p>
+      </div>
+      <p><strong>Prova tu:</strong> aggiungi il completamento e l'eliminazione di un'attività. Poi inserisci un nome vuoto, solo spazi e due attività con lo stesso nome.</p>` },
+    { h: "15.3 Playwright: prove e accesso", body: `
+      <p>Un test rosso senza prove costringe a tirare a indovinare. Configura la raccolta delle prove una volta sola, in <code>playwright.config.ts</code>:</p>
+      <pre><code>import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  retries: process.env.CI ? 1 : 0,
+  reporter: [['html', { open: 'never' }]],
+  use: {
+    baseURL: process.env.BASE_URL,
+    trace: 'on-first-retry',
+    screenshot: 'only-on-failure'
+  },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } }
+  ]
+});</code></pre>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Impostazione</th><th>Perché</th></tr></thead>
+        <tbody>
+          <tr><td><code>retries</code></td><td>Un solo nuovo tentativo, e solo in CI. Un test che passa al secondo tentativo compare nel report come flaky, quindi il problema resta visibile.</td></tr>
+          <tr><td><code>trace</code></td><td>Registra passo per passo l'esecuzione ripetuta. Sul tuo computer non ci sono nuovi tentativi, quindi lì usa <code>npx playwright test --trace on</code>.</td></tr>
+          <tr><td><code>projects</code></td><td>Gli stessi test girano sui motori di Chrome, Firefox e Safari.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Come leggere un trace.</strong> Aprilo dal report oppure con <code>npx playwright show-trace trace.zip</code>:</p>
+      <ol>
+        <li>Trova il passo fallito.</li>
+        <li>Confronta la pagina prima e dopo.</li>
+        <li>Guarda le richieste e i messaggi della console vicini.</li>
+        <li>Dai un nome all'origine: il prodotto, il test, i dati o l'ambiente.</li>
+      </ol>
+      <p><strong>Un solo accesso.</strong> Compilare il modulo di accesso in ogni test è lento. Accedi una volta in un progetto di preparazione, salva la sessione con <code>storageState</code> e lascia che gli altri test partano con l'accesso già fatto. Mantieni test separati per il modulo di accesso stesso.</p>
+      <ul>
+        <li>Il file salvato contiene cookie di sessione attivi. Aggiungi la sua cartella a <code>.gitignore</code> e usa solo un account di test.</li>
+        <li>Un trace registra anche le richieste e il testo digitato, quindi ripuliscilo prima di condividerlo, come un file HAR (14.4).</li>
+        <li>I test che cambiano le impostazioni dell'account hanno bisogno di un account proprio.</li>
+      </ul>` },
+    { h: "15.4 Playwright API: contratto e diritti di accesso", body: `
+      <p>La fixture <code>request</code> invia richieste HTTP senza aprire un browser. Usala per testare l'API stessa o per preparare in fretta i dati di un test nel browser. Spesso il test API più prezioso riguarda l'accesso: l'utente B può raggiungere i dati dell'utente A? Nel modulo 6 questo rischio si chiama BOLA.</p>
+      <pre><code>import { test, expect } from '@playwright/test';
+
+const userA = { Authorization: \`Bearer \${process.env.TOKEN_A}\` };
+const userB = { Authorization: \`Bearer \${process.env.TOKEN_B}\` };
+
+test('user B cannot read a contact that belongs to user A', async ({ request }) =&gt; {
+  const created = await request.post('/api/contacts', { headers: userA, data: { name: 'Ann Lee' } });
+  expect(created.status()).toBe(201);
+  const { id } = await created.json();
+  try {
+    const own = await request.get(\`/api/contacts/\${id}\`, { headers: userA });
+    expect(await own.json()).toMatchObject({ name: 'Ann Lee' });   // it was really saved
+    const foreign = await request.get(\`/api/contacts/\${id}\`, { headers: userB });
+    expect(foreign.status()).toBe(404);                            // the code your contract defines
+  } finally {
+    await request.delete(\`/api/contacts/\${id}\`, { headers: userA });
+  }
+});</code></pre>
+      <ul>
+        <li><strong>Verifica che sia stato salvato.</strong> Lo stato 201 da solo non lo dimostra; un GET con l'ID restituito sì.</li>
+        <li><strong>Prendi i codici di stato dal contratto.</strong> Il contatto di un altro può restituire 403 o 404. Concordatene uno e verifica esattamente quello.</li>
+        <li><strong>Ripulisci in <code>finally</code>.</strong> Il contatto viene eliminato anche se un'asserzione fallisce.</li>
+        <li><strong>Tieni i token nelle variabili d'ambiente,</strong> mai nel codice o nel log.</li>
+      </ul>
+      <p>Pianifica gli altri controlli come una matrice. I codici sono un esempio; i tuoi vengono dal tuo contratto:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Azione</th><th>Proprietario</th><th>Altro utente</th><th>Senza token</th></tr></thead>
+        <tbody>
+          <tr><td>Lettura</td><td>200</td><td>404</td><td>401</td></tr>
+          <tr><td>Modifica</td><td>200</td><td>404, e i dati sono invariati</td><td>401</td></tr>
+          <tr><td>Eliminazione</td><td>204</td><td>404, e il contatto esiste ancora</td><td>401</td></tr>
+        </tbody>
+      </table></div>
+      <div class="worked-example">
+      <p><strong>Verifica che il test possa fallire.</strong> Il test qui sopra è stato eseguito su due server. Su quello corretto passa. Su una copia senza il controllo del proprietario fallisce con “Expected: 404, Received: 200”. Un test che non hai mai visto fallire dimostra poco.</p>
+      </div>` },
+    { h: "15.5 pytest: parametri e fixture", body: `
+      <pre><code>python -m venv .venv          # a separate environment; activate it next
+python -m pip install pytest
+python -m pytest              # finds and runs test_*.py
+python -m pytest -k age -x    # only matching tests, stop at the first failure
+python -m pytest --lf         # only the tests that failed last time</code></pre>
+      <p><code>parametrize</code> trasforma una tabella di valori limite (modulo 2) in test. Ogni riga ha un risultato separato nel report:</p>
+      <pre><code>import pytest
+
+def is_allowed(age):              # in a real project, import this from the application
+    return 18 &lt;= age &lt;= 65
+
+@pytest.mark.parametrize("age, allowed", [(17, False), (18, True), (65, True), (66, False)])
+def test_age_limits(age, allowed):
+    assert is_allowed(age) is allowed</code></pre>
+      <p>Una <strong>fixture</strong> prepara ciò che serve a un test. Tutto ciò che segue <code>yield</code> è pulizia:</p>
+      <pre><code>@pytest.fixture
+def contact(api):                 # api: your own client, defined in conftest.py
+    created = api.create_contact("Ann Lee")
+    yield created                 # the test runs here
+    api.delete_contact(created["id"])   # runs even when the test fails
+
+def test_contact_can_be_renamed(api, contact):
+    api.rename_contact(contact["id"], "Ann Smith")
+    assert api.get_contact(contact["id"])["name"] == "Ann Smith"</code></pre>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Ambito della fixture</th><th>Durata</th><th>Compromesso</th></tr></thead>
+        <tbody>
+          <tr><td><code>function</code> (predefinito)</td><td>Nuova per ogni test</td><td>La più sicura: nessuno stato condiviso</td></tr>
+          <tr><td><code>module</code></td><td>Una per file</td><td>Più veloce, ma i test del file possono influenzarsi</td></tr>
+          <tr><td><code>session</code></td><td>Una per esecuzione</td><td>Per risorse costose che nessun test modifica</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>Passa da solo, ma fallisce dopo un altro test?</strong> Cerca lo stato condiviso, partendo dalle fixture con ambito ampio.</li>
+        <li><strong><code>skip</code></strong> significa che il test non viene eseguito. <strong><code>xfail</code></strong> significa che deve fallire per un difetto noto. Indica un motivo e un numero di ticket.</li>
+        <li><strong><code>xfail(strict=True)</code></strong> rende rosso il test appena il difetto è corretto, così nessuno dimentica di togliere il contrassegno.</li>
+      </ul>
+      <p><strong>Prova tu:</strong> fai fallire apposta un'asserzione e dimostra che la pulizia è stata eseguita lo stesso.</p>` },
+    { h: "15.6 GitHub Actions: test a ogni pull request", body: `
+      <p>La progettazione delle pipeline è nella lezione 9.3. Questo è un piccolo workflow completo, salvato come <code>.github/workflows/tests.yml</code>. Ogni job parte su una macchina pulita, quindi tutto ciò che serve ai test deve essere un passo:</p>
+      <pre><code>name: tests
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npx playwright test
+        env:
+          BASE_URL: \${{ vars.BASE_URL }}
+      - uses: actions/upload-artifact@v7
+        if: \${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7</code></pre>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Riga</th><th>Perché</th></tr></thead>
+        <tbody>
+          <tr><td><code>npm ci</code></td><td>Installa esattamente le versioni indicate in <code>package-lock.json</code></td></tr>
+          <tr><td><code>\${{ !cancelled() }}</code></td><td>Salva il report anche dopo un fallimento, quando serve di più</td></tr>
+          <tr><td><code>permissions</code></td><td>Il token del job può solo leggere il repository</td></tr>
+          <tr><td><code>timeout-minutes</code></td><td>Un test bloccato non occupa la macchina per ore</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Dimostra che può fallire.</strong> Rompi un'asserzione su un ramo. La pull request deve diventare rossa e il report deve essere scaricabile. Se il workflow resta verde, qualcosa nasconde il codice di uscita: <code>continue-on-error</code>, <code>|| true</code> o una pipe come <code>npx playwright test | tee log.txt</code>.</p>
+      <p><strong>Sicurezza:</strong></p>
+      <ul>
+        <li>Le pull request dai fork non ricevono i tuoi segreti. Non passare a <code>pull_request_target</code> per aggirare il limite: insieme al checkout del codice del fork, esegue codice altrui con i tuoi segreti.</li>
+        <li>Non inserire mai il titolo di una pull request o il nome di un ramo direttamente in <code>run</code>. Quel testo può contenere comandi. Passalo tramite <code>env</code>.</li>
+        <li>Fissa le action di terze parti a uno SHA di commit completo, perché un tag può essere spostato su altro codice.</li>
+        <li>Chi può leggere il repository potrebbe scaricarne gli artefatti. Tieni i token fuori dai trace.</li>
+      </ul>
+      <p>I numeri di versione erano aggiornati a gennaio 2027. Controllali prima di copiare il file.</p>` },
+    { h: "15.7 k6: un requisito di prestazioni come test", body: `
+      <p>Le lezioni 11.1 e 11.5 spiegano i tipi di carico e i percentili. In k6 il requisito diventa codice e l'esecuzione passa o fallisce:</p>
+      <pre><code>import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+export const options = {
+  stages: [
+    { duration: '30s', target: 10 },   // ramp up to 10 virtual users
+    { duration: '1m', target: 10 },    // hold
+    { duration: '10s', target: 0 }     // ramp down
+  ],
+  thresholds: {
+    http_req_failed: ['rate&lt;0.01'],    // under 1% failed requests
+    http_req_duration: ['p(95)&lt;500']   // 95% of requests under 500 ms
+  }
+};
+
+export default function () {
+  const res = http.get(\`\${__ENV.BASE_URL}/api/health\`);
+  check(res, { 'status is 200': (r) =&gt; r.status === 200 });
+  sleep(1);                            // think time
+}</code></pre>
+      <pre><code>k6 run -e BASE_URL=https://test.example.com load.js</code></pre>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Termine</th><th>Significato</th></tr></thead>
+        <tbody>
+          <tr><td>Utente virtuale (VU)</td><td>Esegue la funzione più e più volte, come un visitatore molto attivo</td></tr>
+          <tr><td>Check</td><td>Valuta una risposta. Un check fallito non fa fallire l'esecuzione</td></tr>
+          <tr><td>Threshold (soglia)</td><td>Valuta l'intera esecuzione. Se viene superata, k6 termina con un codice di errore e la CI diventa rossa</td></tr>
+        </tbody>
+      </table></div>
+      <p>I limiti qui sono esempi. Ricava i tuoi da un obiettivo concordato o da una misura di riferimento.</p>
+      <ol>
+        <li>Ottieni il permesso e usa un ambiente di test. Non caricare mai un sito demo pubblico o un sistema altrui.</li>
+        <li>Esegui un solo utente virtuale per poco tempo. Così dimostri che lo script funziona e ottieni una misura di riferimento.</li>
+        <li>Aumenta il carico a gradini.</li>
+        <li>Confronta i risultati con CPU, database e rete del server.</li>
+      </ol>
+      <div class="worked-example">
+      <p><strong>Errore comune:</strong> «p95 è salito, quindi il codice è più lento». Senza le metriche del server nessuno lo sa ancora. La causa può essere il database, un altro servizio o il generatore di carico rimasto senza CPU.</p>
+      </div>
+      <p>Quando un sistema rallenta, ogni utente virtuale aspetta di più e invia meno richieste, quindi il carico cala proprio quando conta. Se il requisito è un ritmo, per esempio 100 richieste al secondo, usa l'executor <code>constant-arrival-rate</code>.</p>` },
+    { h: "15.8 Test instabili: trovare la causa", body: `
+      <p>Un test instabile (flaky) passa e fallisce senza modifiche rilevanti nel prodotto o nel test. Un nuovo tentativo dà un indizio, non una soluzione. Prima salva il trace, il commit e le impostazioni. Poi scegli un esperimento che distingua le cause possibili:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Che cosa si vede</th><th>Causa probabile</th><th>Esperimento</th></tr></thead>
+        <tbody>
+          <tr><td>Fallisce solo nell'esecuzione completa</td><td>Stato lasciato da un test precedente</td><td>Eseguilo da solo, poi insieme al test che lo precede</td></tr>
+          <tr><td>Fallisce solo in parallelo</td><td>Due test modificano lo stesso record</td><td>Esegui con <code>--workers=1</code>; se passa, separa i dati</td></tr>
+          <tr><td>Fallisce solo in CI</td><td>Macchina più lenta, altre versioni, altro fuso orario</td><td>Confronta le versioni, poi eseguilo in locale con il fuso orario della CI</td></tr>
+          <tr><td>Fallisce solo la prima volta</td><td>L'ambiente non era pronto</td><td>Aspetta un controllo di disponibilità, non una pausa fissa</td></tr>
+          <tr><td>Fallisce a caso</td><td>Un'asserzione che controlla una volta sola, o un'animazione</td><td>Ripeti con <code>--repeat-each=20</code> e leggi il trace</td></tr>
+        </tbody>
+      </table></div>
+      <div class="worked-example">
+      <p><strong>Esempio svolto.</strong> «Rinomina un contatto» fallisce in circa un'esecuzione della CI su dieci.</p>
+      <ol>
+        <li>Il trace mostra nel contatto il nome di un altro test.</li>
+        <li>Con <code>--workers=1</code> passano 20 esecuzioni su 20. La causa è quindi l'esecuzione in parallelo.</li>
+        <li>Entrambi i test accedono con lo stesso utente e modificano il primo contatto dell'elenco.</li>
+        <li>Correzione: ogni test crea il proprio contatto tramite l'API e poi lo elimina.</li>
+        <li>Con <code>--repeat-each=20</code> e quattro worker passano tutte le esecuzioni.</li>
+      </ol>
+      <p>Un timeout più lungo non avrebbe cambiato nulla.</p>
+      </div>
+      <p><strong>La quarantena è un debito.</strong> Se un test deve uscire dall'esecuzione principale, annota il responsabile, il motivo, una data di revisione e che cosa resta scoperto nel frattempo.</p>
+      <p><strong>Documentazione ufficiale:</strong> <a href="https://playwright.dev/docs/locators" target="_blank" rel="noopener">Playwright: locators</a> · <a href="https://playwright.dev/docs/trace-viewer" target="_blank" rel="noopener">Playwright: trace viewer</a> · <a href="https://docs.pytest.org/en/stable/how-to/fixtures.html" target="_blank" rel="noopener">pytest: fixtures</a> · <a href="https://docs.github.com/en/actions/reference/security/secure-use" target="_blank" rel="noopener">GitHub Actions: secure use</a> · <a href="https://grafana.com/docs/k6/latest/using-k6/thresholds/" target="_blank" rel="noopener">k6: thresholds</a>.</p>
+      <p><strong>Continua a esercitarti:</strong> trova i difetti nascosti nella pagina <a href="#/practice">Laboratorio pratico</a> e decidi quali controlli automatizzeresti e a quale livello.</p>` }
+  ]
 }
   ],
   quizzes: {
@@ -2163,7 +2458,7 @@ SELECT id, total FROM orders WHERE id = 1001;
       { q: "Nel caso di studio del Sistema di Gestione Ospedaliera, cosa sta validando principalmente il tester manuale?", options: ["Tempi di risposta del server quando si registrano insieme centinaia di pazienti", "Che l'app si compili senza errori", "Flussi reali tra registrazione, pianificazione e fatturazione", "Convenzioni di stile del codice sorgente"], correct: 2, explain: "Il caso di studio riguarda la validazione che i dati inseriti in un flusso di lavoro (es. registrazione) raggiungano correttamente le schermate a valle (fatturazione, viste del medico) — una sequenza di utilizzo reale." },
       { q: "Quale approccio di test, secondo il confronto Manuale vs. Automazione, richiede competenza di programmazione oltre alla conoscenza del testing?", options: ["Test Manuale", "Test di Automazione", "Nessuno dei due", "Entrambi allo stesso modo, senza distinzione"], correct: 1, explain: "Il Test di Automazione richiede programmazione più conoscenza del testing, mentre il test manuale necessita di conoscenza del dominio e del testing ma non di programmazione." },
       { q: "Qual è la differenza chiave tra Gravità e Priorità di un difetto?", options: ["Significano esattamente la stessa cosa", "La Gravità è l'impatto tecnico; la Priorità è l'urgenza per il business", "La Gravità è decisa dal product owner; la Priorità dal tester che ha trovato il difetto", "La Priorità vale solo per i test automatizzati; la Gravità vale solo per i test manuali"], correct: 1, explain: "Gravità e Priorità sono assi indipendenti — un bug ad alta gravità in un'area usata raramente può avere bassa priorità, mentre un bug a bassa gravità ma molto visibile può avere alta priorità." },
-      { q: "Qual è il motivo più comune per cui un bug report viene rimandato indietro al segnalatore invece di essere corretto?", options: ["Il report è troppo breve", "Mancano i passi per riprodurlo", "La gravità era impostata troppo alta", "È stato trovato da un tester junior"], correct: 1, explain: "Senza passi di riproduzione chiari ed esatti, uno sviluppatore spesso non può confermare o diagnosticare il problema, quindi il report viene rimandato indietro per maggiori dettagli prima di poter essere corretto." },
+      { q: "Qual è un motivo molto comune per cui un bug report viene rimandato indietro al segnalatore invece di essere corretto?", options: ["Il report è troppo breve", "Mancano i passi per riprodurlo", "La gravità era impostata troppo alta", "È stato trovato da un tester junior"], correct: 1, explain: "Senza passi di riproduzione chiari ed esatti, uno sviluppatore spesso non può confermare o diagnosticare il problema, quindi il report viene rimandato indietro per maggiori dettagli prima di poter essere corretto." },
       { q: "Uno sviluppatore scrive >= invece di >, e un ordine di esattamente 50,00 € ottiene per errore la spedizione gratuita. Quale termine descrive il comportamento errato visto dal cliente?", options: ["Errore","Difetto","Malfunzionamento","Causa radice"], correct: 2, explain: "Lo sbaglio umano è l'errore, l'operatore sbagliato nel codice è il difetto, e il comportamento errato osservato durante l'esecuzione è il malfunzionamento." },
       { q: "Qual è la differenza tra test di conferma e test di regressione?", options: ["Sono la stessa cosa","Il test di conferma verifica la correzione; quello di regressione che nient'altro si sia rotto","Il test di regressione si fa solo prima del rilascio; il test di conferma si fa solo dopo il rilascio","La conferma è automatizzata, la regressione manuale"], correct: 1, explain: "Entrambi sono test legati alle modifiche: la conferma riguarda la correzione specifica, la regressione tutto ciò che la circonda." },
       { q: "Perché l'integrazione big-bang è considerata rischiosa?", options: ["Richiede più tester rispetto a provare i componenti uno alla volta","È difficile capire quale componente ha causato il problema","Solo gli sviluppatori possono farla","Salta i test di sistema e passa direttamente a quelli di accettazione"], correct: 1, explain: "L'integrazione incrementale (top-down o bottom-up) aggiunge pezzi gradualmente, così un nuovo malfunzionamento indica l'ultimo pezzo aggiunto." },
@@ -2250,7 +2545,7 @@ SELECT id, total FROM orders WHERE id = 1001;
       { q: "Cosa dovresti validare dopo aver inviato una richiesta API, secondo il flusso di lavoro passo dopo passo?", options: ["Solo il codice di stato HTTP", "Solo che il server sia attivo e abbia risposto senza bloccarsi", "Codice di stato, corpo/schema della risposta e header", "Nulla — un invio riuscito è sufficiente"], correct: 2, explain: "Il flusso di lavoro richiede di validare il codice di stato, il corpo o lo schema della risposta e gli header rispetto ai risultati attesi." },
       { q: "Quale tra questi è elencato come una sfida reale del test delle API?", options: ["Troppa interfaccia grafica da cliccare", "Verificare solo l'output senza un'interfaccia grafica", "Le API non necessitano mai del sequenziamento delle chiamate", "Ci sono troppi pochi metodi HTTP tra cui scegliere"], correct: 1, explain: "Senza un'interfaccia grafica, verificare solo la risposta in output richiede competenze di validazione diverse rispetto al tipico test dell'interfaccia." },
       { q: "Quando si testa un flusso di autenticazione basato su JWT, cosa dovrebbe essere verificato riguardo alla validazione della firma?", options: ["Le firme non devono essere controllate se il token sembra ben formato", "Un token con il contenuto modificato deve essere rifiutato", "Conta solo la scadenza del token, non la sua firma", "I JWT non possono essere testati per problemi di sicurezza"], correct: 1, explain: "I claim di un JWT sono attendibili solo se la firma viene verificata — un server che si fida dei claim senza controllare la firma può essere ingannato da un token manomesso." },
-      { q: "Qual è una preoccupazione di test unica di GraphQL che non si applica allo stesso modo ai tipici endpoint REST?", options: ["GraphQL non può restituire JSON", "Le query molto annidate possono sovraccaricare il server", "GraphQL non ha alcun concetto di autenticazione o di permessi", "GraphQL supporta solo richieste GET, quindi non si può modificare nulla"], correct: 1, explain: "Poiché un client GraphQL può richiedere dati profondamente annidati o eccessivi in un'unica query, il testing deve verificare che lo schema si protegga da query che potrebbero sovraccaricare il server." },
+      { q: "Qual è una preoccupazione di test tipica di GraphQL e molto più rara negli endpoint REST?", options: ["GraphQL non può restituire JSON", "Le query molto annidate possono sovraccaricare il server", "GraphQL non ha alcun concetto di autenticazione o di permessi", "GraphQL supporta solo richieste GET, quindi non si può modificare nulla"], correct: 1, explain: "Poiché un client GraphQL può richiedere dati profondamente annidati o eccessivi in un'unica query, il testing deve verificare che lo schema si protegga da query che potrebbero sovraccaricare il server." },
       { q: "Qual è la differenza abituale tra PUT e PATCH?", options: ["PUT crea ogni volta una nuova risorsa; PATCH rimuove campi da una già esistente","PUT di solito sostituisce l'intera risorsa; PATCH cambia solo alcuni campi","Sono identici in ogni API","PATCH restituisce solo header"], correct: 1, explain: "PUT di solito sostituisce una risorsa, PATCH di solito applica un aggiornamento parziale, ma il contratto dell'API resta la fonte di verità." },
       { q: "In GET /api/users/123?include=orders&page=2, cos'è 123?", options: ["Un parametro di query","Un header","Un parametro di percorso","Il corpo della richiesta"], correct: 2, explain: "123 fa parte del percorso dell'URL: è un parametro di percorso. include e page sono parametri di query." },
       { q: "Quale stato restituisce più tipicamente un POST che crea con successo un contatto?", options: ["200 OK","201 Created","204 No Content","302 Found"], correct: 1, explain: "201 Created è la risposta abituale a una creazione riuscita. Non dare per scontato che ogni successo sia 200: il codice atteso dipende dall'operazione e dal contratto." },
@@ -2283,7 +2578,7 @@ SELECT id, total FROM orders WHERE id = 1001;
       { q: "Qual è la soglia di superamento di CTFL v4.0?", options: ["50% (20 su 40)","65% (26 su 40)","75% (30 su 40)","80% (32 su 40)"], correct: 1, explain: "La soglia è del 65%, cioè 26 risposte corrette su 40. Non ci sono penalità." },
       { q: "Quale capitolo di CTFL v4.0 ha più domande d'esame?", options: ["Capitolo 1: Fondamenti del testing","Capitolo 3: Test statico","Capitolo 4: Analisi e progettazione dei test","Capitolo 6: Strumenti di test"], correct: 2, explain: "Il capitolo 4 vale 11 domande su 40, molte delle quali di livello K3 sulle tecniche di test." },
       { q: "Nei quadranti del testing agile, dove si collocano il testing esplorativo e i test di usabilità?", options: ["Q1: orientato alla tecnologia, supporta il team","Q2: orientato al business, supporta il team","Q3: orientato al business, critica il prodotto","Q4: orientato alla tecnologia, critica il prodotto"], correct: 2, explain: "Q3 critica il prodotto dal punto di vista del business e dell'utente: esplorativo, usabilità e UAT." },
-      { q: "Quale modulo CTAL si concentra su strategia, stima, metriche e persone?", options: ["Test Analyst","Technical Test Analyst","Test Manager","Agile Tester"], correct: 2, explain: "Test Manager copre strategia, rischio, stima, metriche, persone e miglioramento dei processi." }
+      { q: "Quale modulo CTAL si concentra su strategia, stima, metriche e persone?", options: ["Test Analyst","Technical Test Analyst","Test Management","Agile Tester"], correct: 2, explain: "Test Management copre strategia, rischio, stima, metriche, persone e miglioramento dei processi." }
     ],
     "qa-toolbox": [
       { q: "Quale strumento è descritto come eseguito all'interno del browser, con una forte esperienza di debug orientata agli sviluppatori per il test web JS/TS?", options: ["Selenium WebDriver", "Cypress", "Appium", "REST Assured"], correct: 1, explain: "Cypress viene eseguito all'interno del browser stesso, il che gli dà un'esperienza di debug distintiva e altamente interattiva rispetto agli strumenti basati su WebDriver." },
@@ -2291,7 +2586,7 @@ SELECT id, total FROM orders WHERE id = 1001;
       { q: "Quale strumento di test di performance scripta i test di carico in JavaScript ed è CLI-first, pensato per una facile integrazione CI/CD?", options: ["JMeter", "k6", "Gatling", "SoapUI"], correct: 1, explain: "Gli script k6 sono scritti in JavaScript e lo strumento è progettato CLI-first, rendendolo un adattamento naturale per le pipeline CI/CD." },
       { q: "Una metrica che traccia i difetti trovati in produzione rispetto a quelli intercettati prima del rilascio si chiama...", options: ["Densità dei Difetti", "Copertura dei Test", "Tasso di Fuga", "Tasso di Flakiness"], correct: 2, explain: "Il Tasso di Fuga (difetti sfuggiti) è il segnale più netto di quanto una strategia di test stia davvero intercettando i problemi prima degli utenti." },
       { q: "Perché un tasso di flakiness in aumento in una suite di test automatizzata è un problema serio, al di là dei fallimenti stessi?", options: ["Non ha un impatto reale sul team", "Non ci si fida più della suite e si ignorano i fallimenti reali", "Significa sempre che l'applicazione stessa ha una grave falla di sicurezza", "Riguarda solo i tester manuali"], correct: 1, explain: "Una volta che una suite è nota per essere flaky, i fallimenti vengono ignorati per impostazione predefinita — inclusi quelli reali — il che distrugge silenziosamente il valore di avere l'automazione." },
-      { q: "Quale coppia rappresenta due delle quattro metriche DORA citate in questo modulo?", options: ["Densità dei Difetti e Tasso di Fuga", "Lead Time per le Modifiche e Frequenza di Deployment", "MTTD e Copertura dei Test", "Tasso di Successo e Tasso di Flakiness"], correct: 1, explain: "Lead Time per le Modifiche e Frequenza di Deployment sono due delle quattro metriche DORA; il tempo di ciclo della QA è spesso un fattore importante nel lead time." },
+      { q: "Quale coppia rappresenta due delle cinque metriche DORA citate in questo modulo?", options: ["Densità dei Difetti e Tasso di Fuga", "Lead Time per le Modifiche e Frequenza di Deployment", "MTTD e Copertura dei Test", "Tasso di Successo e Tasso di Flakiness"], correct: 1, explain: "Lead Time per le Modifiche e Frequenza di Deployment sono due delle cinque metriche DORA; il tempo di ciclo della QA è spesso un fattore importante nel lead time." },
       { q: "In un colloquio, qual è il modo più efficace per rispondere a \"descrivi un bug che hai trovato e che altri si sono persi\"?", options: ["Dai una risposta generica senza alcun dettaglio, per non sembrare presuntuoso", "Fai un esempio reale: come l'hai trovato, impatto e risoluzione", "Di' che non ricordi nessun bug specifico", "Elenca il maggior numero possibile di tipi di bug, senza approfondirne nessuno"], correct: 1, explain: "Gli intervistatori cercano specificità e un vero processo investigativo, non una storia drammatica — un esempio concreto con passi di riproduzione e impatto si distingue." },
       { q: "Qual è la differenza chiave tra verifica e validazione?", options: ["Significano esattamente la stessa cosa", "La verifica confronta con la specifica; la validazione con l'esigenza reale dell'utente", "La verifica si fa sempre a mano; la validazione è sempre svolta da test automatizzati", "La validazione vale solo per i test di prestazioni; la verifica copre tutto il resto"], correct: 1, explain: "La verifica controlla \"stiamo costruendo il prodotto correttamente?\" rispetto alla specifica; la validazione controlla \"stiamo costruendo il prodotto giusto?\" rispetto all'esigenza reale dell'utente." },
       { q: "Quale linguaggio è descritto come un adattamento naturale per automatizzare una web app quando il frontend di quell'app è scritto in esso, permettendo ai tester di condividere gli strumenti con gli sviluppatori?", options: ["Java", "SQL", "JavaScript / TypeScript", "Bash"], correct: 2, explain: "JavaScript/TypeScript è un adattamento naturale per testare app web JS/TS — i tester possono leggere la codebase stessa dell'app e riutilizzare gli stessi strumenti del team di sviluppo." },
@@ -2299,7 +2594,7 @@ SELECT id, total FROM orders WHERE id = 1001;
       { q: "Quale problema risolve l'automazione di test self-healing?", options: ["Scrive suite complete a partire dai requisiti senza intervento umano", "Aggiorna i localizzatori quando cambia il markup", "Trova e corregge i bug nel codice dell'applicazione in prova", "Sostituisce la necessità di un team QA"], correct: 1, explain: "L'automazione self-healing (es. Testim, Healenium) regola i localizzatori degli elementi quando il DOM cambia, così piccole modifiche al markup non rompono ogni test che tocca quell'elemento." },
       { q: "Perché le asserzioni di corrispondenza esatta tipicamente smettono di funzionare quando si testa una funzionalità basata su LLM?", options: ["Gli LLM non producono mai output testuale", "Lo stesso input può produrre output validi diversi", "Le asserzioni esatte sono troppo lente per i testi lunghi generati", "Gli LLM non si possono testare, perché nessuno conosce il codice del modello"], correct: 1, explain: "Poiché l'output dell'LLM varia tra le esecuzioni anche per lo stesso input, il testing passa dalle asserzioni di corrispondenza esatta a una valutazione basata su rubrica di quanto l'output sia sufficientemente buono, non identico a una stringa fissa." },
       { q: "Cosa dovrebbe fare un tester prima di considerare finito un test generato dall'IA?", options: ["Nulla: un test che viene eseguito e passa ha già dimostrato di essere corretto", "Far confermare a una persona che verifichi la cosa giusta", "Eliminarlo e riscrivere ogni volta a mano lo stesso test da zero", "Controllare solo che usi il modello IA più recente"], correct: 1, explain: "I test generati dall'IA sono una prima bozza utile, ma solo un umano può giudicare se il test sta effettivamente controllando il comportamento che conta per il business." },
-      { q: "Quale quota di problemi di accessibilità intercettano tipicamente da soli gli scanner automatizzati (come axe o Lighthouse)?", options: ["100%: una pagina senza avvisi dello scanner soddisfa ogni requisito di accessibilità", "Circa il 30-40%, quindi i test manuali servono ancora", "0% — gli strumenti automatizzati non possono controllare affatto l'accessibilità", "Esattamente il 50%, secondo lo standard WCAG"], correct: 1, explain: "Gli scanner automatizzati sono eccellenti nei controlli oggettivi come i rapporti di contrasto, ma intercettano solo circa il 30-40% dei problemi — il test manuale con tastiera e screen reader è ancora necessario per una copertura completa." },
+      { q: "Quale quota di problemi di accessibilità intercettano tipicamente da soli gli scanner automatizzati (come axe o Lighthouse)?", options: ["100%: una pagina senza avvisi dello scanner soddisfa ogni requisito di accessibilità", "Solo una parte, quindi i test manuali servono ancora", "0% — gli strumenti automatizzati non possono controllare affatto l'accessibilità", "Esattamente il 50%, secondo lo standard WCAG"], correct: 1, explain: "Gli scanner automatizzati sono eccellenti nei controlli oggettivi come i rapporti di contrasto, ma intercettano solo una parte dei problemi. Le stime pubblicate variano secondo lo strumento e il modo di contare. Il test manuale con tastiera e screen reader è ancora necessario per una copertura completa." },
       { q: "Nel WCAG, cosa rappresentano le lettere POUR?", options: ["Priority, Objective, Usability, Reliability", "Perceivable, Operable, Understandable, Robust (Percepibile, Utilizzabile, Comprensibile, Robusto)", "Performance, Operations, Usage, Reporting", "Public, Open, Universal, Reviewed"], correct: 1, explain: "Il WCAG organizza i requisiti di accessibilità attorno a quattro principi: il contenuto deve essere Percepibile, Utilizzabile, Comprensibile e Robusto." },
       { q: "Quale comportamento distingue meglio un QA engineer di livello mid da un junior?", options: ["Esegue test case predefiniti","Progetta test case in autonomia e sceglie le tecniche in base al rischio","Definisce la strategia di qualità e il processo di test di tutta l'organizzazione","Esegue solo l'automazione esistente"], correct: 1, explain: "I junior eseguono casi ben definiti; i mid progettano in autonomia e seguono le funzionalità; i senior definiscono la strategia." },
       { q: "Cosa misura il «defect leakage»?", options: ["I bug trovati dagli sviluppatori","I difetti che sfuggono in produzione","Il numero di segnalazioni di bug duplicate in uno sprint","Il tempo che il team dedica a scrivere il codice dei test"], correct: 1, explain: "Un leakage alto significa che il testing lascia passare difetti che poi trovano gli utenti." },
@@ -2343,18 +2638,18 @@ SELECT id, total FROM orders WHERE id = 1001;
     "performance-ux-automation": [
       { q: "Qual è la differenza chiave tra Load Testing e Stress Testing?", options: ["Sono tecniche identiche con nomi diversi", "Il Load Testing usa il traffico atteso; lo Stress Testing lo supera", "Lo Stress Testing vale solo per le app mobili; il Load Testing solo per i server web", "Il Load Testing gira sempre in produzione; lo Stress Testing solo sui computer degli sviluppatori"], correct: 1, explain: "Il Load Testing convalida il comportamento a un traffico atteso e realistico; lo Stress Testing spinge deliberatamente oltre quel livello per trovare il punto di rottura del sistema e come si degrada." },
       { q: "Cosa intercetta specificamente il Soak Testing che un test di carico breve tipicamente non riesce a rilevare?", options: ["Refusi nella UI", "Memory leak che emergono solo dopo ore di carico", "Testo con un contrasto troppo basso per gli utenti ipovedenti", "SQL injection nei moduli che solo gli utenti registrati possono aprire"], correct: 1, explain: "Il Soak Testing esegue un carico moderato per molte ore o giorni, facendo emergere memory leak ed esaurimento graduale delle risorse che un test breve semplicemente non gira abbastanza a lungo da rivelare." },
-      { q: "Perché il tempo di risposta medio è potenzialmente fuorviante come metrica di performance da solo?", options: ["Le medie non sono mai utili in nessun contesto", "Nasconde gli utenti che attendono molto di più", "Il tempo di risposta non può essere misurato con precisione", "La media è rilevante solo per lo stress testing, non per il load testing"], correct: 1, explain: "Un sistema con una media di 200ms potrebbe comunque lasciare il 5% degli utenti in attesa per diversi secondi — i percentili p95/p99 rivelano quell'esperienza di coda che la media da sola nasconde." },
+      { q: "Perché il tempo di risposta medio è potenzialmente fuorviante come metrica di performance da solo?", options: ["Le medie non sono mai utili in nessun contesto", "Nasconde gli utenti che attendono molto di più", "Il tempo di risposta non può essere misurato con precisione", "La media è rilevante solo per lo stress testing, non per il load testing"], correct: 1, explain: "Un sistema con una media di 400 ms potrebbe comunque lasciare il 5% degli utenti in attesa per diversi secondi — i percentili p95/p99 rivelano quell'esperienza di coda che la media da sola nasconde." },
       { q: "Cos'è un 'think-aloud protocol' nel test di usabilità?", options: ["Una regola che impedisce al tester di parlare durante una sessione", "Il partecipante dice ad alta voce ciò che pensa durante il compito", "Un elenco scriptato di domande lette letteralmente all'utente", "Uno strumento automatizzato che legge ad alta voce il testo della UI per il test di accessibilità"], correct: 1, explain: "Un think-aloud protocol fa verbalizzare al partecipante i propri pensieri mentre lavora su un compito, rivelando confusione o esitazione che la sola osservazione delle sue azioni non mostrerebbe." },
       { q: "In cosa l'A/B testing differisce dalla valutazione euristica come metodo UX?", options: ["Sono la stessa cosa", "Misura il comportamento di utenti reali, non l'opinione di esperti", "La valutazione euristica richiede più utenti dell'A/B testing", "L'A/B testing sostituisce ogni altro metodo UX, quindi la valutazione degli esperti non serve"], correct: 1, explain: "L'A/B testing confronta il comportamento reale degli utenti su larga scala tra due varianti; la valutazione euristica è una revisione esperta rispetto a principi di usabilità noti — i due approcci sono complementari, non sostituti." },
       { q: "Perché un'attesa fissa hardcoded (es. wait(2000)) è considerata una cattiva pratica nell'automazione dei test?", options: ["Fa sempre passare i test indipendentemente dallo stato dell'app", "È troppo breve e instabile, oppure troppo lunga e lenta", "Le attese fisse sono illegali nella maggior parte dei framework di automazione", "Influisce solo sui test di performance, non su quelli funzionali"], correct: 1, explain: "Un'attesa fissa è un'ipotesi — troppo breve e il test rimane instabile, troppo lunga e rallenta inutilmente l'intera suite; l'auto-waiting (integrato in Playwright/Cypress) attende esattamente il tempo necessario." },
       { q: "Perché un locatore legato a un attributo data-testid è generalmente più affidabile di uno legato a una classe di stile CSS?", options: ["Gli attributi data-testid vengono eseguiti più velocemente dei selettori CSS", "La classe di stile può cambiare in un redesign; il test-id resta", "Nessun framework moderno di automazione dei test supporta i selettori CSS", "Non c'è alcuna vera differenza tra i due approcci"], correct: 1, explain: "Una classe CSS legata allo stile è probabile che cambi quando un designer ristila la pagina, rompendo il test; un attributo data-testid dedicato serve solo per il testing e rimane stabile attraverso i redesign visivi." },
       { q: "Perché l'indipendenza dei test (non dipendere dall'esecuzione o dall'ordine di un altro test) è importante in una suite automatizzata?", options: ["Non importa finché tutti i test alla fine passano", "I fallimenti che dipendono dall'ordine sono difficili da diagnosticare", "I test indipendenti sono sempre più lenti di quelli che condividono lo stato", "È una preoccupazione solo per il test manuale, non per l'automazione"], correct: 1, explain: "Un test che dipende silenziosamente dallo stato residuo di un altro test può passare in isolamento ma fallire quando eseguito come parte della suite completa (o in un ordine diverso) — un bug notoriamente difficile da rintracciare." },
-      { q: "Che tipo di strumenti forniscono BrowserStack o Sauce Labs?", options: ["Generazione di casi di test basata su IA", "Browser e dispositivi reali nel cloud", "Analisi statica del codice per vulnerabilità di sicurezza", "Bug tracking e gestione dei difetti"], correct: 1, explain: "BrowserStack, Sauce Labs e LambdaTest forniscono accesso cloud a combinazioni reali di browser/sistema operativo/dispositivo, evitando il costo e la manutenzione di un laboratorio fisico di dispositivi." },
+      { q: "Che tipo di strumenti forniscono BrowserStack o Sauce Labs?", options: ["Generazione di casi di test basata su IA", "Browser e dispositivi reali nel cloud", "Analisi statica del codice per vulnerabilità di sicurezza", "Bug tracking e gestione dei difetti"], correct: 1, explain: "BrowserStack, Sauce Labs e TestMu AI (LambdaTest) forniscono accesso cloud a combinazioni reali di browser/sistema operativo/dispositivo, evitando il costo e la manutenzione di un laboratorio fisico di dispositivi." },
       { q: "Qual è il compromesso tipicamente associato agli strumenti di automazione low-code/record-and-playback come Katalon Studio?", options: ["Non possono essere usati da nessun team, mai", "Sono più facili per iniziare, ma meno flessibili con logiche complesse", "Sono sempre più costosi da acquistare e da usare di qualsiasi framework code-first", "Funzionano solo per il test delle API, mai per il test UI"], correct: 1, explain: "Gli strumenti low-code rendono l'automazione accessibile ai team senza competenze di programmazione approfondite, ma quell'accessibilità di solito si scambia con la flessibilità che un framework code-first offre per la logica di test complessa." },
       { q: "Cosa significa 'continuous testing', e come si collega all'architettura della pipeline del Modulo 9?", options: ["L'intera suite manuale viene ripetuta a mano dall'inizio alla fine una volta a trimestre", "I test automatizzati girano in tutta la pipeline per un feedback rapido", "Un sinonimo di exploratory testing", "Un test che non ha mai un criterio di pass/fail definito"], correct: 1, explain: "Il Continuous Testing integra test automatizzati lungo tutta la pipeline CI/CD così che ogni modifica riceva un feedback rapido — gli strumenti di questo modulo offrono valore solo quando sono effettivamente collegati a una pipeline che li esegue continuamente." },
       { q: "Perché i tempi di risposta P95/P99 contano più della media?", options: ["Sono più facili da calcolare e richiedono molte meno misurazioni di una media","La media nasconde le richieste lente che alcuni utenti subiscono","Le medie non sono ammesse negli SLA","I percentili misurano il throughput"], correct: 1, explain: "Una buona media può nascondere che il 5% degli utenti aspetta diversi secondi. I percentili fanno emergere quella coda." },
       { q: "Quale tipo di test di prestazioni cerca perdite di memoria e degrado durante ore di carico prolungato?", options: ["Picco","Stress","Durata (soak)","Smoke"], correct: 2, explain: "I test di durata mantengono un carico realistico a lungo per rivelare perdite e degrado graduale." },
-      { q: "All'incirca, quale quota di problemi di accessibilità individuano strumenti automatici come axe o Lighthouse?", options: ["Quasi il 100%","Circa il 30–40%","Circa l'80%","Nessuna"], correct: 1, explain: "Gli strumenti automatici ne individuano solo una parte; navigazione da tastiera, screen reader e controlli di contrasto e focus vanno fatti a mano." },
+      { q: "All'incirca, quale quota di problemi di accessibilità individuano strumenti automatici come axe o Lighthouse?", options: ["Quasi il 100%","Circa il 20–60%","Circa l'80%","Nessuna"], correct: 1, explain: "Gli strumenti automatici ne individuano solo una parte: nei test pubblicati, dal 17% dello strumento più debole al 57% dei problemi negli audit reali; navigazione da tastiera, screen reader e controlli di contrasto e focus vanno fatti a mano." },
       { q: "Un test di UI fallisce a caso circa 1 volta su 10. Qual è l'azione immediata consigliata?", options: ["Eliminare l'intera suite","Mettere in quarantena il test instabile, poi indagare","Aggiungere tentativi finché passa sempre, poi chiudere il task come risolto","Ignorare d'ora in poi le build rosse, perché non dimostrano nulla"], correct: 1, explain: "I test instabili insegnano a ignorare i fallimenti. Mettili subito in quarantena, poi correggi la causa radice." },
       { q: "Quale è un cattivo candidato all'automazione?", options: ["Smoke test a ogni build","Controlli di regressione del login","Un'esplorazione una tantum di una nuova funzione","Una matrice cross-browser di controlli stabili eseguita ogni notte"], correct: 2, explain: "L'esplorazione una tantum, la UI volatile e i giudizi di usabilità non ripagano il costo dell'automazione." }
     ],
@@ -2409,19 +2704,37 @@ SELECT id, total FROM orders WHERE id = 1001;
       { q: "Quale di questi rischi è tipico dei dispositivi mobili?", options: ["Uno sconto calcolato male", "Una chiamata durante l'invio di un pagamento", "Un refuso in un messaggio di errore", "Un'email duplicata nel database"], correct: 1, explain: "Le interruzioni fanno parte del normale uso di un telefono, e l'app deve superarle senza perdere né ripetere l'azione." },
       { q: "Nell'esempio svolto, perché i log non mostravano errori?", options: ["La registrazione era disattivata", "Il log era in un altro fuso orario", "La richiesta non è mai arrivata al server", "Il valore errato è stato trattato come valido"], correct: 3, explain: "Il servizio ha tolto la virgola ed è andato avanti. Proprio per questi errori silenziosi si controllano i dati oltre ai log." },
       { q: "Rivedi una pull request da tester. Quale domanda è più adatta al ruolo?", options: ["Su che cosa può influire la modifica, ed è testato?", "Le variabili hanno i nomi che avrei scelto io?", "L'autore poteva scriverla più in fretta?", "Ha più righe aggiunte che rimosse?"], correct: 0, explain: "Un tester porta il punto di vista del rischio: che cosa è coinvolto, quali casi negativi e limite sono coperti e che cosa non è menzionato." }
-    ]
+    ],
+    "automation-tools": [
+      { q: "Una regola di validazione dell'età è sbagliata. Quale controllo lo scopre prima e indica la causa con più precisione?", options: ["Un test unitario della regola", "Un test nel browser dell'intero modulo", "Un test di carico della pagina di registrazione", "Un test di contratto tra due servizi"], correct: 0, explain: "Il livello più basso che può mostrare il difetto è il più veloce e il più preciso." },
+      { q: "Ogni test Playwright ha il proprio contesto del browser. Perché i test in parallelo possono disturbarsi lo stesso?", options: ["Dopo dieci test i contesti condividono i cookie", "I locator sono tenuti in un unico elenco globale", "Possono modificare lo stesso record sul server", "Il primo test blocca il file di trace"], correct: 2, explain: "Un contesto separa i cookie e la memoria del browser. I dati sul server restano condivisi." },
+      { q: "Quale riga aspetta finché compare il testo?", options: ["expect(await title.textContent()).toBe('Done')", "await expect(title).toHaveText('Done')", "await page.waitForTimeout(3000)", "expect(title).toBeDefined()"], correct: 1, explain: "Le asserzioni su un locator ripetono il controllo finché passa o il tempo scade. La prima riga controlla una volta sola." },
+      { q: "Due pulsanti «Salva» corrispondono al tuo locator. Qual è la soluzione migliore?", options: ["Prendere sempre il primo risultato con first()", "Aggiungere una pausa prima del clic", "Usare la classe CSS che imposta il colore del pulsante", "Cercare dentro la finestra o la riga giusta"], correct: 3, explain: "Restringere la ricerca dice quale pulsante intendi. Il primo risultato può cambiare con il prossimo restyling." },
+      { q: "La configurazione registra un trace solo al primo nuovo tentativo, e in locale non ce ne sono. Come ottieni un trace locale?", options: ["Eseguire il test con --trace on", "Eliminare il file di configurazione", "Eseguire il test in un altro browser", "Aspettare che il test fallisca in CI"], correct: 0, explain: "L'opzione da riga di comando prevale sulla configurazione per quell'esecuzione." },
+      { q: "Perché il file storageState salvato deve restare fuori da Git?", options: ["È troppo grande per un repository", "Git non può memorizzare file JSON", "Cambia l'ordine dei test", "Contiene cookie di sessione attivi"], correct: 3, explain: "Chiunque abbia il file può usare la sessione, e la cronologia di Git lo conserva anche dopo l'eliminazione." },
+      { q: "POST /contacts restituisce 201. Che cosa dimostra che il contatto è stato davvero salvato?", options: ["Un secondo POST con gli stessi dati", "Un GET con l'ID restituito che mostra i dati", "Un tempo di risposta sotto i 500 ms", "L'intestazione Location nella risposta"], correct: 1, explain: "Solo rileggere il record mostra che esiste e ha i valori giusti." },
+      { q: "L'utente B richiede il contatto dell'utente A e riceve 200 con i dati. Che cos'è?", options: ["Corretto, perché entrambi hanno effettuato l'accesso", "Un test instabile da ripetere", "Manca il controllo su chi possiede il record", "Un tipo di contenuto errato nella risposta"], correct: 2, explain: "Aver effettuato l'accesso non autorizza a leggere ogni record. È un'autorizzazione difettosa a livello di oggetto." },
+      { q: "Quando viene eseguito il codice dopo yield in una fixture di pytest?", options: ["Solo quando il test passa", "Dopo il test, anche se è fallito", "Prima che il test inizi", "Solo con ambito session"], correct: 1, explain: "Per questo la pulizia va lì e non alla fine del test." },
+      { q: "Un test passa da solo ma fallisce dopo un altro. Che cosa controlli per prima cosa in pytest?", options: ["Le fixture con ambito ampio", "La versione di Python installata", "La lunghezza del nome del test", "Il numero di righe parametrizzate"], correct: 0, explain: "Una fixture con ambito module o session è condivisa, quindi un test può lasciare modifiche al successivo." },
+      { q: "Che cosa fa xfail(strict=True) quando il difetto è stato corretto?", options: ["Toglie il contrassegno dal file", "Da quel momento salta il test", "Termina in anticipo l'esecuzione", "Fa diventare rosso il test"], correct: 3, explain: "Un successo inatteso conta come fallimento e ricorda al team di togliere il contrassegno." },
+      { q: "Perché il passo che carica il report ha la condizione ${{ !cancelled() }}?", options: ["Perché venga eseguito prima dei test", "Perché solo l'autore veda il report", "Per salvare il report anche dopo un fallimento", "Perché il caricamento duri meno"], correct: 2, explain: "Per impostazione predefinita un passo viene saltato dopo un fallimento, proprio quando il report serve." },
+      { q: "Un test è fallito, ma il workflow è verde. Qual è una causa probabile?", options: ["Il codice di uscita è nascosto, per esempio da || true", "Il job è partito su una macchina pulita", "Il report viene conservato solo sette giorni", "Il token del job è in sola lettura"], correct: 0, explain: "La CI giudica un passo dal codice di uscita. Tutto ciò che lo sostituisce con 0 nasconde il fallimento." },
+      { q: "Un check di k6 fallisce per ogni risposta, ma k6 termina con codice 0. Perché?", options: ["I check vengono valutati solo nella versione cloud", "Solo una threshold superata fa fallire l'esecuzione", "k6 termina sempre con codice 0", "Dopo un minuto gli utenti virtuali smettono di controllare"], correct: 1, explain: "Un check viene solo registrato. Aggiungi una threshold, per esempio sulla metrica checks, perché conti." },
+      { q: "In un test di carico p95 è raddoppiato. Che cosa sai finora?", options: ["Il codice dell'applicazione è più lento", "Il database ha bisogno di un nuovo indice", "Le risposte più lente sono peggiorate, causa ignota", "Il test ha usato troppo pochi utenti virtuali"], correct: 2, explain: "Un percentile descrive il sintomo. Per la causa servono le metriche del server e un controllo del generatore di carico." },
+      { q: "Un test fallisce solo quando la suite gira in parallelo. Qual è il passo successivo migliore?", options: ["Portare il timeout a 60 secondi", "Consentire tre nuovi tentativi in CI", "Eliminare il test dalla suite", "Cercare dati condivisi da due test"], correct: 3, explain: "Il fallimento dipende dall'esecuzione in parallelo, quindi i dati condivisi sono il primo sospetto." }
+  ]
   },
   glossary: [
 {term:"Acceptance Testing",cat:"Functional",def:"Test formale condotto per determinare se un sistema soddisfa o meno i suoi criteri di accettazione e per permettere al cliente di decidere se accettare il sistema. Viene solitamente eseguito dal cliente."},
-{term:"Accessibility Testing",cat:"Specialized",def:"Tipo di test che determina l'usabilità di un prodotto per persone con disabilità (sordità, cecità, disabilità mentali, ecc). Il processo di valutazione è condotto da persone con disabilità."},
+{term:"Accessibility Testing",cat:"Specialized",def:"Verifica che le persone con disabilità (per esempio visive, uditive, motorie o cognitive) possano usare il prodotto. I tester combinano scanner automatici con prove da tastiera e screen reader e, idealmente, sessioni con utenti con disabilità."},
 {term:"Active Testing",cat:"General",def:"Tipo di test che consiste nell'introdurre dati di test e analizzare i risultati dell'esecuzione. È solitamente condotto dal team di test."},
 {term:"Agile Testing",cat:"General",def:"Pratica di software testing che segue i principi del manifesto agile, enfatizzando il test dal punto di vista dei clienti che useranno il sistema. Viene solitamente eseguito dai team QA."},
 {term:"Age Testing",cat:"Specialized",def:"Tipo di test che valuta la capacità di un sistema di funzionare in futuro. Il processo di valutazione è condotto dai team di test."},
 {term:"Ad-hoc Testing",cat:"Functional",def:"Test eseguito senza pianificazione e documentazione — il tester cerca di 'rompere' il sistema provando casualmente le funzionalità del sistema. Viene eseguito dal team di test.",aliases:["Ad Hoc Testing"]},
 {term:"Alpha Testing",cat:"Functional",def:"Un tipo di software testing condotto presso la sede dello sviluppatore per identificare bug, problemi di usabilità e lacune funzionali prima di rilasciare il prodotto per il beta testing. Coinvolge tester interni, come sviluppatori e team QA, e talvolta utenti finali selezionati in un ambiente controllato."},
 {term:"Assertion Testing",cat:"General",def:"Tipo di test che consiste nel verificare se le condizioni confermano i requisiti del prodotto. Viene eseguito dal team di test."},
-{term:"API Testing",cat:"Functional",def:"Tecnica di test simile allo Unit Testing in quanto mira al livello del codice. L'API Testing differisce dallo Unit Testing in quanto è tipicamente un compito della QA e non dello sviluppatore."},
-{term:"All-pairs Testing",cat:"Specialized",def:"Metodo di test combinatorio che testa tutte le possibili combinazioni discrete di parametri di input. Viene eseguito dai team di test."},
+{term:"API Testing",cat:"Functional",def:"Test che richiama direttamente l'interfaccia di programmazione dell'applicazione, senza passare dalla UI, e controlla risposte, codici di stato, errori, permessi e dati. Lo eseguono tester e sviluppatori, spesso in modo automatizzato."},
+{term:"All-pairs Testing",cat:"Specialized",def:"Metodo combinatorio che copre almeno una volta ogni coppia di valori dei parametri. Richiede molti meno test di tutte le combinazioni. È detto anche pairwise testing."},
 {term:"Automated Testing",cat:"General",def:"Tecnica di test che usa strumenti di test di automazione per controllare la configurazione dell'ambiente, l'esecuzione dei test e il reporting dei risultati. Viene eseguita da un computer ed è usata all'interno dei team di test."},
 {term:"Basis Path Testing",cat:"Structural",def:"Un meccanismo di test che deriva una misura di complessità logica di un progetto procedurale e la usa come guida per definire un insieme di base di percorsi di esecuzione. È usato dai team di test quando definiscono i casi di test."},
 {term:"Backward Compatibility Testing",cat:"Specialized",def:"Metodo di test che verifica il comportamento del software sviluppato con versioni più vecchie dell'ambiente di test. Viene eseguito dal team di test."},
@@ -2437,33 +2750,33 @@ SELECT id, total FROM orders WHERE id = 1001;
 {term:"Code-driven Testing",cat:"Structural",def:"Tecnica di test che usa framework di test (come xUnit) che permettono l'esecuzione di unit test per determinare se varie sezioni del codice si comportano come previsto in varie circostanze. Viene eseguita dai team di sviluppo."},
 {term:"Compatibility Testing",cat:"Specialized",def:"Tecnica di test che valida quanto bene un software si comporti in un particolare ambiente hardware/software/sistema operativo/rete. Viene eseguita dai team di test."},
 {term:"Comparison Testing",cat:"General",def:"Tecnica di test che confronta i punti di forza e di debolezza del prodotto con versioni precedenti o altri prodotti simili. Può essere eseguita da tester, sviluppatori, product manager o product owner."},
-{term:"Component Testing",cat:"Functional",def:"Tecnica di test simile allo unit testing ma con un livello di integrazione più alto — il test viene eseguito nel contesto dell'applicazione invece che direttamente su un metodo specifico. Può essere eseguita dai team di test o di sviluppo."},
+{term:"Component Testing",cat:"Functional",def:"Test di un singolo componente isolato. Per ISTQB è sinonimo di unit testing; alcuni team usano il nome per parti più grandi, come un widget dell'interfaccia o un servizio con le dipendenze sostituite."},
 {term:"Configuration Testing",cat:"Non-Functional",def:"Tecnica di test che determina la configurazione minima e ottimale di hardware e software, e l'effetto dell'aggiunta o modifica di risorse come memoria, dischi e CPU. Solitamente eseguita dagli ingegneri di Performance Testing."},
 {term:"Condition Coverage Testing",cat:"Structural",def:"Tipo di software testing in cui ogni condizione viene eseguita rendendola vera e falsa, in ciascuno dei modi, almeno una volta. È tipicamente svolto dai team di Automation Testing."},
 {term:"Compliance Testing",cat:"Specialized",def:"Tipo di test che verifica se il sistema è stato sviluppato in conformità con standard, procedure e linee guida. Viene solitamente eseguito da aziende esterne che offrono un marchio 'Certified Compliant'."},
 {term:"Concurrency Testing",cat:"Non-Functional",def:"Test multi-utente orientato a determinare gli effetti dell'accesso allo stesso codice applicativo, modulo o record del database. Viene solitamente eseguito dagli ingegneri delle prestazioni."},
 {term:"Conformance Testing",cat:"Specialized",def:"Il processo di test che un'implementazione sia conforme alla specifica su cui si basa. Viene solitamente eseguito dai team di test."},
-{term:"Context Driven Testing",cat:"General",def:"Una tecnica di Agile Testing che promuove la valutazione continua e creativa delle opportunità di test alla luce delle potenziali informazioni rivelate e del valore di tali informazioni per l'organizzazione in un momento specifico. Viene solitamente eseguita dai team di Agile testing."},
+{term:"Context Driven Testing",cat:"General",def:"Un approccio al testing, non una tecnica: non esistono best practice universali, e il valore di ognuna dipende dal progetto, dalle persone e dagli obiettivi. I tester scelgono i metodi in base alla situazione."},
 {term:"Conversion Testing",cat:"General",def:"Test di programmi o procedure usati per convertire dati da sistemi esistenti per l'uso in sistemi sostitutivi. Viene solitamente eseguito dai team QA."},
-{term:"Decision Coverage Testing",cat:"Structural",def:"Tipo di software testing in cui ogni condizione/decisione viene eseguita impostandola su vero/falso. È tipicamente svolto dai team di automation testing."},
+{term:"Decision Coverage Testing",cat:"Structural",def:"Test in cui ogni decisione del codice produce almeno una volta ciascuno dei suoi esiti, vero e falso. Di solito lo eseguono gli sviluppatori con uno strumento di copertura."},
 {term:"Decision Table Testing",cat:"General",def:"Una tecnica strutturata di progettazione dei test che mappa combinazioni di input (cause) ai loro output attesi (effetti) in una tabella causa-effetto. Passi: elencare gli input in righe, enumerare le combinazioni di regole in colonne, compilare le combinazioni, e registrare l'output atteso per ciascuna combinazione. Esempio: un pulsante 'Invia' che si attiva solo quando tutti i campi del modulo sono compilati."},
 {term:"Destructive Testing",cat:"Specialized",def:"Tipo di test in cui i test vengono condotti fino al fallimento del campione, per comprendere le prestazioni strutturali o il comportamento del materiale di un campione sotto carichi diversi. Viene solitamente eseguito dai team QA."},
 {term:"Dependency Testing",cat:"General",def:"Tipo di test che esamina i requisiti di un'applicazione per il software preesistente, gli stati iniziali e la configurazione al fine di mantenere una funzionalità corretta. Viene solitamente eseguito dai team di test."},
 {term:"Dynamic Testing",cat:"General",def:"Termine usato nell'ingegneria del software per descrivere il test del comportamento dinamico del codice. Viene tipicamente eseguito dai team di test."},
-{term:"Domain Testing",cat:"Structural",def:"Tecnica di white box testing che controlla che il programma accetti solo input validi. Viene solitamente eseguita dai team di sviluppo software e occasionalmente dai team di automation testing."},
+{term:"Domain Testing",cat:"Functional",def:"Tecnica black box che divide i possibili valori di input in gruppi e ne testa i rappresentanti, soprattutto ai limiti. Combina il partizionamento di equivalenza con l'analisi dei valori limite."},
 {term:"Error-Handling Testing",cat:"Functional",def:"Tipo di software testing che determina la capacità del sistema di elaborare correttamente transazioni errate. Viene solitamente eseguito dai team di test."},
 {term:"Error Guessing",cat:"General",def:"Una tecnica informale di progettazione dei test che si basa sull'esperienza del tester, sull'intuito e sui dati storici sui difetti per anticipare le probabili aree problematiche. Non ha passi formali e si basa su tester esperti e competenti."},
 {term:"End-to-end Testing",cat:"Functional",def:"Simile al system testing, comporta il test di un ambiente applicativo completo in una situazione che imita l'uso nel mondo reale, come interagire con un database, usare comunicazioni di rete, o interagire con altro hardware, applicazioni o sistemi se appropriato. Viene eseguito dai team QA."},
 {term:"Endurance Testing",cat:"Non-Functional",def:"Tipo di test che controlla la presenza di memory leak o altri problemi che possono verificarsi con l'esecuzione prolungata. Viene solitamente eseguito dagli ingegneri delle prestazioni."},
-{term:"Exploratory Testing",cat:"Functional",def:"Tecnica di black box testing eseguita senza pianificazione e documentazione, dove la progettazione e l'esecuzione dei test avvengono contemporaneamente. Viene solitamente eseguita da tester manuali."},
+{term:"Exploratory Testing",cat:"Functional",def:"Progettazione dei test, esecuzione e apprendimento avvengono insieme, e ogni risultato guida il passo successivo. Le sessioni hanno di solito un obiettivo (charter), un limite di tempo e appunti."},
 {term:"Equivalence Partitioning Testing",cat:"Functional",def:"Tecnica di software testing che divide i dati di input di un'unità software in partizioni di dati da cui si possono derivare casi di test. Esempio: gli intervalli validi 1–10 e 20–30 danno cinque classi (<1, 1–10, 11–19, 20–30, >30); valori di test di esempio -2, 3, 15, 25, 45. Viene solitamente eseguita dai team QA.",aliases:["Equivalence Class Partitioning","ECP"]},
-{term:"Fault injection Testing",cat:"Specialized",def:"Elemento di una strategia di test completa che permette al tester di concentrarsi sul modo in cui l'applicazione sotto test è in grado di gestire le eccezioni. Viene eseguito dai team QA."},
-{term:"Formal verification Testing",cat:"Structural",def:"L'atto di dimostrare o confutare la correttezza degli algoritmi previsti alla base di un sistema rispetto a una determinata specifica o proprietà formale, usando metodi formali della matematica. Viene solitamente eseguito dai team QA."},
+{term:"Fault injection Testing",cat:"Specialized",def:"Introduce guasti di proposito, come una connessione persa, un disco pieno o un servizio non disponibile, per vedere se il sistema li rileva, li gestisce e si ripristina."},
+{term:"Formal verification Testing",cat:"Structural",def:"Dimostrazione matematica che un algoritmo o un sistema soddisfa, o no, una specifica formale. La svolgono specialisti di metodi formali, soprattutto per sistemi critici, chip e protocolli."},
 {term:"Functional Testing",cat:"Functional",def:"Tipo di black box testing che basa i suoi casi di test sulle specifiche del componente software sotto test. Viene eseguito dai team di test."},
-{term:"Fuzz Testing",cat:"Specialized",def:"Tecnica di software testing che fornisce dati non validi, inattesi o casuali agli input di un programma — un'area speciale del mutation testing. Il fuzz testing viene eseguito dai team di test."},
+{term:"Fuzz Testing",cat:"Specialized",def:"Tecnica che fornisce agli input di un programma dati non validi, inattesi o casuali e cerca crash, blocchi e falle di sicurezza. Di solito è automatizzata."},
 {term:"Gorilla Testing",cat:"General",def:"Tecnica di software testing che si concentra sul testare pesantemente un particolare modulo. Viene eseguita dai team di quality assurance, solitamente durante il test completo."},
 {term:"Gray Box Testing",cat:"General",def:"Una combinazione delle metodologie Black Box e White Box testing: testare un pezzo di software rispetto alla sua specifica ma usando una certa conoscenza del suo funzionamento interno. Può essere eseguito sia dai team di sviluppo che di test."},
-{term:"Glass box Testing",cat:"Structural",def:"Simile al white box testing, basato sulla conoscenza della logica interna del codice di un'applicazione. Viene eseguito dai team di sviluppo."},
+{term:"Glass box Testing",cat:"Structural",def:"Altro nome del white box testing: i test si progettano in base alla conoscenza della struttura e della logica interne del codice."},
 {term:"GUI software Testing",cat:"Functional",def:"Il processo di test di un prodotto che usa un'interfaccia grafica utente, per assicurarsi che soddisfi le sue specifiche scritte. Questo viene normalmente svolto dai team di test."},
 {term:"Globalization Testing",cat:"Specialized",def:"Metodo di test che controlla la corretta funzionalità del prodotto con qualsiasi impostazione di cultura/locale usando ogni tipo di input internazionale possibile. Viene eseguito dal team di test."},
 {term:"Hybrid Integration Testing",cat:"Functional",def:"Tecnica di test che combina le tecniche di integrazione top-down e bottom-up per sfruttare i benefici di entrambi i tipi di test. Viene solitamente eseguita dai team di test."},
@@ -2479,29 +2792,29 @@ SELECT id, total FROM orders WHERE id = 1001;
 {term:"Manual Scripted Testing",cat:"General",def:"Metodo di test in cui i casi di test sono progettati e revisionati dal team prima dell'esecuzione. Viene svolto dai team di Manual Testing."},
 {term:"Manual-Support Testing",cat:"General",def:"Tecnica di test che comporta il test di tutte le funzioni svolte dalle persone durante la preparazione dei dati e l'uso di quei dati da un sistema automatizzato. Viene condotta dai team di test."},
 {term:"Model-Based Testing",cat:"General",def:"L'applicazione della progettazione basata su modelli per progettare ed eseguire gli artefatti necessari per svolgere il software testing. Viene solitamente eseguita dai team di test."},
-{term:"Mutation Testing",cat:"Structural",def:"Metodo di software testing che comporta la modifica del codice sorgente o del byte code di un programma in piccoli modi al fine di testare sezioni di codice che vengono raramente o mai accedute durante la normale esecuzione dei test. Viene normalmente condotta dai tester."},
+{term:"Mutation Testing",cat:"Structural",def:"Misura la qualità di una suite di test: uno strumento apporta piccole modifiche (mutanti) al codice e verifica se almeno un test fallisce. I mutanti che sopravvivono mostrano ciò che i test non rilevano."},
 {term:"Modularity-driven Testing",cat:"General",def:"Tecnica di software testing che richiede la creazione di script piccoli e indipendenti che rappresentano moduli, sezioni e funzioni dell'applicazione sotto test. Viene solitamente eseguita dal team di test."},
 {term:"Non-functional Testing",cat:"Non-Functional",def:"Tecnica di test che si concentra sul testare un'applicazione software per i suoi requisiti non funzionali. Può essere condotta dagli ingegneri delle prestazioni o dai team di test manuale."},
-{term:"Negative Testing",cat:"General",def:"Conosciuto anche come 'test to fail' — metodo di test in cui lo scopo dei test è dimostrare che un componente o sistema non funziona. Viene eseguito da tester manuali o di automazione."},
+{term:"Negative Testing",cat:"General",def:"Verifica che il software gestisca in sicurezza input non validi e azioni inattese: li rifiuta, mostra un messaggio chiaro, non va in crash e non corrompe i dati. Manuale o automatizzato."},
 {term:"Operational Testing",cat:"Non-Functional",def:"Tecnica di test condotta per valutare un sistema o componente nel suo ambiente operativo. Viene solitamente eseguita dai team di test."},
 {term:"Orthogonal array Testing",cat:"Specialized",def:"Modo sistematico e statistico di testare che può essere applicato nel test dell'interfaccia utente, nel system testing, nel Regression Testing, nel configuration testing e nel Performance Testing. Viene eseguito dal team di test."},
 {term:"Pair Testing",cat:"Functional",def:"Tecnica di sviluppo software in cui due membri del team lavorano insieme su una tastiera per testare l'applicazione software. Uno esegue il test e l'altro analizza o revisiona il test. Questo può avvenire tra un Tester e uno Sviluppatore o Business Analyst, oppure tra due tester che si alternano alla tastiera."},
 {term:"Passive Testing",cat:"General",def:"Tecnica di test che consiste nel monitorare i risultati di un sistema in esecuzione senza introdurre dati di test speciali. Viene eseguita dal team di test."},
-{term:"Parallel Testing",cat:"Change-Related",def:"Tecnica di test che ha lo scopo di assicurare che una nuova applicazione che ha sostituito la sua versione precedente sia installata e funzioni correttamente. Viene condotta dal team di test."},
+{term:"Parallel Testing",cat:"Change-Related",def:"Il vecchio e il nuovo sistema funzionano fianco a fianco sugli stessi dati e si confrontano i risultati prima di spegnere il vecchio. (Nell'automazione indica anche l'esecuzione simultanea dei test.)"},
 {term:"Path Testing",cat:"Structural",def:"Tipico white box testing che ha l'obiettivo di soddisfare i criteri di copertura per ogni percorso logico attraverso il programma. Viene solitamente eseguito dal team di sviluppo."},
 {term:"Penetration Testing",cat:"Specialized",def:"Metodo di test che valuta la sicurezza di un sistema informatico o di una rete simulando un attacco da una fonte malevola. Solitamente condotto da aziende specializzate in penetration testing."},
-{term:"Performance Testing",cat:"Non-Functional",def:"Test funzionale condotto per valutare la conformità di un sistema o componente ai requisiti di prestazione specificati. Viene solitamente condotto dall'ingegnere delle prestazioni."},
-{term:"Qualification Testing",cat:"Change-Related",def:"Test rispetto alle specifiche della release precedente, solitamente condotto dallo sviluppatore per il consumatore, per dimostrare che il software soddisfa i suoi requisiti specificati."},
+{term:"Performance Testing",cat:"Non-Functional",def:"Test della velocità, della stabilità e del consumo di risorse di un sistema o componente sotto un dato carico, rispetto ai requisiti di prestazione. Spesso lo esegue un ingegnere delle prestazioni."},
+{term:"Qualification Testing",cat:"Functional",def:"Test svolto dal fornitore, spesso in presenza del cliente, per dimostrare che il software finito rispetta la specifica ed è pronto all'uso."},
 {term:"Ramp Testing",cat:"Non-Functional",def:"Tipo di test che consiste nell'aumentare un segnale di input continuamente fino a quando il sistema non si guasta. Può essere condotto dal team di test o dall'ingegnere delle prestazioni."},
 {term:"Regression Testing",cat:"Change-Related",def:"Tipo di software testing che cerca di scoprire errori software dopo che sono state apportate modifiche al programma (es. correzioni di bug o nuove funzionalità), ritestando il programma. Viene eseguito dai team di test."},
 {term:"Recovery Testing",cat:"Non-Functional",def:"Tecnica di test che valuta quanto bene un sistema si riprende da crash, guasti hardware o altri problemi catastrofici. Viene eseguita dai team di test."},
 {term:"Requirements Testing",cat:"Functional",def:"Tecnica di test che valida che i requisiti siano corretti, completi, non ambigui e logicamente coerenti, e permette di progettare un insieme necessario e sufficiente di casi di test a partire da quei requisiti. Viene eseguita dai team QA."},
 {term:"Security Testing",cat:"Specialized",def:"Un processo per determinare che un sistema informativo protegga i dati e mantenga la funzionalità come previsto. Può essere eseguito dai team di test o da aziende specializzate in test di sicurezza."},
-{term:"Sanity Testing",cat:"Change-Related",def:"Tecnica di test che determina se una nuova versione del software funziona abbastanza bene da accettarla per uno sforzo di test importante. Viene eseguita dai team di test."},
+{term:"Sanity Testing",cat:"Change-Related",def:"Verifica rapida e mirata che una specifica modifica o correzione funzioni e che l'area circostante sia ancora a posto, prima di test più approfonditi. Viene eseguita dai team di test."},
 {term:"Scenario Testing",cat:"Functional",def:"Attività di test che usa scenari basati su una storia ipotetica per aiutare una persona a ragionare su un problema o sistema complesso per un ambiente di test. Viene eseguita dai team di test."},
 {term:"Scalability Testing",cat:"Non-Functional",def:"Parte della batteria di test non funzionali che testa un'applicazione software per misurare la sua capacità di scalare — che si tratti del carico utente supportato, del numero di transazioni, del volume di dati, ecc. Viene condotta dall'ingegnere delle prestazioni."},
 {term:"Statement Testing",cat:"Structural",def:"White box testing che soddisfa il criterio secondo cui ogni istruzione in un programma viene eseguita almeno una volta durante il test del programma. Viene solitamente eseguito dal team di sviluppo."},
-{term:"Static Testing",cat:"General",def:"Una forma di software testing in cui il software non viene effettivamente usato. Controlla principalmente la correttezza del codice, dell'algoritmo o del documento. Viene usata dallo sviluppatore che ha scritto il codice."},
+{term:"Static Testing",cat:"General",def:"Trova difetti senza eseguire il software, con revisioni di codice, requisiti e altri documenti e con strumenti di analisi statica. Vi partecipano autori, sviluppatori, tester e rappresentanti del business."},
 {term:"Stability Testing",cat:"Non-Functional",def:"Tecnica di test che tenta di determinare se un'applicazione si bloccherà. Viene solitamente condotta dall'ingegnere delle prestazioni."},
 {term:"Smoke Testing",cat:"Change-Related",def:"Tecnica di test che esamina tutti i componenti di base di un sistema software per assicurarsi che funzionino correttamente. Tipicamente, lo smoke testing viene condotto dal team di test immediatamente dopo che è stata realizzata una build del software."},
 {term:"Storage Testing",cat:"Non-Functional",def:"Tipo di test che verifica che il programma sotto test memorizzi i file di dati nelle directory corrette e che riservi spazio sufficiente per prevenire una terminazione inattesa dovuta alla mancanza di spazio. Viene solitamente eseguito dal team di test."},
@@ -2513,7 +2826,7 @@ SELECT id, total FROM orders WHERE id = 1001;
 {term:"Thread Testing",cat:"Functional",def:"Una variazione della tecnica di test top-down in cui l'integrazione progressiva dei componenti segue l'implementazione di sottoinsiemi dei requisiti. Viene solitamente eseguita dai team di test."},
 {term:"Upgrade Testing",cat:"Change-Related",def:"Tecnica di test che verifica se gli asset creati con versioni precedenti possono essere usati correttamente e che l'apprendimento dell'utente non venga messo alla prova. Viene eseguita dai team di test."},
 {term:"Unit Testing",cat:"Structural",def:"Metodo di verifica e validazione del software in cui un programmatore testa se le singole unità di codice sorgente sono adatte all'uso. Viene solitamente condotto dal team di sviluppo."},
-{term:"User Interface Testing",cat:"Functional",def:"Tipo di test che viene eseguito per controllare quanto sia intuitiva l'applicazione. Viene eseguito dai team di test."},
+{term:"User Interface Testing",cat:"Functional",def:"Verifica che gli elementi dell'interfaccia (pulsanti, moduli, menu, messaggi) siano visualizzati e si comportino come specificato. La facilità d'uso è oggetto dei test di usabilità. Viene eseguito dai team di test."},
 {term:"Usability Testing",cat:"Non-Functional",def:"Tecnica di test che verifica la facilità con cui un utente può imparare a usare, preparare input per, e interpretare gli output di un sistema o componente. Viene solitamente eseguita dagli utenti finali."},
 {term:"Volume Testing",cat:"Non-Functional",def:"Test che conferma che eventuali valori che potrebbero diventare grandi nel tempo (come conteggi accumulati, log e file di dati) possano essere gestiti dal programma e non causino l'arresto del programma o il degrado del suo funzionamento in alcun modo. Viene solitamente condotto dall'ingegnere delle prestazioni."},
 {term:"Vulnerability Testing",cat:"Specialized",def:"Tipo di test che riguarda la sicurezza dell'applicazione e ha lo scopo di prevenire problemi che potrebbero influire sull'integrità e sulla stabilità dell'applicazione. Può essere eseguito da team di test interni o esternalizzato ad aziende specializzate."},
@@ -2524,7 +2837,7 @@ SELECT id, total FROM orders WHERE id = 1001;
 {term:"State Transition Testing",cat:"General",def:"Una tecnica di progettazione dei test che modella come le sequenze di input spostano un sistema tra stati definiti, così i tester possono verificare le transizioni e gli output in ciascuno stato. Esempio: un sistema di login con un PIN — un PIN corretto in qualsiasi tentativo concede l'accesso; tre tentativi errati consecutivi bloccano l'account."},
 {term:"REST",cat:"Specialized",def:"Representational State Transfer — uno stile architetturale per progettare servizi web in rete, ampiamente usato per la comunicazione tra servizi cloud. Le API RESTful vengono testate inviando richieste HTTP (GET, POST, PUT, DELETE) e validando le risposte."},
 {term:"SBTM",cat:"General",def:"Session-Based Test Management — un framework strutturato per eseguire e rendicontare le sessioni di test esplorativo. Passi: creare una tassonomia dei bug, definire un test charter, mettere la sessione in time-box, rivedere i risultati, fare il debrief."},
-{term:"K-Level (K1-K4)",cat:"Specialized",def:"La scala del syllabus ISTQB per quanto in profondità viene esaminato un obiettivo di apprendimento: K1 = Ricordare, K2 = Comprendere, K3 = Applicare, K4 = Analizzare. Il syllabus del Foundation Level usa principalmente K1-K3.",aliases:["K-Level"]},
+{term:"K-Level (K1-K4)",cat:"Specialized",def:"La scala del syllabus ISTQB per quanto in profondità viene esaminato un obiettivo di apprendimento: K1 = Ricordare, K2 = Comprendere, K3 = Applicare, K4 = Analizzare. Il syllabus del Foundation Level usa solo K1-K3.",aliases:["K-Level"]},
 {term:"Test Basis",cat:"Specialized",def:"Il corpo di conoscenza — requisiti, progetti, user story, ecc. — usato come fonte per derivare i casi di test."},
 {term:"Test Oracle",cat:"Specialized",def:"La fonte usata per determinare il risultato atteso di un test: una specifica, un altro sistema, la conoscenza di una persona, o simili."},
 {term:"Confirmation Testing",cat:"Change-Related",def:"Chiamato anche ri-test — riesecuzione di un test precedentemente fallito dopo una correzione, per confermare che il difetto sia risolto.",aliases:["Re-testing"]},
@@ -2538,7 +2851,7 @@ SELECT id, total FROM orders WHERE id = 1001;
 {term:"Escape Rate",cat:"Specialized",def:"La quota di difetti trovati in produzione rispetto a quelli intercettati prima del rilascio. Un segnale chiave di quanto una strategia di test stia effettivamente funzionando.",aliases:["Escaped Defects"]},
 {term:"Flakiness Rate",cat:"Specialized",def:"La quota di test automatizzati che falliscono in modo intermittente senza una sottostante modifica al codice. Un tasso di flakiness in aumento erode la fiducia in una suite di test, poiché i fallimenti reali iniziano a essere ignorati per impostazione predefinita."},
 {term:"MTTD / MTTR",cat:"Specialized",def:"Tempo Medio di Rilevamento e Tempo Medio di Risoluzione — quanto rapidamente un difetto o incidente viene trovato una volta che esiste, e quanto rapidamente viene corretto dopo."},
-{term:"DORA Metrics",cat:"Specialized",def:"Quattro metriche del gruppo DevOps Research and Assessment usate per misurare le prestazioni di consegna del software: Frequenza di Deployment, Lead Time per le Modifiche, Tasso di Fallimento delle Modifiche e Tempo di Ripristino del Servizio."},
+{term:"DORA Metrics",cat:"Specialized",def:"Cinque metriche del gruppo DevOps Research and Assessment che descrivono le prestazioni di consegna del software: lead time per le modifiche, frequenza di deployment, tempo di ripristino dopo un deployment fallito, tasso di modifiche fallite e tasso di deployment correttivi."},
 {term:"Shift-Left Testing",cat:"Specialized",def:"La pratica di spostare le attività di test più in anticipo nel ciclo di vita dello sviluppo — es. coinvolgendo i tester durante i requisiti e la progettazione — piuttosto che solo dopo che l'implementazione è completa."},
 {term:"Verification vs. Validation",cat:"Specialized",def:"La verifica chiede se un prodotto è stato costruito secondo la sua specifica (\"stiamo costruendo il prodotto correttamente?\"); la validazione chiede se soddisfa l'esigenza reale dell'utente (\"stiamo costruendo il prodotto giusto?\")."},
 {term:"Self-Healing Test Automation",cat:"Specialized",def:"Automazione assistita dall'IA che regola automaticamente i localizzatori degli elementi UI quando il markup della pagina sottostante cambia, così i test non si rompono a ogni piccola modifica del DOM."},
@@ -2572,7 +2885,7 @@ SELECT id, total FROM orders WHERE id = 1001;
 {term:"Zero Trust",cat:"Specialized",def:"Un principio architetturale che non presume mai che una richiesta sia sicura solo perché proviene dall'interno del perimetro di rete — ogni richiesta viene autenticata e autorizzata in base ai propri meriti, indipendentemente dalla fonte."},
 {term:"Least Privilege",cat:"Specialized",def:"Il principio secondo cui ogni utente, servizio o processo dovrebbe avere solo l'accesso minimo necessario per svolgere il proprio compito — il fondamento a cui si ricollega in ultima analisi la maggior parte delle classi di vulnerabilità di sicurezza."},
 {term:"JWT (JSON Web Token)",cat:"Specialized",def:"Un token autocontenuto che trasporta claim, usato per autenticazione/autorizzazione. Deve avere la firma verificata a ogni richiesta — fidarsi dei suoi claim senza controllare la firma permette l'accettazione di un token manomesso.",aliases:["JSON Web Token"]},
-{term:"OAuth 2.0",cat:"Specialized",def:"Il protocollo standard per l'accesso delegato (es. 'accedi con Google'), che usa token con scope ed espirazione — il testing si concentra sulla scadenza dei token, i flussi di refresh, e che gli scope concessi siano effettivamente applicati."},
+{term:"OAuth 2.0",cat:"Specialized",def:"Il protocollo standard per l'accesso delegato (es. consentire a un'app di leggere il tuo calendario), che usa token con scope ed espirazione — il testing si concentra sulla scadenza dei token, i flussi di refresh, e che gli scope concessi siano effettivamente applicati."},
 {term:"Pairwise Testing",cat:"Specialized",def:"Una tecnica combinatoria di progettazione dei test che copre ogni coppia di valori di parametro con molti meno casi di test rispetto a testare tutte le combinazioni, basata sull'osservazione che la maggior parte dei difetti di interazione coinvolge solo due parametri.",aliases:["Combinatorial Testing"]},
 {term:"Use Case Testing",cat:"General",def:"Una tecnica di progettazione dei test che deriva i casi di test direttamente dai casi d'uso documentati — le interazioni passo dopo passo tra un attore e il sistema, inclusi i flussi principali e alternativi/eccezionali."},
 {term:"WCAG",cat:"Specialized",def:"Web Content Accessibility Guidelines — il riferimento standard per l'accessibilità, organizzato attorno a quattro principi (Percepibile, Utilizzabile, Comprensibile, Robusto) con livelli di conformità A/AA/AAA.",aliases:["Web Content Accessibility Guidelines","POUR"]},
@@ -2607,7 +2920,19 @@ SELECT id, total FROM orders WHERE id = 1001;
 {term:"ID di correlazione (Correlation ID)",cat:"Specialized",def:"Identificatore che viaggia con una richiesta, così che le sue righe di log si possano trovare in ogni servizio attraversato.",aliases:["Request ID","Trace ID"]},
 {term:"Git Bisect",cat:"Specialized",def:"Comando Git che trova il commit che ha introdotto un difetto con una ricerca binaria tra una versione buona e una guasta."},
 {term:"Pull Request",cat:"General",def:"Proposta di unire un ramo, in cui la modifica viene rivista, discussa e verificata automaticamente prima di essere accettata.",aliases:["Merge Request"]},
-{term:"Emulatore / simulatore (Emulator / Simulator)",cat:"Specialized",def:"Software che imita un dispositivo su un computer. Utile per il layout e i controlli rapidi, ma non sostituisce i dispositivi reali nei test di prestazioni, fotocamera, batteria o biometria.",aliases:["Virtual Device"]}
+{term:"Emulatore / simulatore (Emulator / Simulator)",cat:"Specialized",def:"Software che imita un dispositivo su un computer. Utile per il layout e i controlli rapidi, ma non sostituisce i dispositivi reali nei test di prestazioni, fotocamera, batteria o biometria.",aliases:["Virtual Device"]},
+{term:"Locator",cat:"Specialized",def:"Descrizione di come trovare un elemento in una pagina, risolta di nuovo a ogni azione. Ruoli, etichette e ID di test durano più delle classi CSS.",aliases:["Selector"]},
+{term:"Contesto del browser (Browser Context)",cat:"Specialized",def:"Sessione isolata del browser, con cookie e memoria propri, simile a una nuova finestra privata. Playwright ne crea una per ogni test."},
+{term:"Asserzione con attesa (Web-First Assertion)",cat:"Specialized",def:"Asserzione che ripete il controllo finché la pagina raggiunge lo stato atteso o il tempo scade, così non servono pause fisse.",aliases:["Auto-Retrying Assertion"]},
+{term:"Trace del test (Test Trace)",cat:"Specialized",def:"Registrazione di un test automatico: passi, istantanee della pagina, richieste e messaggi della console. Può contenere dati di sessione, quindi va ripulita prima di condividerla.",aliases:["Trace Viewer"]},
+{term:"Stato della sessione salvato (Storage State)",cat:"Specialized",def:"File con i cookie e il localStorage di una sessione autenticata, che permette ai test di saltare il modulo di accesso. Funziona come una password e non va inserito in Git."},
+{term:"Fixture di test (Test Fixture)",cat:"Specialized",def:"Codice che prepara ciò che serve a un test, come dati, un client o una pagina con l'accesso già fatto, e poi ripulisce.",aliases:["Setup and Teardown"]},
+{term:"Test parametrizzato (Parametrized Test)",cat:"Specialized",def:"Un solo test eseguito con più insiemi di input e risultati attesi, ciascuno con il proprio risultato nel report.",aliases:["Table-Driven Test"]},
+{term:"Test instabile (Flaky Test)",cat:"General",def:"Test che passa e fallisce senza modifiche rilevanti nel prodotto o nel test. Le cause comuni sono i dati condivisi, i tempi e l'ambiente.",aliases:["Unstable Test"]},
+{term:"Runner CI (CI Runner)",cat:"General",def:"Macchina che esegue i passi di una pipeline. Di solito parte pulita, quindi un passo deve installare tutto ciò che serve al test.",aliases:["Build Agent"]},
+{term:"Artefatto CI (CI Artifact)",cat:"General",def:"File che una pipeline salva dopo un'esecuzione, come un report dei test o un trace.",aliases:["Build Artifact"]},
+{term:"Soglia di prestazioni (Performance Threshold)",cat:"Specialized",def:"Condizione che un intero test di carico deve rispettare, per esempio «95% delle richieste sotto i 500 ms». Se non è rispettata, l'esecuzione fallisce."},
+{term:"Utente virtuale (Virtual User, VU)",cat:"Specialized",def:"Visitatore simulato in un test di carico che ripete uno scenario. Il numero di utenti virtuali non coincide con il numero di richieste al secondo.",aliases:["VU"]}
   ]
 };
 // __KB_V1__
