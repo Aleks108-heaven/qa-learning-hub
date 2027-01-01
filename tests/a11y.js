@@ -7,7 +7,10 @@ const browser = process.env.BROWSER || [
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 ].find(p => fs.existsSync(p));
 if (!browser) { console.error('No browser found. Set BROWSER=/path/to/chrome-or-edge'); process.exit(2); }
-const port = '9336', base = process.env.BASE_URL || 'http://localhost:8766/index.html';
+// The argument "pages" or "locales" runs one half only, so that tools/verify.js can run both side by side.
+const part = process.argv[2] || 'all';
+if (!['all', 'pages', 'locales'].includes(part)) { console.error('Unknown part ' + part); process.exit(2); }
+const port = part === 'locales' ? '9346' : '9336', base = process.env.BASE_URL || 'http://localhost:8766/index.html';
 const proc = spawn(browser, ['--headless=new', ...(process.env.NO_SANDBOX ? ['--no-sandbox'] : []), '--disable-gpu', '--remote-debugging-port=' + port, '--user-data-dir=' + path.join(os.tmpdir(), 'qahub-test-profile-' + port), 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''; r.on('data', c => d += c); r.on('end', () => res(JSON.parse(d))); }).on('error', rej));
@@ -64,17 +67,28 @@ function audit() {
   const results = [], check = (name, ok, extra) => results.push((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  [' + extra + ']' : ''));
   // Puts the interactive pages into their "answered" state, where the extra colours appear.
   const interact = "(function(){var q=document.querySelector('#qh-opts input');if(q){q.click();document.getElementById('qh-check').click()}var f=document.querySelector('#pl-bug-form button');if(f){document.getElementById('pl-bug-age').value='18';f.click();document.getElementById('pl-bug-report').click();document.querySelector('#pl-sc-opts button').click()}var s=document.getElementById('qh-course-search');if(s){s.value='test';s.dispatchEvent(new Event('input',{bubbles:true}))}})()";
-  for (const theme of ['light', 'dark']) for (const w of [1280, 320]) {
+  if (part !== 'locales') for (const theme of ['light', 'dark']) for (const w of [1280, 320]) {
     await size(w); await ev("localStorage.clear();localStorage.setItem('qahub_theme_v1','" + theme + "')"); await load();
     let low = 99, checked = 0; const bad = [];
     for (const r of routes) { await go(r); await ev(interact); const a = await ev('(' + audit + ')()'); low = Math.min(low, a.low); checked += a.n; a.bad.forEach(b => bad.push(r + ' ' + b)); }
     check(theme + ', ' + w + ' px: names, headings, ids, contrast, target size, no sideways scroll on ' + routes.length + ' pages', bad.length === 0, bad.length ? bad.length + ' problems: ' + bad.slice(0, 8).join(' | ') : checked + ' elements, lowest text contrast ' + low.toFixed(2));
   }
-  for (const code of ['uk', 'pl', 'es', 'it', 'de']) {
+  // Lists every option that needs more room than its dropdown has: the closed field would cut it off and the open list would stick out.
+  const tooWide = "document.fonts.ready.then(function(){var o=[];document.querySelectorAll('#qh-app select').forEach(function(e){if(!e.offsetParent)return;var c=e.cloneNode(false);c.removeAttribute('id');c.style.cssText='width:auto;min-width:0;max-width:none;position:absolute';e.parentNode.appendChild(c);[].forEach.call(e.options,function(x){c.textContent='';c.appendChild(x.cloneNode(true));var d=Math.ceil(c.offsetWidth-e.offsetWidth);if(d>0)o.push(e.id+' +'+d+'px '+x.textContent)});c.remove()});return o})";
+  const hiddenCells = "[].filter.call(document.querySelectorAll('.table-wrap'),function(w){return w.scrollWidth>w.clientWidth}).map(function(w){return location.hash+' '+w.textContent.trim().slice(0,24)+' +'+(w.scrollWidth-w.clientWidth)+'px'})";
+  if (part !== 'pages') for (const code of ['en', 'uk', 'pl', 'es', 'it', 'de']) {
     await size(320); await ev("localStorage.clear();localStorage.setItem('qahub_locale_v1','" + code + "')"); await load();
-    const wide = [];
-    for (const r of routes) { await go(r); await ev(interact); const o = await ev("document.documentElement.scrollWidth-innerWidth"); if (o > 0) wide.push(r + ' +' + o + 'px'); }
+    const wide = [], cut = [], tables = [];
+    for (const r of routes) { await go(r); await ev(interact); const o = await ev("document.documentElement.scrollWidth-innerWidth"); if (o > 0) wide.push(r + ' +' + o + 'px'); cut.push(...await ev(tooWide)); tables.push(...await ev(hiddenCells)); }
     check(code + ', 320 px: no page scrolls sideways', wide.length === 0, wide.join(' | '));
+    check(code + ', 320 px: every dropdown option fits its field', cut.length === 0, cut.join(' | '));
+    check(code + ', 320 px: every table shows all its columns without sideways scrolling', tables.length === 0, tables.join(' | '));
+    const mid = [];   // tablets and narrow windows
+    for (const w of [641, 900]) { await size(w); for (const m of mods) { await go('#/module/' + m); mid.push(...(await ev(hiddenCells)).map(x => w + ' px ' + x)); } }
+    await size(320); await go('#/home');
+    check(code + ', 641 and 900 px: every table shows all its columns', mid.length === 0, mid.join(' | '));
+    const head = await ev("[document.getElementById('qh-sidebar').getBoundingClientRect().height, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h'))]");
+    check(code + ', 320 px: the sticky header is no taller than the space kept for it', head[0] <= head[1], head.join(' vs '));
   }
   check('no JavaScript errors on any page', errors.length === 0, errors.slice(0, 2).join(' | '));
   console.log(results.join('\n'));

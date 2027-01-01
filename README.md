@@ -168,8 +168,8 @@ It needs Node 22+ and Edge or Chrome (set `BROWSER=…` if it isn't auto-detecte
 | 3 | Content & locales | `tests/content.js` | All six languages match in structure; quiz, glossary, toolkit and Practice Lab data are sound; answer length does not give quiz answers away; brackets and quotation marks are paired |
 | 4 | Security attacks | `tests/attack.js` | XSS through links, storage, every text input and a loaded progress file fails; so do crafted ids, broken storage, sanitizer bypasses and CSP bypasses |
 | 5 | Sanitizer & CSP | `tests/sanitizer-csp.js` | The sanitizer changes no real lesson (154 × 6 languages = 924) and neutralizes hostile HTML |
-| 6 | UI behavior | `tests/ui.js` | Focus, titles, quizzes, exam coverage, search, Practice Lab, toolkit, theme, locales, progress file, mobile (124 checks) |
-| 7 | Accessibility | `tests/a11y.js` | Names, headings, ids, contrast, target size and no sideways scroll: 21 pages × 2 themes × 2 widths, plus 320 px in every language |
+| 6 | UI behavior | `tests/ui.js` | Focus, titles, quizzes, exam coverage, search, Practice Lab, toolkit, theme, locales, progress file, mobile (127 checks) |
+| 7 | Accessibility | `tests/a11y.js` | Names, headings, ids, contrast, target size and no sideways scroll: 22 pages × 2 themes × 2 widths. In every language: dropdown texts, tables and the header fit a 320 px screen, and tables also fit at 641 and 900 px |
 
 To run a browser check alone, start `node tests/serve.js` first (port 8766).
 
@@ -220,6 +220,7 @@ Pipelines run for merge requests and for branches without an open merge request.
 |------|--------------|
 | Content | Module 15, *Automation Tools in Practice*: 8 lessons, 16 quiz questions and 12 glossary terms in all six languages. The topics come from QA Atlas, a separate Ukrainian automation reference; the text was rewritten to extend Modules 8, 9 and 11 instead of repeating them |
 | Dashboard | Save progress to a file and load it in another browser. Loading merges: it keeps the further status, the better score and every bug found |
+| Phones and narrow windows | A table that does not fit now shows each row as a card instead of hiding columns; the text fields of the defect record grow with their text; dropdown options are short enough for a phone; the header stays on two lines in Ukrainian and Polish, so it no longer covers the glossary search |
 | Security checks | Five new attack groups (A12–A16), plus checks for hidden Unicode characters, risky DOM calls and unpaired brackets or quotation marks (see [SECURITY.md](SECURITY.md)) |
 | Tooling | The attack and sanitizer checks run in parallel parts; GitHub Actions runs all seven checks on every push |
 

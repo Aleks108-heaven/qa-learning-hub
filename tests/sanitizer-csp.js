@@ -71,8 +71,8 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
           var t = document.createElement('template'); t.innerHTML = L.modules[i].lessons[j].body;
           t.content.querySelectorAll('a[href^="https://"]').forEach(function(a){ a.setAttribute('target','_blank'); a.setAttribute('rel','noopener noreferrer'); });
           var rendered = secs[j] ? secs[j].innerHTML.replace(/^<h2[^>]*>.*?<\\/h2>/s,'') : null;
-          // th scope is added by enhanceContent after render; strip it for comparison
-          if(rendered!==null) rendered = rendered.replace(/ scope="col"/g,'').replace(/ tabindex="0"| role="region"| aria-label="[^"]*"/g,'');
+          // scope, roles, column names and the stack class are added by enhanceContent after render; strip them for comparison
+          if(rendered!==null) rendered = rendered.replace(/ scope="col"| data-label="[^"]*"| class="(?:stack)?"| role="(?:table|rowgroup|row|columnheader|cell)"/g,'').replace(/ tabindex="0"| role="region"| aria-label="[^"]*"/g,'');
           if (rendered !== t.innerHTML) mism.push(document.documentElement.lang+':'+L.modules[i].id+'#'+j);
         }
         if (L.modules[i].callout){ /* callout compared separately below */ }

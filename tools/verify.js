@@ -7,7 +7,7 @@ const { spawn } = require('child_process'), path = require('path');
 const root = path.resolve(__dirname, '..');
 const CHECKS = [
   ['1 syntax', 'tests/syntax.js'], ['2 assets & CSP', 'tests/assets.js'], ['3 content & locales', 'tests/content.js'],
-  ['4 security attacks', 'tests/attack.js', ['core', 'inputs', 'payloads', 'files']], ['5 sanitizer & CSP', 'tests/sanitizer-csp.js', ['en,uk', 'pl,es', 'it,de']], ['6 UI behaviour', 'tests/ui.js'], ['7 accessibility', 'tests/a11y.js']
+  ['4 security attacks', 'tests/attack.js', ['core', 'inputs', 'payloads', 'files']], ['5 sanitizer & CSP', 'tests/sanitizer-csp.js', ['en,uk', 'pl,es', 'it,de']], ['6 UI behaviour', 'tests/ui.js'], ['7 accessibility', 'tests/a11y.js', ['pages', 'locales']]
 ];
 function run(file, args, env) {
   return new Promise(resolve => {

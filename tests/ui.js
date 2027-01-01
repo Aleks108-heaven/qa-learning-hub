@@ -307,6 +307,15 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
 
   await nav('#/toolkit');
   check('mobile: no horizontal overflow (toolkit)', (await ev("document.documentElement.scrollWidth<=window.innerWidth")) === true, await ev("document.documentElement.scrollWidth+' vs '+window.innerWidth"));
+  // Text that is longer than the field must stay visible: the field grows, and shrinks again when the text goes.
+  const growIds = ['title', 'impact', 'env', 'pre', 'steps', 'expected', 'actual', 'evidence', 'root', 'regression'].map(k => 'tk-rec-' + k);
+  const heights = () => ev("(" + JSON.stringify(growIds) + ").map(function(i){var e=document.getElementById(i);return [e.offsetHeight,e.scrollHeight<=e.clientHeight&&e.scrollWidth<=e.clientWidth]})");
+  const fillAll = async v => { for (const i of growIds) await setTxt(i, v); return heights(); };
+  const empty = await heights(), filled = await fillAll('The total is 100 times too high when the amount has a decimal comma. '.repeat(6)), cleared = await fillAll('');
+  check('mobile: all ten record fields grow with long text and hide none of it', filled.every((h, i) => h[1] && h[0] > empty[i][0]), filled.map(h => h[0]).join());
+  check('mobile: the record fields shrink back when the text is deleted', cleared.every((h, i) => h[0] === empty[i][0]), cleared.map(h => h[0]).join());
+  await setTxt('tk-rec-title', 'Two\nlines');
+  check('record: a line break in the title becomes a space', (await ev("document.getElementById('tk-rec-md').textContent")).includes('| Title | Two lines |'));
   check('mobile: toolkit form controls are at least 24px tall (WCAG 2.5.8)', (await ev("[].every.call(document.querySelectorAll('#qh-app .tool select,#qh-app .tool input[type=text],#qh-app .tool .btn'),function(e){return !e.offsetParent||e.getBoundingClientRect().height>=24})")) === true);
 
   console.log(results.join('\n'));

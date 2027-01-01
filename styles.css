@@ -127,7 +127,9 @@ kbd{font-family:var(--font-mono); font-size:var(--fs-2xs); color:var(--ink-soft)
     border-right:none; border-bottom:1px solid var(--border); overflow:visible;
   }
   .topbar{margin-bottom:0;}
-  .brand{margin-bottom:0;}
+  /* The longest tagline needs this room at 320 px; a second line would outgrow --header-h. */
+  .brand{margin-bottom:0; padding:0;}
+  .brand-text small{letter-spacing:0;}
   .menu-btn{display:inline-block;}
   .sidebar-inner{display:none;}
   .sidebar.open .sidebar-inner{display:block; margin-top:14px; max-height:calc(100vh - var(--header-h) - 24px); max-height:calc(100dvh - var(--header-h) - 24px); overflow-y:auto;}
@@ -185,10 +187,19 @@ kbd{font-family:var(--font-mono); font-size:var(--fs-2xs); color:var(--ink-soft)
 .lesson{background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:24px 26px; margin-bottom:20px; box-shadow:var(--shadow); scroll-margin-top:calc(var(--header-h) + 16px);}
 .lesson > h2, .lesson > h3{font-size:var(--fs-h3); margin-bottom:.6em;}
 .worked-example{background:var(--surface-2); border-radius:var(--r-md); padding:10px 14px; border:1px dashed var(--border-strong);}
-.table-wrap{overflow-x:auto; margin:0 0 1em;}
+.table-wrap{position:relative; overflow-x:auto; margin:0 0 1em;}
 table{border-collapse:collapse; width:100%; font-size:var(--fs-md);}
 th,td{text-align:left; padding:8px 12px; border-bottom:1px solid var(--border);}
 th{background:var(--surface-2); font-family:var(--font-display); font-weight:600;}
+/* A table that does not fit (app.js, fitTables): one card per row, the column name above each value. */
+table.stack, table.stack tbody, table.stack tr, table.stack td{display:block;}
+table.stack thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);}
+table.stack tr{border:1px solid var(--border); border-radius:var(--r-md); margin-bottom:12px; overflow:hidden;}
+table.stack td{overflow-wrap:anywhere;}
+table.stack td:last-child{border-bottom:0;}
+table.stack td:first-child{background:var(--surface-2); font-weight:600;}
+table.stack td::before{content:attr(data-label); display:block; margin-bottom:2px; color:var(--ink-soft); font-size:var(--fs-xs); font-weight:400;}
+table.stack td::before{content:attr(data-label) / "";}   /* screen readers already announce the column */
 .chip-list{display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0 0 1em;}
 .chip-list li{background:var(--surface-2); border:1px solid var(--border); border-radius:var(--r-pill); padding:5px 12px; font-size:var(--fs-sm); margin:0;}
 
@@ -345,6 +356,7 @@ footer.hub-foot{margin-top:50px; padding:20px 16px 0; border-top:1px solid var(-
   background:var(--surface); color:var(--ink); font-family:inherit; font-size:var(--fs-sm); line-height:1.4;
 }
 .field textarea{resize:vertical; min-height:3.2em;}
+.field textarea.grow{resize:none; overflow:hidden; min-height:0; overflow-wrap:anywhere;}   /* app.js sets the height */
 fieldset{border:0; padding:0; margin:14px 0 0; min-width:0;}
 legend{font-size:var(--fs-sm); font-weight:600; padding:0; margin-bottom:6px;}
 .check{display:flex; align-items:flex-start; gap:10px; padding:8px 0; cursor:pointer; line-height:1.5;}

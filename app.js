@@ -107,17 +107,18 @@
     sevConfidence: "Confidence",
     impact1: "1 · Cosmetic",
     impact2: "2 · Minor loss, easy workaround",
-    impact3: "3 · Degrades a task, workaround exists",
-    impact4: "4 · Major function fails, workaround is hard",
-    impact5: "5 · Data loss, security breach or blocked journey",
+    impact3: "3 · Harder task, has workaround",
+    impact4: "4 · Major fault, hard workaround",
+    impact5: "5 · Data loss, breach or blocker",
     like1: "1 · Rare",
     like2: "2 · Unlikely",
     like3: "3 · Some users, some of the time",
     like4: "4 · Likely",
     like5: "5 · Every user, every time",
     confHigh: "High · observed directly",
-    confMedium: "Medium · strong indicators, benign explanation not excluded",
-    confLow: "Low · weak indicator, needs verification",
+    confMedium: "Medium · strong indicators",
+    confMediumFull: "Medium · strong indicators, benign explanation not excluded",
+    confLow: "Low · weak, needs verification",
     sevConfLine: "Confidence: {conf}. Reported separately; it does not change the score.",
     sevBands: "Bands: Critical 20–25 · High 12–19 · Medium 6–11 · Low 2–5 · Info 0–1",
     statHeading: "Final status helper",
@@ -632,6 +633,25 @@
       if(heading) w.setAttribute("aria-label", heading.textContent);
     });
     root.querySelectorAll("th:not([scope])").forEach(function(th){ th.setAttribute("scope", "col"); });
+    // A table that does not fit shows each row as a card (see fitTables). The cells carry their column name for that,
+    // and the roles keep it a table for screen readers, which would otherwise lose it along with the table layout.
+    root.querySelectorAll(".table-wrap table").forEach(function(tb){
+      var names = [].map.call(tb.querySelectorAll("thead th"), function(th){ return th.textContent.trim(); });
+      [["thead, tbody", "rowgroup"], ["tr", "row"], ["th", "columnheader"], ["td", "cell"]].forEach(function(p){
+        tb.querySelectorAll(p[0]).forEach(function(e){ e.setAttribute("role", p[1]); });
+      });
+      tb.setAttribute("role", "table");
+      tb.querySelectorAll("tbody tr").forEach(function(tr){ [].forEach.call(tr.cells, function(td, i){ td.setAttribute("data-label", names[i] || ""); }); });
+    });
+    fitTables();
+  }
+  // Cards instead of columns when a table would need sideways scrolling, or has three or more columns in a phone's width.
+  function fitTables(){
+    root.querySelectorAll(".table-wrap table").forEach(function(tb){
+      var w = tb.parentNode;
+      tb.classList.remove("stack");
+      tb.classList.toggle("stack", w.scrollWidth > w.clientWidth || (w.clientWidth < 480 && tb.querySelectorAll("thead th").length > 2));
+    });
   }
 
   // ---------- Home / Dashboard ----------
@@ -1409,7 +1429,7 @@
       .filter(Boolean).map(function(l, i){ return (i + 1) + ". " + l.replace(/\|/g, "\\|"); }).join("<br>");
     var impact = String(v.impact || "").trim();
     var rows = [
-      ["ID", cell(v.id)], ["Title", cell(v.title)], ["Status", v.status],
+      ["ID", cell(v.id)], ["Title", cell(String(v.title || "").replace(/\s+/g, " "))], ["Status", v.status],
       ["Severity", v.severity + (impact ? " — " + cell(impact) : "")], ["Priority", v.priority],
       ["Environment", cell(v.env)], ["Preconditions", cell(v.pre)], ["Steps", steps || "(not provided)"],
       ["Expected", cell(v.expected)], ["Actual", cell(v.actual)], ["Evidence", cell(v.evidence)],
@@ -1487,18 +1507,18 @@
     h += '<div class="record-grid"><div class="record-form">';
     h += '<div class="field-row">' + fieldHTML("tk-rec-id", t("recId"), '<input type="text" id="tk-rec-id" value="QA-001" autocomplete="off">') +
       fieldHTML("tk-rec-status", t("recStatus"), '<select id="tk-rec-status">' + listOptions([["Confirmed", "Confirmed"], ["Suspected", "Suspected"]], "Confirmed") + "</select>") + "</div>";
-    h += fieldHTML("tk-rec-title", t("recTitle"), '<input type="text" id="tk-rec-title" autocomplete="off">', true);
+    h += fieldHTML("tk-rec-title", t("recTitle"), '<textarea class="grow" id="tk-rec-title" rows="1" autocomplete="off"></textarea>', true);
     h += '<div class="field-row">' + fieldHTML("tk-rec-severity", t("recSeverity"), '<select id="tk-rec-severity">' + listOptions([["Critical", "Critical"], ["High", "High"], ["Medium", "Medium"], ["Low", "Low"], ["Informational", "Informational"]], "Medium") + "</select>") +
       fieldHTML("tk-rec-priority", t("recPriority"), '<select id="tk-rec-priority">' + listOptions([["P1", t("prio1")], ["P2", t("prio2")], ["P3", t("prio3")], ["P4", t("prio4")]], "P2") + "</select>") + "</div>";
-    h += fieldHTML("tk-rec-impact", t("recImpact"), '<input type="text" id="tk-rec-impact" autocomplete="off">', true);
-    h += fieldHTML("tk-rec-env", t("recEnv"), '<input type="text" id="tk-rec-env" autocomplete="off">', true);
-    h += fieldHTML("tk-rec-pre", t("recPre"), '<input type="text" id="tk-rec-pre" autocomplete="off">', true);
-    h += fieldHTML("tk-rec-steps", t("recSteps"), '<textarea id="tk-rec-steps" rows="4"></textarea>', true);
-    h += fieldHTML("tk-rec-expected", t("recExpected"), '<textarea id="tk-rec-expected" rows="2"></textarea>', true);
-    h += fieldHTML("tk-rec-actual", t("recActual"), '<textarea id="tk-rec-actual" rows="2"></textarea>', true);
-    h += fieldHTML("tk-rec-evidence", t("recEvidence"), '<textarea id="tk-rec-evidence" rows="3"></textarea>', true);
-    h += fieldHTML("tk-rec-root", t("recRoot"), '<input type="text" id="tk-rec-root" placeholder="Not determined" autocomplete="off">', true);
-    h += fieldHTML("tk-rec-regression", t("recRegression"), '<textarea id="tk-rec-regression" rows="2"></textarea>', true);
+    h += fieldHTML("tk-rec-impact", t("recImpact"), '<textarea class="grow" id="tk-rec-impact" rows="1" autocomplete="off"></textarea>', true);
+    h += fieldHTML("tk-rec-env", t("recEnv"), '<textarea class="grow" id="tk-rec-env" rows="1" autocomplete="off"></textarea>', true);
+    h += fieldHTML("tk-rec-pre", t("recPre"), '<textarea class="grow" id="tk-rec-pre" rows="1" autocomplete="off"></textarea>', true);
+    h += fieldHTML("tk-rec-steps", t("recSteps"), '<textarea class="grow" id="tk-rec-steps" rows="4"></textarea>', true);
+    h += fieldHTML("tk-rec-expected", t("recExpected"), '<textarea class="grow" id="tk-rec-expected" rows="2"></textarea>', true);
+    h += fieldHTML("tk-rec-actual", t("recActual"), '<textarea class="grow" id="tk-rec-actual" rows="2"></textarea>', true);
+    h += fieldHTML("tk-rec-evidence", t("recEvidence"), '<textarea class="grow" id="tk-rec-evidence" rows="3"></textarea>', true);
+    h += fieldHTML("tk-rec-root", t("recRoot"), '<textarea class="grow" id="tk-rec-root" rows="1" placeholder="Not determined" autocomplete="off"></textarea>', true);
+    h += fieldHTML("tk-rec-regression", t("recRegression"), '<textarea class="grow" id="tk-rec-regression" rows="2"></textarea>', true);
     h += fieldHTML("tk-rec-repro", t("recRepro"), '<select id="tk-rec-repro">' + listOptions([["Always", "Always"], ["Intermittent", "Intermittent"], ["Not reproduced", "Not reproduced"]], "Always") + "</select>", true);
     h += '</div><div class="record-out"><h3>' + esc(t("recPreview")) + "</h3>";
     h += '<pre id="tk-rec-pre-out" tabindex="0" aria-label="' + esc(t("recPreview")) + '"><code id="tk-rec-md"></code></pre>';
@@ -1535,7 +1555,7 @@
       var confKey = $("tk-conf").value;
       $("tk-sev-out").innerHTML = '<p class="result-main"><span class="result-label">' + esc(t("recSeverity")) + '</span> <span class="pill pill-' + band.toLowerCase() + '">' + esc(band) +
         '</span> <span class="result-math">' + i + " × " + l + " = " + score + "</span></p><p class=\"result-note\">" +
-        esc(tf("sevConfLine", { conf: t(confKey) })) + "</p>";
+        esc(tf("sevConfLine", { conf: t(confKey === "confMedium" ? "confMediumFull" : confKey) })) + "</p>";
     }
     ["tk-impact", "tk-like", "tk-conf"].forEach(function(id){ $(id).addEventListener("change", updateSeverity); });
     updateSeverity();
@@ -1596,6 +1616,18 @@
     $("tk-cmd-sel").addEventListener("change", updateCommands);
     updateCommands();
   }
+
+  // ---------- Text fields that grow with their text, so nothing typed is hidden ----------
+  function fitHeight(el){
+    el.style.height = "auto";   // back to the rows attribute first, so the field can shrink too
+    if(el.scrollHeight > el.clientHeight) el.style.height = (el.scrollHeight + el.offsetHeight - el.clientHeight) + "px";
+  }
+  document.addEventListener("input", function(e){ if(e.target.matches("textarea.grow")) fitHeight(e.target); });
+  window.addEventListener("resize", function(){   // for example, turning the phone
+    [].forEach.call(document.querySelectorAll("textarea.grow"), fitHeight);
+    fitTables();
+  });
+  if(document.fonts) document.fonts.addEventListener("loadingdone", fitTables);   // text gets wider or narrower when its font arrives
 
   // ---------- Mobile menu ----------
   document.getElementById("qh-menu-btn").addEventListener("click", function(e){
