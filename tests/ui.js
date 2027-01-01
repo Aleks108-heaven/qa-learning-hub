@@ -11,7 +11,9 @@ const edge = process.env.BROWSER || [
 ].find(p => fs.existsSync(p));
 if (!edge) { console.error('No browser found. Set BROWSER=/path/to/chrome-or-edge'); process.exit(2); }
 const sp = os.tmpdir(), port = '9333', base = process.env.BASE_URL || 'http://localhost:8766/index.html';
-const proc = spawn(edge, ['--headless=new', ...(process.env.NO_SANDBOX ? ['--no-sandbox'] : []), '--disable-gpu', '--remote-debugging-port=' + port + '', '--user-data-dir=' + require('path').join(sp, 'qahub-test-profile-' + port), '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
+const profile = require('path').join(sp, 'qahub-test-profile-' + port);
+require('fs').rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });   // progress saved by an earlier run on the same port would break the new-learner checks
+const proc = spawn(edge, ['--headless=new', ...(process.env.NO_SANDBOX ? ['--no-sandbox'] : []), '--disable-gpu', '--remote-debugging-port=' + port + '', '--user-data-dir=' + profile, '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''; r.on('data', c => d += c); r.on('end', () => res(JSON.parse(d))); }).on('error', rej));
 (async () => {
@@ -187,7 +189,9 @@ const getJson = url => new Promise((res, rej) => http.get(url, r => { let d = ''
   for (let i = 0; i < 100 && (await ev("window.beforeReload===undefined && !!document.getElementById('qh-backup-file')")) !== true; i++) await sleep(50);
   const loadedNote = await chooseFile(progressFile), merged = JSON.parse(await ev("localStorage.getItem('qahub_progress_v1')"));
   check('backup: loading merges, keeping the further status, the better score and all found defects', loadedNote === 'Progress loaded and combined with what was already here.' && merged.modules['manual-testing'].status === 'completed' && merged.modules['ai-testing'].status === 'in-progress' && merged.quizzes['test-techniques'].best === 100 && merged.practice.bugs.includes('B8'), loadedNote);
-  check('backup: focus returns to the button that opened the file dialog', (await ev('document.activeElement.id')) === 'qh-backup-load');
+  // The artifact build hides this panel, because its host blocks downloads; a hidden button cannot take focus.
+  if (standalone) check('backup: focus returns to the button that opened the file dialog', (await ev('document.activeElement.id')) === 'qh-backup-load');
+  else check('backup: the panel is hidden in the artifact build', (await ev("getComputedStyle(document.getElementById('qh-backup')).display")) === 'none');
   fs.rmSync(progressDir, { recursive: true });
 
   // Reset progress: two-step, no blocking dialog
